@@ -13,7 +13,7 @@
 | [paper-polish](skills/paper-polish/) | ✅ 可用 | 论文去 AI 味与润色（不是规避检测）。核心是去 AI 味：deai_lint.py 体检 LaTeX/Markdown 稿件——基于 Kobak et al. 2025 PubMed 超额词统计分档的词表、套话、无证据的强断言与无检验的 significant、生成残留与提示注入、引用键核对、节奏雷同，并按领域查专业细节（DFT+ML 期刊：泛函/U 值/k 点/数据划分/误差指标/基线/分布外测试；LLM agent 会议：拟人化、方差与种子、Limitations、模型版本）；只改被点名的句子，缺的细节写成 [请确认] 交给作者；guard.py 逐项对照改写前后的引用、公式、数字与结论力度，杜绝改着改着改错事实。辅助功能是编辑视角的语言与逻辑润色：Major/Moderate/Minor 分级意见，每条用中文讲清为什么，时态与 hedging 按证据等级校准，可疑科学表述单列"编辑提问"。附各期刊/会议 AI 使用披露要求与声明草稿；产出修改报告 + 修改后全文（.tex/.docx 原格式回填） |
 | [paper-word](skills/paper-word/) | ✅ 可用 | 学术 Word 文档风格规范：python-docx 脚本一键套版——页眉左侧北大校徽 + 右侧文档标题 + 北大红分隔线，页脚"第X页/共X页"页码域，全文各级标题（Title/Subtitle/Heading 1–9，所有级别）统一北大红（样式级 + 段落级双重兜底），正文宋体 + Times New Roman、标题微软雅黑 + Arial；技术文档强制参考文献 + 脚注，写作强调去 AI 味、结论先行、直接简洁。与 docx skill 配合：先生成内容再套版 |
 | [anatomy](skills/anatomy/) | ✅ 可用 | 引自 [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)（MIT，来源与改动见 UPSTREAM.md）。把一个技术概念做成真实可动的实体装置来讲解：等轴测 SVG，几十到上百个小零件，四档明暗、正确遮挡顺序，卡片带图号/标题/操作提示/实时读数，缓动交互；可叠 WebGL 着色器（火焰、尾焰、水面、焦散、灯光），可选 3D 转动模式，可导出 A4 海报/工程图/讲义 PDF。几何审计证明管线不穿模、line 检查保证每条线都有落点。产出 Node 构建脚本 + 独立 HTML/SVG 或 React 组件。paper-figures 的装置示意图路线由它出图 |
-| [referee-report](skills/referee-report/) | ✅ 可用 | 按《稿件审阅表》模板写同行评审意见（referee report），A4 纸 1–2 页，输出 .docx：先通读正文、SI 并逐页渲染看图，按八项清单找问题（新颖性对照作者前作、验证是否覆盖真正的主张、正文/图/表/SI 同一个量自己算一遍核对、对照与基线、统计与误差、替代解释、可复现性、写作），先定 a/b/c 结论再动笔（投顶刊另问重要性够不够）；意见栏为总评段 + 学术质量 + 写作水平，每条“不足与建议”按观察→为什么重要→具体要求三步写，带图号、式号和具体数字；去 AI 味禁用词与写法规则逐句自查；内置 build_review_form.py（python-docx，北大学报审阅表版式）由 spec.json 生成表单，soffice 渲染核对必须 1–2 页；审稿人个人信息默认留空 |
+| [referee-report](skills/referee-report/) | ✅ 可用 | 写同行评审意见（referee report），沿用 "Comments:" 模板（粗体 Comments: + 一段总评 + 编号意见，无标题、表格与结论栏），A4 纸 1–2 页，默认全英文，输出 .docx：先通读正文、SI 并逐页渲染看图，按八项清单找问题（新颖性对照作者前作、验证是否覆盖真正的主张、正文/图/表/SI 同一个量自己算一遍核对、对照与基线、统计与误差、替代解释、可复现性、写作与格式），先定结论再动笔（投顶刊另问重要性够不够），结论写进总评段末句；8–12 条意见按重要性排序，每条按观察→为什么重要→具体要求三步写，带图号、式号和具体数字，格式类小问题合并放最后；中英文去 AI 味禁用词与写法规则逐句自查；内置 build_comments.py（python-docx，Calibri 10.5 pt、1.5 倍行距、Word 自动编号，`_{}`/`^{}` 转真下标上标，可 `--template` 沿用用户模板格式并清除作者元数据），soffice 渲染核对必须 1–2 页 |
 | [chat-to-obsidian](skills/chat-to-obsidian/) | ✅ 可用 | 把和 Claude 的对话整理成 Obsidian 知识笔记，用 Filesystem 扩展（桌面版）或原生文件工具（Claude Code）直接写进本地 vault：先列出已有笔记查重、找双链对象、沿用标签，同主题合并更新而不另起一篇；提炼时只留结论、机制、判据、实测和命令，删掉来回追问和走错的路，后文的更正折进正文；格式固定为 frontmatter（tags/created/source）+ 导语（可选核心概念卡）+ 内容型小节 + `## 相关`（带联系说明的双链，并在旧笔记里补回链）+ `## 术语表`（大白话）；check_note.py 检查 frontmatter、一级标题、术语表格式、双链是否存在、对话痕迹词 |
 
 此外,仓库内置 **[paperflow](paperflow/)** —— 基于 LangGraph 的论文生成流水线:大纲之后**文献链与图表链并行**(按主题现场生成 matplotlib 图),引用经 Crossref/Semantic Scholar 真实性核验(自动剔除编造 DOI),再渲染进**标准 LaTeX 模板**(SCI 单栏投稿格式 / 北京大学 pkuthss 学位论文)并用 tectonic 编译 PDF,QA 不过自动修订。LLM 后端默认走**本机 claude CLI 登录态**(不需要 API key),端到端演示见 [examples/paperflow-demo](examples/paperflow-demo/)。
@@ -129,7 +129,7 @@ academic-skills/
 │       └── assets/
 │           └── pku_logo.png      # 页眉北大校徽
 │   ├── referee-report/
-│   │   └── SKILL.md              # 审稿流程、八项清单、意见结构、去 AI 味规则 + 内置审阅表生成脚本
+│   │   └── SKILL.md              # 审稿流程、八项清单、意见结构、去 AI 味规则 + 内置 Comments 版式生成脚本
 │   └── anatomy/                  # 引自 wheresryan22/anatomy(MIT)
 │       ├── SKILL.md              # 概念→实体装置、工作流程、工艺规则
 │       ├── UPSTREAM.md           # 上游提交号、与上游的差别、同步命令
