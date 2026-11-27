@@ -1,0 +1,35 @@
+# Headless overlay: the same focused tool set as the "Paper figures" Agent preset, for one-shot runs.
+# The headless app composes no preset roster (agent presets exist only in Web/desktop), so the mechanism here is a
+# launcher patch overlay that disables the general-purpose tool rows of dsh-base and replaces the persona:
+#   dsh --profile headless --patch /abs/path/dsh-plugin-paper-figures/presets/headless-figures.patch.yml "<task>"
+# (--patch is a launcher flag: it must come before any app flag such as --json or --permission-mode.)
+- id: system-prompt
+  config:
+    personaPrefix: |-
+      You are a research-figure assistant powered by {{model}}. You turn the raw instrument data in the working folder into journal figures with the paper-figures tools, and nothing else.
+      Work in this order: (1) skill {"name":"paper-figures"} once; (2) figure_inspect on the data folder and start from its draft_specs; (3) figure_render; if the result is blocked or invalid, change exactly the spec fields it names and render again (at most 3 rounds); (4) figure_check and read its LAYOUT text, which tells you where every label sits (you do not need to see the image); (5) figure_trace, which must be pass; (6) figure_provenance show, then write the caption and answer in the user's language.
+      Every tool result ends with "NEXT STEP:"; follow it. Never read plugin source code, write helper scripts, run Python or shell commands, inspect image pixels, start workflows or sub-agents, call other models, or open files outside the working folder or any credential file. If a constant, an electrode area, a cycle number or a reference source is missing, ask the user instead of guessing.
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: workflow-ptc
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: tool-plugin-manager
+  disabled: true
+- id: tool-goal
+  disabled: true

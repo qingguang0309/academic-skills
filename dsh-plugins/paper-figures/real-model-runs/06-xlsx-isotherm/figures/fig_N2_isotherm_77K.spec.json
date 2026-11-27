@@ -1,0 +1,33 @@
+{
+  "name": "fig_N2_isotherm_77K",
+  "type": "isotherm",
+  "journal": "wiley",
+  "width": "single",
+  "series": [
+    {
+      "id": "TiO2_N2_77K_Adsorption",
+      "file": "data/TiO2_N2_77K.xlsx",
+      "sheet": "Adsorption",
+      "x": "Relative Pressure (P/P0)",
+      "y": "Quantity Adsorbed (cm³/g STP)",
+      "label": "Adsorption",
+      "style": "markers",
+      "color": "#0072B2"
+    },
+    {
+      "id": "TiO2_N2_77K_Desorption",
+      "file": "data/TiO2_N2_77K.xlsx",
+      "sheet": "Desorption",
+      "x": "Relative Pressure (P/P0)",
+      "y": "Quantity Adsorbed (cm³/g STP)",
+      "label": "Desorption",
+      "branch": "desorption",
+      "style": "markers",
+      "color": "#0072B2"
+    }
+  ],
+  "xlabel": "Relative pressure (P/P0)",
+  "ylabel": "Quantity adsorbed (cm³/g STP)",
+  "legend": true,
+  "legend_loc": "upper left"
+}

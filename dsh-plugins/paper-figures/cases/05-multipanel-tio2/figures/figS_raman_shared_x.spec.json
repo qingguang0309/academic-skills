@@ -1,0 +1,97 @@
+{
+  "name": "figS_raman_shared_x",
+  "journal": "wiley",
+  "width": "single",
+  "height_mm": 80,
+  "layout": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ]
+  ],
+  "share_x": true,
+  "panels": [
+    {
+      "id": "a",
+      "type": "raman",
+      "series": [
+        {
+          "id": "T400",
+          "file": "data/raman/TiO2_400C_raman.txt",
+          "x": "Raman shift (cm-1)",
+          "y": "Intensity (a.u.)",
+          "label": "400 °C",
+          "transforms": [
+            {
+              "op": "baseline",
+              "method": "min"
+            },
+            {
+              "op": "normalize",
+              "method": "max"
+            }
+          ]
+        }
+      ],
+      "peak_labels": [
+        {
+          "x": 144,
+          "text": "E$_\\mathrm{g}$",
+          "window": 6
+        },
+        {
+          "x": 399,
+          "text": "B$_\\mathrm{1g}$",
+          "window": 10
+        },
+        {
+          "x": 516,
+          "text": "A$_\\mathrm{1g}$+B$_\\mathrm{1g}$",
+          "window": 10
+        },
+        {
+          "x": 639,
+          "text": "E$_\\mathrm{g}$",
+          "window": 10
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "type": "raman",
+      "series": [
+        {
+          "id": "T800",
+          "file": "data/raman/TiO2_800C_raman.txt",
+          "x": "Raman shift (cm-1)",
+          "y": "Intensity (a.u.)",
+          "label": "800 °C",
+          "transforms": [
+            {
+              "op": "baseline",
+              "method": "min"
+            },
+            {
+              "op": "normalize",
+              "method": "max"
+            }
+          ]
+        }
+      ],
+      "peak_labels": [
+        {
+          "x": 447,
+          "text": "E$_\\mathrm{g}$",
+          "window": 10
+        },
+        {
+          "x": 612,
+          "text": "A$_\\mathrm{1g}$",
+          "window": 10
+        }
+      ]
+    }
+  ]
+}

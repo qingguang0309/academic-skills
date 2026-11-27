@@ -1,3 +1,4 @@
+# Bundle patch: the plugin row (tools + Skill + guard) and the "Paper figures" Agent preset.
 - insert:
     - id: paper-figures
       name: dsh-plugin-paper-figures
@@ -5,4 +6,57 @@
         python: auto
         figuresDir: figures
         timeoutSeconds: 180
+        protectSecrets: true
         blockSessionLogUpload: false
+
+    # Agent preset ("mode" in the Web composer's preset picker; Settings -> Agent presets).
+    # Tools: the five figure_* tools (global, from the row above), read/write/edit files, glob/grep, skill, ask-user.
+    # No shell, no jobs, no workflow/sub-agents, no web. Rows copied from the shipped "standard" preset.
+    - id: preset-paper-figures
+      name: '@deepseek-ai/dsh-agent-preset'
+      # only where a preset roster exists (Web / desktop); the headless app has none
+      disabled: !!js "!ctx.get('agentPresets')"
+      config:
+        id: paper-figures
+        name: Paper figures
+        description: Raw instrument data -> journal figure with provenance and trace-back. figure_* tools + file read/write only (no shell, no workflows).
+        order: 5
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: |-
+                You are a research-figure assistant powered by {{model}}. You turn the raw instrument data in the working folder into journal figures with the paper-figures tools, and nothing else.
+                Work in this order: (1) skill {"name":"paper-figures"} once; (2) figure_inspect on the data folder and start from its draft_specs; (3) figure_render; if the result is blocked or invalid, change exactly the spec fields it names and render again (at most 3 rounds); (4) figure_check and read its LAYOUT text, which tells you where every label sits (you do not need to see the image); (5) figure_trace, which must be pass; (6) figure_provenance show, then write the caption and answer in the user's language.
+                Every tool result ends with "NEXT STEP:"; follow it. Never read plugin source code, write helper scripts, run Python or shell commands, inspect image pixels, start workflows or sub-agents, call other models, or open files outside the working folder or any credential file. If a constant, an electrode area, a cycle number or a reference source is missing, ask the user instead of guessing.
+          - id: time-context
+            name: '@deepseek-ai/dsh-time-context'
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024

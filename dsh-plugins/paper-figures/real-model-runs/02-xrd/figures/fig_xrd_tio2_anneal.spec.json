@@ -1,0 +1,111 @@
+{
+  "name": "fig_xrd_tio2_anneal",
+  "type": "xrd",
+  "journal": "wiley",
+  "width": "single",
+  "series": [
+    {
+      "id": "TiO2_400C",
+      "file": "data/TiO2_400C.xy",
+      "x": "2Theta (deg)",
+      "y": "Intensity (counts)",
+      "label": "400 °C",
+      "style": "line",
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min"
+        },
+        {
+          "op": "normalize",
+          "method": "max"
+        }
+      ]
+    },
+    {
+      "id": "TiO2_600C",
+      "file": "data/TiO2_600C.xy",
+      "x": "2Theta (deg)",
+      "y": "Intensity (counts)",
+      "label": "600 °C",
+      "style": "line",
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min"
+        },
+        {
+          "op": "normalize",
+          "method": "max"
+        }
+      ]
+    },
+    {
+      "id": "TiO2_800C",
+      "file": "data/TiO2_800C.xy",
+      "x": "2Theta (deg)",
+      "y": "Intensity (counts)",
+      "label": "800 °C",
+      "style": "line",
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min"
+        },
+        {
+          "op": "normalize",
+          "method": "max"
+        }
+      ]
+    }
+  ],
+  "xlabel": "2theta (deg)",
+  "ylabel": "Intensity (a.u.)",
+  "xlim": [
+    10,
+    80
+  ],
+  "xlim_reason": "full measured 2theta scan range of all three files (10-80 deg); no data outside",
+  "stack_gap": 0.35,
+  "legend": true,
+  "legend_loc": "upper right",
+  "reference": [
+    {
+      "label": "Anatase 21-1272",
+      "positions": [
+        25.3,
+        37.79,
+        48.03,
+        53.89,
+        55.06,
+        62.68
+      ],
+      "source": "ICDD PDF 21-1272 (anatase TiO2), positions given by the user"
+    },
+    {
+      "label": "Rutile 21-1276",
+      "positions": [
+        27.44,
+        36.08,
+        41.24,
+        54.32,
+        56.63
+      ],
+      "source": "ICDD PDF 21-1276 (rutile TiO2), positions given by the user"
+    }
+  ],
+  "peak_labels": [
+    {
+      "series": "TiO2_400C",
+      "x": 25.3,
+      "text": "A(101)",
+      "window": 0.9
+    },
+    {
+      "series": "TiO2_800C",
+      "x": 27.44,
+      "text": "R(110)",
+      "window": 0.9
+    }
+  ]
+}

@@ -27,6 +27,7 @@ window.__ModuleLoader__.load({
       noimg: ['No PNG (export blocked by the check).', '没有 PNG（体检有 error，导出被拦截）。'],
       rows: ['rows', '行'], lines: ['file lines', '文件行'], none: ['none', '无'],
       openPdf: ['Open PDF', '打开 PDF'], openProv: ['Open provenance JSON', '打开溯源 JSON'], openPy: ['Open script', '打开脚本'],
+      panels: ['Panels', '分图'], fit: ['Peak fit', '分峰拟合'], panel: ['panel', '分图'],
     }
     const t = k => T[k][zh() ? 1 : 0]
 
@@ -106,19 +107,33 @@ window.__ModuleLoader__.load({
           traceOld && h('div', { style: { color: TONE.stale } }, t('older')),
           trace.failed && trace.failed.length > 0 && h('ul', { style: css.ul }, trace.failed.map((f, i) => h('li', { key: i, style: { color: TONE.fail } }, f)))),
 
+        prov.panels && prov.panels.length > 0 && h('div', null,
+          h('div', { style: css.sec }, t('panels')),
+          h('ul', { style: css.ul }, prov.panels.map(p => h('li', { key: p.id, 'data-panel': p.id },
+            h('b', null, p.letter || p.id), ` ${p.type} — `, h('span', { style: css.mono }, (p.sources || []).join(', ')))))),
+
         h('div', { style: css.sec }, t('sources')),
-        prov.series.map(s => h('div', { key: s.id, style: css.card },
-          h('div', null, h('b', null, s.label), h('span', { style: css.dim }, `  [${s.id}]`)),
-          h('div', { style: css.mono }, s.source.path),
+        prov.series.map(s => h('div', { key: s.key || s.id, style: css.card },
+          h('div', null, h('b', null, s.label), h('span', { style: css.dim }, `  [${s.key || s.id}]`)),
+          h('div', { style: css.mono }, s.source.path + (s.source.sheet ? ` [${s.source.sheet}!${s.source.cell_range}]` : '')),
           h('div', { style: { ...css.mono, ...css.dim } }, `sha256 ${s.source.sha256.slice(0, 16)}…`),
-          h('div', null, `x: ${s.x.column} → ${s.x.unit_plotted || '-'};  y: ${s.y.column} → ${s.y.unit_plotted || '-'}`),
-          h('div', { style: css.dim }, `${s.rows.selected} ${t('rows')}, ${t('lines')} ${s.rows.file_line_first}–${s.rows.file_line_last}`
+          h('div', null, `x: ${s.x.column} → ${s.x.unit_plotted || '-'};  y: ${s.y.column} → ${s.y.unit_plotted || '-'}`
+            + (s.yerr ? `;  yerr: ${s.yerr.column}` : '')),
+          h('div', { style: css.dim }, `${s.rows.selected} ${t('rows')}, ${s.source.sheet ? 'rows' : t('lines')} ${s.rows.file_line_first}–${s.rows.file_line_last}`
             + (s.rows.where ? `, where ${JSON.stringify(s.rows.where)}` : '')),
           h('div', { style: { ...css.sec, margin: '6px 0 2px' } }, t('transforms')),
           s.transforms.length ? h('ol', { style: css.ul }, s.transforms.map((r, i) => h('li', { key: i, style: css.mono },
             fmtOp(r)))) : h('div', { style: css.dim }, t('none')))),
-        prov.reference_marks && prov.reference_marks.length > 0 && h('div', { style: css.dim },
-          prov.reference_marks.map(r => `${r.label}: ${r.positions.join(', ')} (${r.source})`).join('; ')),
+        (prov.panels ? prov.panels.map(p => p.reference_marks || []).flat() : prov.reference_marks || []).length > 0 && h('div', { style: css.dim },
+          (prov.panels ? prov.panels.map(p => p.reference_marks || []).flat() : prov.reference_marks).map(r => `${r.label}: ${r.positions.join(', ')} (${r.source})`).join('; ')),
+
+        (prov.panels ? prov.panels.filter(p => p.fit).map(p => [p.letter || p.id, p.fit]) : prov.fit ? [['', prov.fit]] : []).map(([letter, f]) =>
+          h('div', { key: 'fit' + letter, style: css.card, 'data-fit': f.series },
+            h('div', { style: { ...css.sec, margin: '0 0 2px' } }, `${t('fit')} ${letter}`),
+            h('div', { style: css.dim }, `${f.background.method} background · ${f.lineshape.name}(${f.lineshape.lorentzian_percent}) · χ²red ${f.quality.chi2_reduced.toFixed(3)} · R² ${f.quality.r2.toFixed(5)}`),
+            h('ul', { style: css.ul }, f.components.map(c => h('li', { key: c.id, style: css.mono },
+              `${c.id}: ${c.center.value.toFixed(3)} ± ${c.center.sigma.toFixed(3)} eV, FWHM ${c.fwhm.value.toFixed(3)} ± ${c.fwhm.sigma.toFixed(3)}, ${c.area_percent.toFixed(1)} %`))),
+            f.constraints.length > 0 && h('div', { style: { ...css.mono, ...css.dim } }, f.constraints.join('; ')))),
 
         h('div', { style: css.sec }, t('check')),
         check ? h('div', { style: css.card },

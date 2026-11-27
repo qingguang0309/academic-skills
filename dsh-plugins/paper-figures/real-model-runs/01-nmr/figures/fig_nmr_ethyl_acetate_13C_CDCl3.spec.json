@@ -1,0 +1,81 @@
+{
+  "name": "fig_nmr_ethyl_acetate_13C_CDCl3",
+  "type": "nmr",
+  "journal": "wiley",
+  "width": "single",
+  "nucleus": "13C",
+  "series": [
+    {
+      "id": "ethyl_acetate_13C_CDCl3",
+      "file": "data/ethyl_acetate_13C_CDCl3.txt",
+      "x": "Chemical shift (ppm)",
+      "y": "Intensity (a.u.)",
+      "label": "ethyl acetate in CDCl3 with TMS",
+      "style": "line"
+    }
+  ],
+  "xlabel": "13C chemical shift (ppm)",
+  "ylabel": "Intensity (a.u.)",
+  "xlim": [
+    180,
+    -10
+  ],
+  "reference": [
+    {
+      "label": "Fulmer 2010",
+      "positions": [
+        171.36,
+        77.16,
+        60.49,
+        21.04,
+        14.19
+      ],
+      "intensities": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "source": "Fulmer 2010"
+    }
+  ],
+  "peak_labels": [
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "x": 171.36,
+      "text": "C=O",
+      "window": 1.5
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "x": 77.16,
+      "text": "CDCl3",
+      "window": 1.5
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "x": 60.49,
+      "text": "OCH2",
+      "window": 1.5
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "x": 21.04,
+      "text": "CH3C(O)",
+      "window": 1.5
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "x": 14.19,
+      "text": "OCH2CH3",
+      "window": 1.5
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "x": 0.0,
+      "text": "TMS",
+      "window": 1.0
+    }
+  ]
+}

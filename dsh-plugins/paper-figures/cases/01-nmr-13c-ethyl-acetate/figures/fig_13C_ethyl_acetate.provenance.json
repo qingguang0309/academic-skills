@@ -2,11 +2,11 @@
   "schema": "paper-figures-provenance/1",
   "figure": "fig_13C_ethyl_acetate",
   "type": "nmr",
-  "created": "2026-11-27T15:54:01+00:00",
+  "created": "2026-11-27T19:42:06+00:00",
   "status": "exported",
   "generator": {
     "plugin": "dsh-plugin-paper-figures",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "paperfig_source": {
       "repo": "academic-skills/skills/paper-figures",
       "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
@@ -16,7 +16,8 @@
     "python": "3.13.3",
     "numpy": "2.4.4",
     "matplotlib": "3.10.9",
-    "pillow": "11.2.1"
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
   },
   "workspace_hint": "paths are relative to the DSH session working directory",
   "size_mm": [
@@ -24,19 +25,6 @@
     55.0
   ],
   "journal": "acs",
-  "axes": {
-    "xlabel": "$\\delta_\\mathrm{C}$ (ppm)",
-    "ylabel": "Intensity (a.u.)",
-    "xlim": [
-      185.0,
-      -12.0
-    ],
-    "ylim": [
-      -0.2015613938140757,
-      1.1878583295912362
-    ],
-    "x_reversed": true
-  },
   "outputs": {
     "pdf": {
       "path": "figures/fig_13C_ethyl_acetate.pdf",
@@ -48,7 +36,7 @@
     },
     "plotted": {
       "path": "figures/fig_13C_ethyl_acetate.plotted.json",
-      "sha256": "b11bff377969e653cf4ae8725396ec3d6eedadb7243245c79b2ae64454e924d2"
+      "sha256": "1cb52ab37ed1ca3a5c8fd8084f06e694fa40d63f1696e7e9739060e151959408"
     },
     "spec": {
       "path": "figures/fig_13C_ethyl_acetate.spec.json",
@@ -56,12 +44,14 @@
     },
     "script": {
       "path": "figures/fig_13C_ethyl_acetate.py",
-      "sha256": "acd11b204bc2437a0dbf7f3d78a1bfb9297a6db06264c54b192a0e8608a13725"
+      "sha256": "83d020afad3ae18409b5e82d28b20ad8c121022cdd3f41e31fc6f2fdb00ab657"
     }
   },
   "series": [
     {
       "id": "EtOAc",
+      "key": "EtOAc",
+      "panel": null,
       "label": "Ethyl acetate, CDCl$_3$, 100.6 MHz",
       "color": "#0072B2",
       "source": {
@@ -131,6 +121,25 @@
       }
     }
   ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "axes": {
+    "xlabel": "$\\delta_\\mathrm{C}$ (ppm)",
+    "ylabel": "Intensity (a.u.)",
+    "xlim": [
+      185.0,
+      -12.0
+    ],
+    "ylim": [
+      -0.2015613938140757,
+      1.1878583295912362
+    ],
+    "x_reversed": true,
+    "shared": []
+  },
   "reference_marks": [
     {
       "label": "Literature",
@@ -149,68 +158,107 @@
   "peak_labels": [
     {
       "series": "EtOAc",
+      "series_key": "EtOAc",
       "text": "171.4",
       "x_requested": 171.36,
       "window": 0.3,
       "x_peak": 171.36052,
       "y_peak": 0.22437579178372824,
       "is_local_max": true,
-      "offset_from_requested": 0.0005199999999945248
+      "offset_from_requested": 0.0005199999999945248,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[0]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     },
     {
       "series": "EtOAc",
+      "series_key": "EtOAc",
       "text": "CDCl$_3$",
       "x_requested": 77.16,
       "window": 0.05,
       "x_peak": 77.16086,
       "y_peak": 1.0,
       "is_local_max": true,
-      "offset_from_requested": 0.0008600000000029695
+      "offset_from_requested": 0.0008600000000029695,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[1]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     },
     {
       "series": "EtOAc",
+      "series_key": "EtOAc",
       "text": "60.5",
       "x_requested": 60.49,
       "window": 0.3,
       "x_peak": 60.49043,
       "y_peak": 0.8292483720556739,
       "is_local_max": true,
-      "offset_from_requested": 0.00043000000000148475
+      "offset_from_requested": 0.00043000000000148475,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[2]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     },
     {
       "series": "EtOAc",
+      "series_key": "EtOAc",
       "text": "21.0",
       "x_requested": 21.04,
       "window": 0.3,
       "x_peak": 21.04099,
       "y_peak": 0.7293729442679349,
       "is_local_max": true,
-      "offset_from_requested": 0.0009900000000016007
+      "offset_from_requested": 0.0009900000000016007,
+      "ha": "right",
+      "dy": 0.0,
+      "field": "peak_labels[3]"
     },
     {
       "series": "EtOAc",
+      "series_key": "EtOAc",
       "text": "14.2",
       "x_requested": 14.19,
       "window": 0.3,
       "x_peak": 14.19263,
       "y_peak": 0.6491237153160425,
       "is_local_max": true,
-      "offset_from_requested": 0.00262999999999991
+      "offset_from_requested": 0.00262999999999991,
+      "ha": "left",
+      "dy": 0.0,
+      "field": "peak_labels[4]"
     },
     {
       "series": "EtOAc",
+      "series_key": "EtOAc",
       "text": "TMS",
       "x_requested": 0.0,
       "window": 0.3,
       "x_peak": -0.00214,
       "y_peak": 0.3028573421002304,
       "is_local_max": true,
-      "offset_from_requested": -0.00214
+      "offset_from_requested": -0.00214,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[5]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     }
-  ],
-  "check": {
-    "passed": true,
-    "errors": 0,
-    "warnings": 0
-  }
+  ]
 }

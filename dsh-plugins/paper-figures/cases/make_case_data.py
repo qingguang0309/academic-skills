@@ -99,10 +99,10 @@ def xrd_lines(phase):
     return [(two_theta(p["a"], p["c"], *hkl, XRD["wavelength_A"]), I, hkl) for hkl, I in p["hkl_I"]]
 
 
-def make_xrd():
-    rng = np.random.default_rng(XRD["seed"])
+def make_xrd(case="02-xrd-tio2-anatase-rutile", samples=None, seed=None):
+    rng = np.random.default_rng(XRD["seed"] if seed is None else seed)
     tt = np.round(np.arange(10.0, 80.0 + 1e-9, 0.02), 2)
-    for name, title, xa, fwhm in XRD["samples"]:
+    for name, title, xa, fwhm in samples or XRD["samples"]:
         # intensity ratio from Spurr-Myers so that the 101/110 ratio encodes the weight fraction
         r_over_a = 0.0 if xa >= 1 else (math.inf if xa <= 0 else (1 / xa - 1) / XRD["spurr_myers_K"])
         sa, sr = (1.0, 0.0) if xa >= 1 else ((0.0, 1.0) if xa <= 0 else (1.0, r_over_a))
@@ -111,7 +111,7 @@ def make_xrd():
             if s:
                 y = y + XRD["scale_counts"] * s * I / 100 * pvoigt(tt, pos, fwhm)
         counts = rng.poisson(y)
-        with open(out("02-xrd-tio2-anatase-rutile", name), "w", encoding="utf-8") as fh:
+        with open(out(case, name), "w", encoding="utf-8") as fh:
             fh.write(f"; {BANNER}\n; Sample: {title}\n; Anatase weight fraction used: {xa:.2f}\n"
                      f"; Radiation: Cu K-alpha1, lambda = {XRD['wavelength_A']} A (K-alpha2 stripped)\n"
                      f"; Peak FWHM (deg): {fwhm}\n; Step (deg): 0.02\n")
@@ -204,17 +204,17 @@ RAMAN = {
 }
 
 
-def make_raman():
+def make_raman(case="04-raman-tio2", samples=None):
     rng = np.random.default_rng(RAMAN["seed"])
     x = np.round(np.arange(100.0, 900.0 + 1e-9, 0.5), 1)
-    for name, wa, wr in RAMAN["samples"]:
+    for name, wa, wr in samples or RAMAN["samples"]:
         y = 0.03 + 0.02 * (x - 100) / 800
         for pos, h, w in RAMAN["anatase"]:
             y = y + wa * h / 100 * lorentz(x, pos, w)
         for pos, h, w in RAMAN["rutile"]:
             y = y + wr * 0.6 * h / 100 * lorentz(x, pos, w)
         y = y + rng.normal(0, RAMAN["noise"], x.size)
-        with open(out("04-raman-tio2", name), "w", encoding="utf-8") as fh:
+        with open(out(case, name), "w", encoding="utf-8") as fh:
             fh.write(f"# {BANNER}\n# Technique: Raman, excitation {RAMAN['laser_nm']} nm\n"
                      f"# Mixing weights used (anatase, rutile spectra): {wa}, {wr}\n")
             fh.write("Raman shift (cm-1)\tIntensity (a.u.)\n")
@@ -222,6 +222,243 @@ def make_raman():
                 fh.write(f"{a:.1f}\t{b:.5f}\n")
 
 
+# ---------------------------------------------------------------- case 5: multi-panel TiO2 (XRD + Raman + phase content)
+MULTI = {
+    "case": "05-multipanel-tio2",
+    # annealing series: anatase weight fraction set in the simulation, peak FWHM (deg 2theta)
+    "xrd": [("xrd/TiO2_400C.xy", "TiO2 annealed 400 °C", 1.00, 0.45),
+            ("xrd/TiO2_500C.xy", "TiO2 annealed 500 °C", 0.93, 0.38),
+            ("xrd/TiO2_600C.xy", "TiO2 annealed 600 °C", 0.70, 0.30),
+            ("xrd/TiO2_700C.xy", "TiO2 annealed 700 °C", 0.32, 0.23),
+            ("xrd/TiO2_800C.xy", "TiO2 annealed 800 °C", 0.00, 0.18)],
+    "raman": [("raman/TiO2_400C_raman.txt", 1.0, 0.0), ("raman/TiO2_600C_raman.txt", 0.55, 0.45),
+              ("raman/TiO2_800C_raman.txt", 0.0, 1.0)],
+    "xrd_seed": 53,
+}
+
+
+def make_multipanel():
+    c = MULTI["case"]
+    os.makedirs(os.path.join(HERE, c, "data", "xrd"), exist_ok=True)
+    os.makedirs(os.path.join(HERE, c, "data", "raman"), exist_ok=True)
+    make_xrd(c, MULTI["xrd"], MULTI["xrd_seed"])
+    make_raman(c, MULTI["raman"])
+    # the phase-content table is computed from the raw XRD files by the case's analysis script
+    import subprocess, sys
+    subprocess.run([sys.executable, os.path.join(HERE, c, "analysis", "phase_fraction.py")], check=True)
+
+
+# ---------------------------------------------------------------- case 6: XPS Ti 2p and O 1s of TiO2 (fit targets)
+XPS = {
+    "case": "06-xps-tio2-fit",
+    "lorentzian_percent": 30,            # GL(30), CasaXPS product form
+    "step_eV": 0.05, "seed": 61,
+    # Ti 2p: Ti4+ doublet. 2p3/2 position within the 458.5-459.3 eV range reported for TiO2 (Thermo Fisher XPS
+    # reference table: 458.5 eV; Krishnan et al., Sci. Rep. 2017, 7, 43298: literature 458.6-459.5 eV);
+    # spin-orbit splitting 5.7 eV (Thermo Fisher; Cardiff XPS Access reference); 2p1/2 : 2p3/2 area 1 : 2 from the
+    # (2j+1) degeneracy; 2p1/2 broader than 2p3/2 (Coster-Kronig, both references) - the width ratio is a simulation choice.
+    "Ti2p": {"window": (452.0, 472.0), "components": [
+        ("Ti4+ 2p3/2", 458.75, 1.00, 40000.0),
+        ("Ti4+ 2p1/2", 458.75 + 5.70, 1.95, 20000.0)],
+        "I_low": 900.0, "shirley_step": 600.0},
+    # O 1s: lattice O at 530.0 eV (Thermo Fisher: metal oxides 529-530 eV; Krishnan 2017: literature 529.7-530.7 eV);
+    # surface OH at 531.55 eV (hydroxyl 531.5-532.4 eV, bridging OH 1.1-1.3 eV above lattice O, Krishnan 2017)
+    "O1s": {"window": (524.0, 538.0), "components": [
+        ("O lattice", 530.00, 1.15, 60000.0),
+        ("O surface OH", 531.55, 1.60, 13000.0)],
+        "I_low": 1500.0, "shirley_step": 700.0},
+}
+
+
+def _gl(x, c, f, m):
+    t = (x - c) / f
+    return np.exp(-4 * math.log(2) * (1 - m / 100) * t * t) / (1 + 4 * (m / 100) * t * t)
+
+
+def _gl_unit_area(m):
+    t = np.linspace(-60, 60, 1_200_001)
+    return float(np.trapezoid(_gl(t, 0.0, 1.0, m), t))
+
+
+def make_xps():
+    p = XPS
+    rng = np.random.default_rng(p["seed"])
+    m = p["lorentzian_percent"]
+    ua = _gl_unit_area(m)
+    for region in ("Ti2p", "O1s"):
+        r = p[region]
+        lo, hi = r["window"]
+        be = np.round(np.arange(hi, lo - 1e-9, -p["step_eV"]), 2)        # instruments scan high -> low BE
+        peaks = np.zeros_like(be)
+        for _, c, f, a in r["components"]:
+            peaks += a / (f * ua) * _gl(be, c, f, m)
+        # Shirley-type background: a step proportional to the peak area on the low-BE side
+        order = np.argsort(be)
+        cum = np.cumsum(peaks[order]); cum /= cum[-1]
+        step = np.empty_like(cum); step[order] = cum
+        mean = r["I_low"] + r["shirley_step"] * step + peaks
+        counts = rng.poisson(mean)
+        name = f"TiO2_{region}.txt"
+        with open(out(p["case"], name), "w", encoding="utf-8") as fh:
+            fh.write(f"# {BANNER}\n# Technique: XPS, Al K-alpha (1486.6 eV), high-resolution region {region}\n"
+                     "# Sample: TiO2 (anatase) powder\n# Charge reference: C 1s 284.8 eV\n"
+                     f"# Step (eV): {p['step_eV']}\n# Line shape used: GL({m}) product form; Shirley-type background\n"
+                     "# Components used (id, centre eV, FWHM eV, area counts*eV): "
+                     + "; ".join(f"{i} {c:.2f} {f:.2f} {a:.0f}" for i, c, f, a in r["components"]) + "\n")
+            fh.write("Binding Energy (eV)\tIntensity (counts)\n")
+            for a, b in zip(be, counts):
+                fh.write(f"{a:.2f}\t{b}\n")
+
+
+# ---------------------------------------------------------------- case 7: N2 isotherm exported as .xlsx
+ISO = {
+    "case": "07-xlsx-n2-isotherm",
+    "S_BET_m2_g": 120.0,                  # surface area put into the simulation
+    "C_BET": 100.0,
+    # m2 per cm3(STP) of N2 monolayer: sigma(N2) 0.162 nm2 (IUPAC, Thommes et al., Pure Appl. Chem. 2015, 87, 1051)
+    # x N_A / 22414 cm3 mol-1
+    "m2_per_cm3": 0.162e-18 * 6.02214076e23 / 22414.0,
+    "pore_fill_cm3_g": 160.0, "p_ads_step": 0.70, "p_des_step": 0.53, "width": 0.035,
+    "noise_rel": 0.003, "seed": 71,
+}
+
+
+def _iso_ads(x):
+    p = ISO
+    vm = p["S_BET_m2_g"] / p["m2_per_cm3"]
+    C = p["C_BET"]
+
+    def bet(z):
+        return vm * C * z / ((1 - z) * (1 - z + C * z))
+    x = np.asarray(x, float)
+    v = np.where(x <= 0.35, bet(np.minimum(x, 0.35)), 0.0)
+    z0 = 0.35
+    dz = 1e-6
+    slope = (bet(z0) - bet(z0 - dz)) / dz
+    v = np.where(x > 0.35, bet(z0) + slope * (x - z0) * 0.8, v)       # gentle multilayer growth past 0.35
+    return v
+
+
+def _sig(x, x0, w):
+    return 1.0 / (1.0 + np.exp(-(x - x0) / w))
+
+
+def isotherm_branches():
+    p = ISO
+    ads_x = np.array([0.010, 0.025, 0.050, 0.075, 0.100, 0.125, 0.150, 0.175, 0.200, 0.225, 0.250, 0.275, 0.300,
+                      0.350, 0.400, 0.450, 0.500, 0.550, 0.600, 0.640, 0.670, 0.690, 0.710, 0.730, 0.760, 0.800,
+                      0.850, 0.900, 0.950, 0.990])
+    des_x = np.array([0.990, 0.950, 0.900, 0.850, 0.800, 0.750, 0.700, 0.650, 0.620, 0.590, 0.560, 0.540, 0.520,
+                      0.500, 0.480, 0.460, 0.440, 0.420, 0.400, 0.350, 0.300, 0.250, 0.200, 0.150, 0.100])
+    rng = np.random.default_rng(p["seed"])
+    ads = _iso_ads(ads_x) + p["pore_fill_cm3_g"] * _sig(ads_x, p["p_ads_step"], p["width"])
+    # desorption: delayed emptying (cavitation/pore blocking) -> step at lower P/P0, branches merge below ~0.45
+    des = _iso_ads(des_x) + p["pore_fill_cm3_g"] * _sig(des_x, p["p_des_step"], p["width"] * 0.6)
+    des = np.maximum(des, _iso_ads(des_x) + p["pore_fill_cm3_g"] * _sig(des_x, p["p_ads_step"], p["width"]))
+    ads = ads * (1 + rng.normal(0, p["noise_rel"], ads.size))
+    des = des * (1 + rng.normal(0, p["noise_rel"], des.size))
+    return ads_x, np.round(ads, 4), des_x, np.round(des, 4)
+
+
+def _xml_escape(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def write_xlsx(path, sheets):
+    """Minimal deterministic .xlsx writer (shared strings, merged cells, fixed zip timestamps).
+    sheets: [(name, rows, merges)], rows: list of lists (None = empty cell)."""
+    import zipfile
+    strings, sidx = [], {}
+
+    def si(s):
+        if s not in sidx:
+            sidx[s] = len(strings); strings.append(s)
+        return sidx[s]
+
+    def col(n):
+        out_ = ""
+        while n:
+            n, r = divmod(n - 1, 26); out_ = chr(65 + r) + out_
+        return out_
+    sheet_xml = []
+    for name, rows, merges in sheets:
+        xr = []
+        for ri, row in enumerate(rows, 1):
+            if row is None or all(v is None for v in row):
+                continue
+            cells = []
+            for ci, v in enumerate(row, 1):
+                ref = f"{col(ci)}{ri}"
+                if v is None:
+                    continue
+                if isinstance(v, str):
+                    cells.append(f'<c r="{ref}" t="s"><v>{si(v)}</v></c>')
+                else:
+                    cells.append(f'<c r="{ref}"><v>{repr(float(v))}</v></c>')
+            xr.append(f'<row r="{ri}">{"".join(cells)}</row>')
+        mc = ""
+        if merges:
+            mc = f'<mergeCells count="{len(merges)}">' + "".join(f'<mergeCell ref="{m}"/>' for m in merges) + "</mergeCells>"
+        sheet_xml.append('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n'
+                         '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+                         f'<sheetData>{"".join(xr)}</sheetData>{mc}</worksheet>')
+    n = len(sheets)
+    ct = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+          '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+          '<Default Extension="xml" ContentType="application/xml"/>'
+          '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+          + "".join(f'<Override PartName="/xl/worksheets/sheet{i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>' for i in range(n))
+          + '<Override PartName="/xl/sharedStrings.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>'
+          '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>')
+    rels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+            '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>')
+    wb = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+          'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'
+          + "".join(f'<sheet name="{_xml_escape(nm)}" sheetId="{i + 1}" r:id="rId{i + 1}"/>' for i, (nm, _, _) in enumerate(sheets))
+          + "</sheets></workbook>")
+    wbrels = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+              + "".join(f'<Relationship Id="rId{i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet{i + 1}.xml"/>' for i in range(n))
+              + f'<Relationship Id="rId{n + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings" Target="sharedStrings.xml"/>'
+              f'<Relationship Id="rId{n + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>')
+    styles = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+              '<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill>'
+              '<fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders>'
+              '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+              '<cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/></cellXfs>'
+              '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>')
+    sst = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<sst xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
+           f'count="{len(strings)}" uniqueCount="{len(strings)}">' + "".join(f"<si><t>{_xml_escape(t)}</t></si>" for t in strings) + "</sst>")
+    parts = [("[Content_Types].xml", ct), ("_rels/.rels", rels), ("xl/workbook.xml", wb), ("xl/_rels/workbook.xml.rels", wbrels),
+             ("xl/styles.xml", styles), ("xl/sharedStrings.xml", sst)] + [(f"xl/worksheets/sheet{i + 1}.xml", x) for i, x in enumerate(sheet_xml)]
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        for nm, data in parts:
+            zi = zipfile.ZipInfo(nm, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(zi, data.encode("utf-8"))
+
+
+def make_isotherm():
+    ax_, av, dx_, dv = isotherm_branches()
+    title = f"{BANNER}"
+    meta = [["Isotherm Tabular Report", None], ["Sample:", "mesoporous TiO2 (simulated)"], ["Adsorptive:", "N2"],
+            ["Analysis bath temp.:", "77.35 K"], ["Sample mass (g):", 0.1023], ["Note:", title]]
+    ads_rows = meta + [None, ["Relative Pressure", "Quantity Adsorbed"], ["(P/P0)", "(cm³/g STP)"]] + \
+        [[float(a), float(b)] for a, b in zip(ax_, av)]
+    des_rows = meta + [None, ["Relative Pressure (P/P0)", "Quantity Adsorbed (cm³/g STP)"]]
+    for k, (a, b) in enumerate(zip(dx_, dv)):
+        if k in (9, 18):
+            des_rows.append(None)          # page breaks the instrument leaves as blank rows
+        des_rows.append([float(a), float(b)])
+    summary = [["BET Surface Area Report", None, None], [None, None, None],
+               ["Sample:", "mesoporous TiO2 (simulated)", None], ["Analysis adsorptive:", "N2", None],
+               ["Simulation:", f"S_BET = {ISO['S_BET_m2_g']} m2/g, C = {ISO['C_BET']}", None],
+               ["Data:", "sheets 'Adsorption' and 'Desorption'", None]]
+    write_xlsx(out(ISO["case"], "TiO2_N2_77K.xlsx"),
+               [("Summary", summary, ["A1:C1"]), ("Adsorption", ads_rows, ["A1:B1"]), ("Desorption", des_rows, ["A1:B1"])])
+
+
 if __name__ == "__main__":
     make_nmr(); make_xrd(); make_cv(); make_raman()
+    make_multipanel(); make_xps(); make_isotherm()
     print("case data written")
+

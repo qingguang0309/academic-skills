@@ -2,11 +2,11 @@
   "schema": "paper-figures-provenance/1",
   "figure": "fig_xrd_tio2_annealing",
   "type": "xrd",
-  "created": "2026-11-27T15:54:04+00:00",
+  "created": "2026-11-27T19:42:09+00:00",
   "status": "exported",
   "generator": {
     "plugin": "dsh-plugin-paper-figures",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "paperfig_source": {
       "repo": "academic-skills/skills/paper-figures",
       "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
@@ -16,7 +16,8 @@
     "python": "3.13.3",
     "numpy": "2.4.4",
     "matplotlib": "3.10.9",
-    "pillow": "11.2.1"
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
   },
   "workspace_hint": "paths are relative to the DSH session working directory",
   "size_mm": [
@@ -24,31 +25,18 @@
     70.0
   ],
   "journal": "wiley",
-  "axes": {
-    "xlabel": "2$\\theta$ (°)",
-    "ylabel": "Intensity (a.u.)",
-    "xlim": [
-      10.0,
-      80.0
-    ],
-    "ylim": [
-      -1.06412,
-      4.442368
-    ],
-    "x_reversed": false
-  },
   "outputs": {
     "pdf": {
       "path": "figures/fig_xrd_tio2_annealing.pdf",
-      "sha256": "3b69bf65276c3e7fea1e6acef80958d68c48c122e4e39ffc48e44bc6fa11c7f8"
+      "sha256": "492ff980f9d8e2774dd5fc400d883eaa7069ea3bb1bf2c7233ea8d8e9a4c4b16"
     },
     "png": {
       "path": "figures/fig_xrd_tio2_annealing.png",
-      "sha256": "4ae628ac8d783c2efe0c81708fbe3d2e78449430c160d242a3bc01ac18ab72a5"
+      "sha256": "64687529958ac40c6ba873b8f071d43ec9afaeb1b0b76f7d1eb320644fcbf26d"
     },
     "plotted": {
       "path": "figures/fig_xrd_tio2_annealing.plotted.json",
-      "sha256": "2f153c72906c953cdf4d33221a29fd820148ccabc05de331019e1b0ccf4c09e1"
+      "sha256": "4119c6337233f016caacea1f8a1eec67d7bf66e5bbbf1947cb51a5d9342f2d4d"
     },
     "spec": {
       "path": "figures/fig_xrd_tio2_annealing.spec.json",
@@ -56,12 +44,14 @@
     },
     "script": {
       "path": "figures/fig_xrd_tio2_annealing.py",
-      "sha256": "4b42f7b620fa70aa7abdc0624370cc2a3a43e8a769e01040372edda39c0d232d"
+      "sha256": "fea283295ea4701ab286c740c4a0aeb25f7ea0173530a7b5dd1276ebc6d2d97f"
     }
   },
   "series": [
     {
       "id": "T400",
+      "key": "T400",
+      "panel": null,
       "label": "400 °C",
       "color": "#0072B2",
       "source": {
@@ -137,6 +127,8 @@
     },
     {
       "id": "T600",
+      "key": "T600",
+      "panel": null,
       "label": "600 °C",
       "color": "#D55E00",
       "source": {
@@ -219,6 +211,8 @@
     },
     {
       "id": "T800",
+      "key": "T800",
+      "panel": null,
       "label": "800 °C",
       "color": "#009E73",
       "source": {
@@ -300,6 +294,25 @@
       }
     }
   ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "axes": {
+    "xlabel": "2$\\theta$ (°)",
+    "ylabel": "Intensity (a.u.)",
+    "xlim": [
+      10.0,
+      80.0
+    ],
+    "ylim": [
+      -1.06412,
+      4.442368
+    ],
+    "x_reversed": false,
+    "shared": []
+  },
   "reference_marks": [
     {
       "label": "Anatase",
@@ -373,28 +386,41 @@
   "peak_labels": [
     {
       "series": "T600",
+      "series_key": "T600",
       "text": "A(101)",
       "x_requested": 25.3,
       "window": 0.3,
       "x_peak": 25.32,
       "y_peak": 2.35,
       "is_local_max": true,
-      "offset_from_requested": 0.019999999999999574
+      "offset_from_requested": 0.019999999999999574,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[0]",
+      "placed": {
+        "ha": "beside-left",
+        "dy": 0.0,
+        "auto": true
+      }
     },
     {
       "series": "T800",
+      "series_key": "T800",
       "text": "R(110)",
       "x_requested": 27.44,
       "window": 0.3,
       "x_peak": 27.44,
       "y_peak": 3.7,
       "is_local_max": true,
-      "offset_from_requested": 0.0
+      "offset_from_requested": 0.0,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[1]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     }
-  ],
-  "check": {
-    "passed": true,
-    "errors": 0,
-    "warnings": 0
-  }
+  ]
 }

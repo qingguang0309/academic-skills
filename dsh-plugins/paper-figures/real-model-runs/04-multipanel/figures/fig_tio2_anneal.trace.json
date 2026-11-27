@@ -1,0 +1,466 @@
+{
+  "figure": "fig_tio2_anneal",
+  "checked_at": "2026-11-27T19:38:54+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T19:38:47+00:00",
+  "summary": "56/56 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/fig_tio2_anneal.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/fig_tio2_anneal.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/fig_tio2_anneal.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/fig_tio2_anneal.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/fig_tio2_anneal.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "a:xrd400",
+      "path": "data/xrd/TiO2_400C.xy",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "a:xrd400",
+      "rows": 3501,
+      "expected": 3501
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "a:xrd400",
+      "header_line": 7
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "a:xrd400",
+      "selected": 3501,
+      "expected": 3501,
+      "file_lines": [
+        8,
+        3508
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "a:xrd400",
+      "n_raw_selected": 3501,
+      "n_plotted": 3501,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "a:xrd400",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "a:xrd400",
+      "raw_argmax_x": 25.34,
+      "plotted_argmax_x": 25.34,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "a:xrd600",
+      "path": "data/xrd/TiO2_600C.xy",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "a:xrd600",
+      "rows": 3501,
+      "expected": 3501
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "a:xrd600",
+      "header_line": 7
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "a:xrd600",
+      "selected": 3501,
+      "expected": 3501,
+      "file_lines": [
+        8,
+        3508
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "a:xrd600",
+      "n_raw_selected": 3501,
+      "n_plotted": 3501,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize",
+        "offset"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "a:xrd600",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "a:xrd600",
+      "raw_argmax_x": 25.32,
+      "plotted_argmax_x": 25.32,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "a:xrd800",
+      "path": "data/xrd/TiO2_800C.xy",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "a:xrd800",
+      "rows": 3501,
+      "expected": 3501
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "a:xrd800",
+      "header_line": 7
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "a:xrd800",
+      "selected": 3501,
+      "expected": 3501,
+      "file_lines": [
+        8,
+        3508
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "a:xrd800",
+      "n_raw_selected": 3501,
+      "n_plotted": 3501,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize",
+        "offset"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "a:xrd800",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "a:xrd800",
+      "raw_argmax_x": 27.44,
+      "plotted_argmax_x": 27.44,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "b:ram400",
+      "path": "data/raman/TiO2_400C_raman.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "b:ram400",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "b:ram400",
+      "header_line": 4
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "b:ram400",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        5,
+        1605
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "b:ram400",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "b:ram400",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "b:ram400",
+      "raw_argmax_x": 144.0,
+      "plotted_argmax_x": 144.0,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "b:ram600",
+      "path": "data/raman/TiO2_600C_raman.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "b:ram600",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "b:ram600",
+      "header_line": 4
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "b:ram600",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        5,
+        1605
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "b:ram600",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize",
+        "offset"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "b:ram600",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "b:ram600",
+      "raw_argmax_x": 144.5,
+      "plotted_argmax_x": 144.5,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "b:ram800",
+      "path": "data/raman/TiO2_800C_raman.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "b:ram800",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "b:ram800",
+      "header_line": 4
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "b:ram800",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        5,
+        1605
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "b:ram800",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize",
+        "offset"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "b:ram800",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "b:ram800",
+      "raw_argmax_x": 445.5,
+      "plotted_argmax_x": 445.5,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "c:phase",
+      "path": "data/phase_content.csv",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "c:phase",
+      "rows": 5,
+      "expected": 5
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "c:phase",
+      "header_line": 8
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "c:phase",
+      "selected": 5,
+      "expected": 5,
+      "file_lines": [
+        9,
+        13
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "c:phase",
+      "n_raw_selected": 5,
+      "n_plotted": 5,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": []
+    },
+    {
+      "check": "yerr_match",
+      "ok": true,
+      "series": "c:phase",
+      "max_abs_dyerr": 0.0
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "c:phase",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "c:phase",
+      "raw_argmax_x": 400.0,
+      "plotted_argmax_x": 400.0,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

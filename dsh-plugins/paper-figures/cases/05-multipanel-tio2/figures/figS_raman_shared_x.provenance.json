@@ -1,0 +1,410 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "figS_raman_shared_x",
+  "type": "composite",
+  "created": "2026-11-27T19:42:16+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.2.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    85.0,
+    80.0
+  ],
+  "journal": "wiley",
+  "outputs": {
+    "pdf": {
+      "path": "figures/figS_raman_shared_x.pdf",
+      "sha256": "1a9ca288dc7b4fb4167dd2d78aa5f1d89a6169c995eb0a7be77b89a0ba6d7825"
+    },
+    "png": {
+      "path": "figures/figS_raman_shared_x.png",
+      "sha256": "9d7db92d3c431ecc0d81272b3f2d33a52f6338360892c1d027d8e8338aec5b03"
+    },
+    "plotted": {
+      "path": "figures/figS_raman_shared_x.plotted.json",
+      "sha256": "40b30a6ffc97b626badb46ada78497cede775c47f61695dd7ba92338f8494f60"
+    },
+    "spec": {
+      "path": "figures/figS_raman_shared_x.spec.json",
+      "sha256": "ae65b3b5bd1f443f046d0b6df93e1461948d4cae6d427eeafb979bba4c63da1d"
+    },
+    "script": {
+      "path": "figures/figS_raman_shared_x.py",
+      "sha256": "e88a71b4bec4b546c3637b6175c51122cd687846c962f29dd3911d3c6077f7bd"
+    }
+  },
+  "series": [
+    {
+      "id": "T400",
+      "key": "a:T400",
+      "panel": "a",
+      "label": "400 °C",
+      "color": "#0072B2",
+      "source": {
+        "path": "data/raman/TiO2_400C_raman.txt",
+        "sha256": "58d4dcc6ad0d98a3c37d943792a966783ee503ccbe9d51bb2475586663b32385",
+        "bytes": 22626,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 4,
+          "first_data_line": 5,
+          "last_data_line": 1605,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Raman shift (cm-1)",
+            "Intensity (a.u.)"
+          ],
+          "skipped_lines_before_data": 4,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Raman shift (cm-1)",
+        "index": 0,
+        "unit_raw": "cm-1",
+        "unit_plotted": "cm-1"
+      },
+      "y": {
+        "column": "Intensity (a.u.)",
+        "index": 1,
+        "unit_raw": "a.u.",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 5,
+        "file_line_last": 1605,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min",
+          "subtracted": 0.02682
+        },
+        {
+          "op": "normalize",
+          "method": "max",
+          "divisor": 1.01341
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 144.0,
+        "plotted_argmax_x": 144.0
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          100.0,
+          900.0
+        ],
+        "y_range": [
+          0.0,
+          1.0
+        ],
+        "arrays_sha256": "deab4e4f06bf5db4785773e32761b92d16e59d37065c8080af523d92adaa623d"
+      }
+    },
+    {
+      "id": "T800",
+      "key": "b:T800",
+      "panel": "b",
+      "label": "800 °C",
+      "color": "#D55E00",
+      "source": {
+        "path": "data/raman/TiO2_800C_raman.txt",
+        "sha256": "f4cab1384d94e58fdd3f94c558a8a695f7a4a920a48ce6de2dd693df34501d2b",
+        "bytes": 22626,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 4,
+          "first_data_line": 5,
+          "last_data_line": 1605,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Raman shift (cm-1)",
+            "Intensity (a.u.)"
+          ],
+          "skipped_lines_before_data": 4,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Raman shift (cm-1)",
+        "index": 0,
+        "unit_raw": "cm-1",
+        "unit_plotted": "cm-1"
+      },
+      "y": {
+        "column": "Intensity (a.u.)",
+        "index": 1,
+        "unit_raw": "a.u.",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 5,
+        "file_line_last": 1605,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min",
+          "subtracted": 0.03157
+        },
+        {
+          "op": "normalize",
+          "method": "max",
+          "divisor": 0.62342
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 445.5,
+        "plotted_argmax_x": 445.5
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          100.0,
+          900.0
+        ],
+        "y_range": [
+          0.0,
+          1.0
+        ],
+        "arrays_sha256": "065b96f0535e3fb424b299d320ef53612ff724ba3b88c873de353a9891b5b602"
+      }
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "panel_label_style": "(a)",
+  "layout": [
+    [
+      "a"
+    ],
+    [
+      "b"
+    ]
+  ],
+  "panels": [
+    {
+      "id": "a",
+      "letter": "(a)",
+      "type": "raman",
+      "axes": {
+        "xlabel": "",
+        "ylabel": "Intensity (a.u.)",
+        "xlim": [
+          100.0,
+          900.0
+        ],
+        "ylim": [
+          -0.05,
+          1.165
+        ],
+        "x_reversed": false,
+        "shared": [
+          {
+            "axis": "x",
+            "with": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      },
+      "series": [
+        "a:T400"
+      ],
+      "sources": [
+        "data/raman/TiO2_400C_raman.txt"
+      ],
+      "reference_marks": [],
+      "peak_labels": [
+        {
+          "series": "T400",
+          "series_key": "a:T400",
+          "text": "E$_\\mathrm{g}$",
+          "x_requested": 144.0,
+          "window": 6.0,
+          "x_peak": 144.0,
+          "y_peak": 1.0,
+          "is_local_max": true,
+          "offset_from_requested": 0.0,
+          "ha": "auto",
+          "dy": 0.0,
+          "field": "panels[0].peak_labels[0]",
+          "placed": {
+            "ha": "center",
+            "dy": 0.0,
+            "auto": true
+          }
+        },
+        {
+          "series": "T400",
+          "series_key": "a:T400",
+          "text": "B$_\\mathrm{1g}$",
+          "x_requested": 399.0,
+          "window": 10.0,
+          "x_peak": 399.5,
+          "y_peak": 0.24014959394519492,
+          "is_local_max": true,
+          "offset_from_requested": 0.5,
+          "ha": "auto",
+          "dy": 0.0,
+          "field": "panels[0].peak_labels[1]",
+          "placed": {
+            "ha": "center",
+            "dy": 0.0,
+            "auto": true
+          }
+        },
+        {
+          "series": "T400",
+          "series_key": "a:T400",
+          "text": "A$_\\mathrm{1g}$+B$_\\mathrm{1g}$",
+          "x_requested": 516.0,
+          "window": 10.0,
+          "x_peak": 514.5,
+          "y_peak": 0.22186479312420443,
+          "is_local_max": true,
+          "offset_from_requested": -1.5,
+          "ha": "auto",
+          "dy": 0.0,
+          "field": "panels[0].peak_labels[2]",
+          "placed": {
+            "ha": "center",
+            "dy": 0.0,
+            "auto": true
+          }
+        },
+        {
+          "series": "T400",
+          "series_key": "a:T400",
+          "text": "E$_\\mathrm{g}$",
+          "x_requested": 639.0,
+          "window": 10.0,
+          "x_peak": 638.0,
+          "y_peak": 0.30262184111070545,
+          "is_local_max": true,
+          "offset_from_requested": -1.0,
+          "ha": "auto",
+          "dy": 0.0,
+          "field": "panels[0].peak_labels[3]",
+          "placed": {
+            "ha": "center",
+            "dy": 0.0,
+            "auto": true
+          }
+        }
+      ],
+      "fit": null
+    },
+    {
+      "id": "b",
+      "letter": "(b)",
+      "type": "raman",
+      "axes": {
+        "xlabel": "Raman shift (cm$^{-1}$)",
+        "ylabel": "Intensity (a.u.)",
+        "xlim": [
+          100.0,
+          900.0
+        ],
+        "ylim": [
+          -0.05,
+          1.165
+        ],
+        "x_reversed": false,
+        "shared": [
+          {
+            "axis": "x",
+            "with": [
+              "a",
+              "b"
+            ]
+          }
+        ]
+      },
+      "series": [
+        "b:T800"
+      ],
+      "sources": [
+        "data/raman/TiO2_800C_raman.txt"
+      ],
+      "reference_marks": [],
+      "peak_labels": [
+        {
+          "series": "T800",
+          "series_key": "b:T800",
+          "text": "E$_\\mathrm{g}$",
+          "x_requested": 447.0,
+          "window": 10.0,
+          "x_peak": 445.5,
+          "y_peak": 1.0,
+          "is_local_max": true,
+          "offset_from_requested": -1.5,
+          "ha": "auto",
+          "dy": 0.0,
+          "field": "panels[1].peak_labels[0]",
+          "placed": {
+            "ha": "center",
+            "dy": 0.0,
+            "auto": true
+          }
+        },
+        {
+          "series": "T800",
+          "series_key": "b:T800",
+          "text": "A$_\\mathrm{1g}$",
+          "x_requested": 612.0,
+          "window": 10.0,
+          "x_peak": 612.0,
+          "y_peak": 0.8571268165923455,
+          "is_local_max": true,
+          "offset_from_requested": 0.0,
+          "ha": "auto",
+          "dy": 0.0,
+          "field": "panels[1].peak_labels[1]",
+          "placed": {
+            "ha": "center",
+            "dy": 0.0,
+            "auto": true
+          }
+        }
+      ],
+      "fit": null
+    }
+  ]
+}

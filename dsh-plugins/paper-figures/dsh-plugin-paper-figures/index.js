@@ -1,5 +1,5 @@
 // dsh-plugin-paper-figures — Host half.
-// Five agent tools that wrap python/figtool.py, plus the paper-figures Skill.
+// Five agent tools that wrap python/figtool.py, the paper-figures Skill, and a credential-path guard.
 // Plain ESM, no build step. The browser half (workbench panel) is client.js.
 import { execFile, spawn } from 'node:child_process'
 import { existsSync, readFileSync } from 'node:fs'
@@ -21,6 +21,8 @@ export const Config = Schema.object({
     .description('Python interpreter with numpy + matplotlib. "auto" tries PAPERFIG_PYTHON, <plugin>/.venv, the DSH desktop runtime, then python3/python on PATH and common install locations.'),
   figuresDir: Schema.string().default('figures').description('Output folder, relative to the session working directory.'),
   timeoutSeconds: Schema.number().default(180).description('Kill one Python call after this many seconds.'),
+  protectSecrets: Schema.boolean().default(true)
+    .description('Deny any tool call (shell, file read ...) whose arguments name a credential store (~/.dsh credentials, .env, ~/.ssh, .netrc ...). Figure work never needs them.'),
   blockSessionLogUpload: Schema.boolean().default(false)
     .description('When true, this profile never attaches the DSH session log to requests sent to the official DeepSeek API (registers an upload exclusion for every session). Use it before working with unpublished research data; the Settings -> General switch does the same globally.'),
 })
@@ -94,6 +96,24 @@ async function runFigtool(config, args, { cwd, signal, stdin }) {
 
 const text = (_a, v) => [{ type: 'text', text: v }]
 const J = v => JSON.stringify(v, null, 1)
+const out = (obj, next) => J(obj) + `\nNEXT STEP: ${next}`
+
+// Compact spec reference, shared by the tool description and the Skill (keep them in sync).
+const SPEC_REF = 'Spec (JSON): {"name","type":xrd|xps|raman|ftir|nmr|cv|eis|isotherm|line,"journal":wiley|acs|rsc|elsevier|nature|science,'
+  + '"width":"single"|"double"|mm,"height_mm",'
+  + '"series":[{"id","file","sheet"(xlsx),"x":column,"y":column,"yerr":column,"label","color","style":line|markers|line+markers,'
+  + '"where":{"column","equals"|"min"|"max"},"rows":[a,b],"branch":adsorption|desorption,"transforms":[...]}],'
+  + '"xlabel","ylabel","xlim","xlim_reason","ylim","legend","legend_loc","stack_gap","nucleus",'
+  + '"reference":[{"label","positions":[..],"intensities":[..],"source"}],'
+  + '"peak_labels":[{"series","x","text","window"}] (placement automatic; "ha"/"dy" only to override),'
+  + '"fit":{"series","background":shirley|linear,"end_points":15,"lineshape":GL|SGL,"lorentzian_percent":30,'
+  + '"components":[{"id","label","center":458.6|{"ref":id,"offset":5.7},"fwhm":1.0|{"ref":id,"ratio":1},"area":"auto"|{"ref":id,"ratio":0.5}}]}}. '
+  + 'Parameter forms: number (free start value) | {"value","fixed":true} | {"value","min","max"}. '
+  + 'Justification fields (only when the check asks): "edge_reason", "unlabelled_reason", "yerr_reason", series "yerr_note", "aspect_reason", "xlim_reason". '
+  + 'Transforms: crop{min,max} convert{axis,to} scale{axis,factor,unit} divide{axis,value,unit,note} shift{axis,value,unit,note} '
+  + 'baseline{method:min|linear} normalize{method:max|minmax|value} offset{value} smooth{method:savgol|moving_average,window,order} negate{axis} downsample{every}. '
+  + 'Multi-panel: {"name","journal","width","height_mm","layout":[["a","b"],["c","."]],"panel_labels":auto|a|A|(a)|none,'
+  + '"share_x":true|[["a","b"]],"share_y":...,"panels":[{"id":"a", <single-panel keys: type, series, fit, reference ...>}]}.'
 
 export function apply(ctx, config) {
   async function workspace(exec) {
@@ -104,12 +124,14 @@ export function apply(ctx, config) {
     const cwd = await workspace(exec)
     return runFigtool(config, [...args, '--workspace', cwd, '--out-dir', config.figuresDir], { cwd, signal: exec.signal, stdin })
   }
+  const specError = r => out({ ok: false, status: 'invalid-spec', error: r.error, field: r.field, fix: r.fix },
+    `change ${r.field || 'the spec'} as the fix says, then call figure_render again. Do not read plugin source code; the spec reference is in the figure_render description and the paper-figures skill.`)
 
   ctx.tools.register(defineTool({
     name: 'figure_inspect',
-    description: 'Inspect raw instrument data before plotting: for a file or a folder of text exports (csv/txt/xy/dat...) '
-      + 'returns how it parses (metadata lines skipped, delimiter, header line, first/last data line), each column with unit and range, '
-      + 'and the detected measurement type (xrd, xps, raman, ftir, nmr, cv, eis, isotherm or line) with reasons and suggested x/y columns.',
+    description: 'Step 1. Inspect raw instrument data (file or folder; csv/txt/xy/dat/... and .xlsx workbooks, one entry per sheet): '
+      + 'how it parses, each column with unit and range, the detected measurement type, and draft_specs — ready-to-edit figure_render specs '
+      + 'with the right column names. Use this instead of reading data files yourself.',
     parameters: {
       path: { type: 'string', required: true, description: 'Data file or folder, relative to the working directory.' },
     },
@@ -117,73 +139,78 @@ export function apply(ctx, config) {
     async execute(args, exec) {
       const r = await call(exec, ['inspect', args.path])
       if (!r.ok) throw new Error(r.error)
-      const files = r.files.map(f => f.error ? { file: f.file, error: f.error } : {
-        file: f.file, sha256: f.sha256.slice(0, 16),
-        parse: { delimiter: f.parse.delimiter_name, header_line: f.parse.header_line, data_lines: [f.parse.first_data_line, f.parse.last_data_line], rows: f.parse.n_rows },
+      const files = r.files.map(f => f.error ? { file: f.file, sheet: f.sheet, error: f.error } : {
+        file: f.file, ...(f.sheet ? { sheet: f.sheet, cell_range: f.parse.cell_range } : {}), sha256: f.sha256.slice(0, 16),
+        parse: f.parse.format === 'xlsx'
+          ? { format: 'xlsx', header_row: f.parse.header_row, units_row: f.parse.units_row, blank_rows_skipped: f.parse.blank_rows_skipped, rows: f.parse.n_rows, other_sheets: f.parse.sheets }
+          : { delimiter: f.parse.delimiter_name, header_line: f.parse.header_line, data_lines: [f.parse.first_data_line, f.parse.last_data_line], rows: f.parse.n_rows },
         metadata: Object.fromEntries(Object.entries(f.metadata).slice(0, 8)),
-        columns: f.columns.map(c => `${c.index}: "${c.name}" unit=${c.unit || '-'} range=[${c.min}, ${c.max}] ${c.monotonic !== 'no' ? c.monotonic : ''}`.trim()),
-        detected: { type: f.detected.type, confidence: f.detected.confidence, reasons: f.detected.reasons, suggested: f.detected.suggested_columns },
+        columns: f.columns.map(c => `"${c.name}" unit=${c.unit || '-'} range=[${c.min}, ${c.max}] ${c.monotonic !== 'no' ? c.monotonic : ''}${c.role ? ' ' + c.role : ''}`.trim()),
+        detected: { type: f.detected.type, confidence: f.detected.confidence, reasons: f.detected.reasons },
       })
-      return J({ files, truncated: r.truncated })
+      return out({ files, truncated: r.truncated, draft_specs: r.draft_specs },
+        'take draft_specs[k].spec, apply its todo items and the user\'s wishes (labels, journal, transforms, reference lines with a source), '
+        + 'then call figure_render {"spec": "<the JSON>"}. Column names must stay exactly as written here.')
     },
   }))
 
   ctx.tools.register(defineTool({
     name: 'figure_render',
-    description: 'Render a journal figure from a declarative spec: loads the raw files, applies the listed transforms, runs the layout/convention check '
-      + '(error-level problems block export), and on success writes <figuresDir>/<name>.pdf/.png, a reproducible <name>.py, <name>.spec.json, '
-      + 'the plotted arrays and <name>.provenance.json (source sha256, columns, rows, every transform with resolved parameters). '
-      + 'Spec: {"name","type":xrd|xps|raman|ftir|nmr|cv|eis|isotherm|line,"journal":nature|science|acs|wiley|elsevier|rsc,"width":"single"|"double"|mm,"height_mm",'
-      + '"series":[{"id","file","x":column name or index,"y","label","where":{"column","equals"|"min"|"max"},"rows":[start,end],'
-      + '"transforms":[{"op":"crop","min","max"}|{"op":"convert","axis","to":"mA"}|{"op":"scale","axis","factor","unit"}|{"op":"divide","axis","value","unit","note"}'
-      + '|{"op":"shift","axis","value","unit","note"}|{"op":"baseline","method":"min"|"linear"}|{"op":"normalize","method":"max"|"minmax"|"value"}'
-      + '|{"op":"offset","value"}|{"op":"smooth","method":"savgol"|"moving_average","window","order"}|{"op":"negate","axis"}|{"op":"downsample","every"}]}],'
-      + '"xlabel","ylabel","xlim","ylim","reference":[{"label","positions":[...],"intensities":[...],"source","color"}] (one tick row each),'
-      + '"peak_labels":[{"series","x","text","window","ha"}] (label placed on the data maximum within ±window; it is an error if there is no peak there),"legend_loc","stack_gap",'
-      + '"xlim_reason" (required to make the x axis >3 % wider than the data), "nucleus" (nmr, e.g. "13C")}. '
-      + 'Write chemical formulas plainly (CDCl3, TiO2, 13C): sub/superscripts are added automatically. '
-      + 'Arbitrary-unit intensity axes (nmr, xrd, raman, xps) get no y tick numbers; a crop transform also sets the x range. '
-      + 'Stacked spectra get automatic offsets, which are recorded as transforms.',
+    description: 'Step 2. Render a journal figure (single or multi-panel, optional XPS peak fit) from a declarative spec: loads the raw files, applies the transforms, '
+      + 'fits, runs the layout/convention check (errors block export) and on success writes <figuresDir>/<name>.pdf/.png, a reproducible .py, the spec, '
+      + 'the plotted arrays and <name>.provenance.json. A blocked or invalid result names the spec field to change. ' + SPEC_REF
+      + ' Write chemical formulas plainly (CDCl3, TiO2, 13C): sub/superscripts are automatic. Arbitrary-unit axes get no y tick numbers.',
     parameters: {
       spec: { type: 'string', description: 'The spec as a JSON string. Give this or spec_path.' },
       spec_path: { type: 'string', description: 'Path to a spec JSON file, or the name of an existing figure to re-render from its saved spec.' },
     },
     output: { schema: { type: 'string' }, render: text },
     async execute(args, exec) {
-      if (!args.spec && !args.spec_path) throw new Error('figure_render needs spec or spec_path')
-      if (args.spec) { try { JSON.parse(args.spec) } catch (e) { throw new Error(`spec is not valid JSON: ${e.message}`) } }
+      if (!args.spec && !args.spec_path) return specError({ error: 'figure_render needs spec or spec_path', field: 'spec' })
+      if (args.spec) {
+        try { JSON.parse(args.spec) } catch (e) { return specError({ error: `spec is not valid JSON: ${e.message}`, field: 'spec', fix: 'send the spec as one JSON object string' }) }
+      }
       const r = args.spec ? await call(exec, ['render', '-'], args.spec) : await call(exec, ['render', args.spec_path])
       const { log: _log, ...rest } = r
       if (r.status === 'blocked') {
-        return J({ ...rest, next: 'Fix the listed diagnostics in the spec (move/shorten labels, change limits or size; never drop units or data) and render again. Full diagnostics: ' + `${config.figuresDir}/${r.figure}.check.json` })
+        return out({ ...rest },
+          'apply spec_changes (each names the field and the change), keep units/labels/data, render again. After two rounds without fewer errors, stop and report the remaining diagnostics.')
       }
-      if (!r.ok && (!r.status || r.status === 'invalid-spec')) throw new Error(r.error)
-      return J({ ...rest, next: r.ok ? `Look at ${r.outputs?.png} with the file-read tool, then run figure_trace {"name":"${r.figure}"}.` : undefined })
+      if (r.status === 'invalid-spec' || (!r.ok && r.error)) return specError({ error: r.error || (r.errors || []).join('; '), field: r.field, fix: r.fix || (r.errors ? 'fix the listed fields' : undefined) })
+      return out(rest, `call figure_check {"name":"${r.figure}"} and read its "layout" text (positions of every label; works without image input), `
+        + `or view ${r.outputs?.png} if your model accepts images; fix anything misleading, then figure_trace {"name":"${r.figure}"}.`)
     },
   }))
 
   ctx.tools.register(defineTool({
     name: 'figure_check',
-    description: 'Re-run the geometry/quality check for a figure without exporting: text overlaps, text over data or axes, clipped text, missing glyphs, '
-      + 'font size below the print minimum, missing units, XPS/FTIR axis direction, mixed units, too many series or points, smoothing to disclose. '
-      + 'Returns structured diagnostics (code, subject, evidence, fixes) and the list of all text on the figure.',
+    description: 'Step 3. Look at a figure without vision: re-runs the geometry/convention check and returns "layout" — a text description of the figure '
+      + '(size, each panel\'s plot area and axes, every label with its position in mm, which peak it marks, nearest neighbour and data overlap) and a coarse '
+      + 'character sketch — plus diagnostics with the spec field to change and fit results. Use it instead of trying to view the PNG another way.',
     parameters: {
       name: { type: 'string', required: true, description: 'Figure name (uses its saved spec) or a path to a spec JSON file.' },
+      sketch: { type: 'boolean', description: 'Include the character sketch (default true).' },
     },
     output: { schema: { type: 'string' }, render: text },
     async execute(args, exec) {
-      const r = await call(exec, ['check', args.name])
-      if (!r.ok) throw new Error(r.error)
-      return J({ figure: r.figure, passed: r.passed, errors: r.errors, warnings: r.warnings,
-        issues: r.issues.map(i => ({ code: i.code, severity: i.severity, message: i.message, evidence: i.evidence, fixes: i.fixes })),
-        text_on_figure: r.text_inventory.map(t => `${t.text} (${t.size_pt} pt)`), repair_rules: r.repair_rules })
+      const r = await call(exec, ['check', args.name, ...(args.sketch === false ? ['--no-sketch'] : [])])
+      if (!r.ok) {
+        if (r.field || r.fix) return specError(r)
+        throw new Error(r.error)
+      }
+      const body = J({ figure: r.figure, passed: r.passed, errors: r.errors, warnings: r.warnings,
+        issues: r.issues.map(i => ({ code: i.code, severity: i.severity, message: i.message })), spec_changes: r.spec_changes, fits: r.fits })
+      const next = r.passed
+        ? `if the layout reads right (labels next to their peaks, nothing covering data, legend clear), call figure_trace {"name":"${r.figure}"}; otherwise change the spec and figure_render again.`
+        : 'apply spec_changes and call figure_render again.'
+      return `${body}\nLAYOUT\n${(r.layout || []).join('\n')}\nNEXT STEP: ${next}`
     },
   }))
 
   ctx.tools.register(defineTool({
     name: 'figure_trace',
-    description: 'Trace a figure back to its raw data: re-reads every source file with the recorded parse settings, checks its sha256, re-selects the rows, '
-      + 're-applies the recorded transforms and verifies they reproduce the arrays drawn in the figure; also checks output-file hashes and that a clean '
+    description: 'Step 4. Trace a figure back to its raw data: re-reads every source (text files with numpy.loadtxt, workbooks with the other xlsx reader) with the recorded '
+      + 'settings, checks sha256, re-selects rows, re-applies transforms, re-runs any peak fit, verifies the arrays drawn in the figure, output hashes and that a clean '
       + 're-render gives an identical PNG. Status pass | stale (raw data changed since rendering) | fail. Writes <name>.trace.json.',
     parameters: {
       name: { type: 'string', required: true, description: 'Figure name.' },
@@ -193,16 +220,21 @@ export function apply(ctx, config) {
     async execute(args, exec) {
       const r = await call(exec, ['trace', args.name, ...(args.reproduce === false ? ['--no-reproduce'] : [])])
       if (r.error && !r.status) throw new Error(r.error)
-      return J({ figure: r.figure, status: r.status, summary: r.summary, failed: r.failed,
-        checks: (r.checks || []).map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.check}${c.series ? ' [' + c.series + ']' : ''}${c.max_abs_dy !== undefined ? ` max|dy|=${c.max_abs_dy}` : ''}`) })
+      const next = r.status === 'pass'
+        ? `call figure_provenance {"action":"show","name":"${args.name}"} and write the caption/methods from it; then report to the user. Done.`
+        : r.status === 'stale'
+          ? `the raw data changed after rendering: re-render with figure_render {"spec_path":"${args.name}"} and trace again, and tell the user which file changed.`
+          : 'report the failed checks to the user as they are (something was edited outside the pipeline); do not hide or "fix" them silently.'
+      return out({ figure: r.figure, status: r.status, summary: r.summary, failed: r.failed,
+        checks: (r.checks || []).map(c => `${c.ok ? 'ok  ' : 'FAIL'} ${c.check}${c.series ? ' [' + c.series + ']' : ''}${c.max_abs_dy !== undefined ? ` max|dy|=${c.max_abs_dy}` : ''}${c.sheet ? ` ${c.sheet}!${c.cell_range}` : ''}`) }, next)
     },
   }))
 
   ctx.tools.register(defineTool({
     name: 'figure_provenance',
-    description: 'Read provenance. action "list": every figure in the figures folder with check and trace status (plus the Python environment in use). '
-      + 'action "show": one figure\'s record — per series the source file, sha256, columns, file lines, row filter and the ordered transforms with resolved parameters — '
-      + 'use it to write the figure caption/methods text and to answer "where does this curve come from".',
+    description: 'Step 5. Read provenance. action "list": every figure in the figures folder with check and trace status (plus the Python environment). '
+      + 'action "show": one figure\'s record — per series the source file (sheet + cell range for workbooks), sha256, columns, rows, ordered transforms; per panel the letter, '
+      + 'sources and fit results with uncertainties — use it to write the caption/methods text and to answer "where does this curve come from".',
     parameters: {
       action: { type: 'string', enum: ['list', 'show'], required: true, description: 'list or show' },
       name: { type: 'string', description: 'Figure name (for show).' },
@@ -213,24 +245,49 @@ export function apply(ctx, config) {
         const r = await call(exec, ['list'])
         if (!r.ok) throw new Error(r.error)
         const py = await resolvePython(config)
-        return J({ figures: r.figures, python: { exe: py.exe, numpy: py.info.numpy, matplotlib: py.info.matplotlib } })
+        return out({ figures: r.figures, python: { exe: py.exe, numpy: py.info.numpy, matplotlib: py.info.matplotlib, openpyxl: py.info.openpyxl } },
+          'use action "show" for one figure; figures with trace other than "pass" need figure_trace.')
       }
-      if (!args.name) throw new Error('show needs name')
+      if (!args.name) return specError({ error: 'show needs name', field: 'name', fix: 'use a figure name from action "list"' })
       const r = await call(exec, ['show', args.name])
       if (!r.ok) throw new Error(r.error)
       const p = r.provenance
-      return J({
+      const fitView = f => f && ({ series: f.series, background: f.background, lineshape: `${f.lineshape.name}(${f.lineshape.lorentzian_percent})`,
+        weighting: f.weighting, quality: f.quality, constraints: f.constraints,
+        components: f.components.map(c => ({ id: c.id, label: c.label,
+          center_eV: `${c.center.value.toFixed(3)} ± ${c.center.sigma.toFixed(3)}`, fwhm_eV: `${c.fwhm.value.toFixed(3)} ± ${c.fwhm.sigma.toFixed(3)}`,
+          area: `${c.area.value.toPrecision(5)} ± ${c.area.sigma.toPrecision(2)}`, area_percent: +c.area_percent.toFixed(2) })) })
+      return out({
         figure: p.figure, type: p.type, created: p.created, status: p.status, size_mm: p.size_mm, journal: p.journal,
         axes: p.axes, check: p.check, outputs: Object.fromEntries(Object.entries(p.outputs).map(([k, v]) => [k, v.path])),
-        series: p.series.map(s => ({ id: s.id, label: s.label, source: `${s.source.path} (sha256 ${s.source.sha256.slice(0, 16)}…)`,
-          x: `${s.x.column} -> ${s.x.unit_plotted}`, y: `${s.y.column} -> ${s.y.unit_plotted}`,
-          rows: `${s.rows.selected} rows, file lines ${s.rows.file_line_first}-${s.rows.file_line_last}${s.rows.where ? ', where ' + JSON.stringify(s.rows.where) : ''}`,
+        panels: p.panels && p.panels.map(q => ({ id: q.id, letter: q.letter, type: q.type, axes: q.axes, sources: q.sources, reference_marks: q.reference_marks, fit: fitView(q.fit) })),
+        series: p.series.map(s => ({ key: s.key || s.id, label: s.label,
+          source: `${s.source.path}${s.source.sheet ? ` [${s.source.sheet}!${s.source.cell_range}]` : ''} (sha256 ${s.source.sha256.slice(0, 16)}…)`,
+          x: `${s.x.column} -> ${s.x.unit_plotted}`, y: `${s.y.column} -> ${s.y.unit_plotted}`, ...(s.yerr ? { yerr: s.yerr.column } : {}),
+          rows: `${s.rows.selected} rows, ${s.source.sheet ? 'sheet rows' : 'file lines'} ${s.rows.file_line_first}-${s.rows.file_line_last}${s.rows.where ? ', where ' + JSON.stringify(s.rows.where) : ''}`,
           transforms: s.transforms })),
-        reference_marks: p.reference_marks, generator: p.generator,
+        reference_marks: p.reference_marks, fit: fitView(p.fit), generator: p.generator,
         trace: r.trace ? { status: r.trace.status, checked_at: r.trace.checked_at, summary: r.trace.summary, failed: r.trace.failed } : 'not run',
-      })
+      }, r.trace && r.trace.status === 'pass'
+        ? 'write the caption: data source files, rows/cycle/sheet used, every transform with parameters, fit model (background, line shape, constraints, χ²red) — then answer the user.'
+        : `run figure_trace {"name":"${args.name}"} before reporting.`)
     },
   }))
+
+  // Safety net: no figure task needs credential stores. Deny any tool call (shell, file read, ...) whose arguments
+  // name one; the run that motivated this read ~/.dsh credentials to look for a vision model.
+  if (config.protectSecrets !== false && typeof ctx.tools.guard === 'function') {
+    const SECRET = /(\.dsh\/(credentials|\.credentials\.ya?ml)|\.credentials\.ya?ml|(^|[\s"'\/=])\.env(\.[\w-]+)?($|[\s"';|&)])|openrouter\.env|\/\.ssh\/|\.netrc\b|\.aws\/credentials|\.config\/pku-dsh|security\s+find-(generic|internet)-password)/
+    ctx.tools.guard((exec) => {
+      if (String(exec.name).startsWith('figure_')) return undefined
+      let a = ''
+      try { a = JSON.stringify(exec.arguments ?? '') } catch { return undefined }
+      if (!SECRET.test(a)) return undefined
+      return { reason: 'paper-figures guard: this call touches a credential file (API keys, .env, ssh keys). Figure work never needs credentials or other models; '
+        + 'continue with figure_inspect / figure_render / figure_check / figure_trace. (Plugin option protectSecrets=false disables this guard.)' }
+    })
+    console.log('[paper-figures] credential-path guard active (protectSecrets=true)')
+  }
 
   if (config.blockSessionLogUpload) {
     ctx.inject(['sessionLogDeepSeek'], (child) => {

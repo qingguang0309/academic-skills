@@ -1,0 +1,168 @@
+{
+  "figure": "fig_N2_isotherm_77K",
+  "checked_at": "2026-11-27T19:40:24+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T19:40:19+00:00",
+  "summary": "20/20 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/fig_N2_isotherm_77K.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/fig_N2_isotherm_77K.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/fig_N2_isotherm_77K.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/fig_N2_isotherm_77K.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/fig_N2_isotherm_77K.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "path": "data/TiO2_N2_77K.xlsx",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "rows": 30,
+      "expected": 30,
+      "sheet": "Adsorption",
+      "cell_range": "A10:B39",
+      "reader_render": "openpyxl 3.1.5",
+      "reader_trace": "stdlib zip+xml"
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "header_row": 8,
+      "header": "Relative Pressure (P/P0) | Quantity Adsorbed (cm³/g STP)"
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "selected": 30,
+      "expected": 30,
+      "file_lines": [
+        10,
+        39
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "n_raw_selected": 30,
+      "n_plotted": 30,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": []
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "TiO2_N2_77K_Adsorption",
+      "raw_argmax_x": 0.99,
+      "plotted_argmax_x": 0.99,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "path": "data/TiO2_N2_77K.xlsx",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "rows": 25,
+      "expected": 25,
+      "sheet": "Desorption",
+      "cell_range": "A9:B35",
+      "reader_render": "openpyxl 3.1.5",
+      "reader_trace": "stdlib zip+xml"
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "header_row": 8,
+      "header": "Relative Pressure (P/P0) | Quantity Adsorbed (cm³/g STP)"
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "selected": 25,
+      "expected": 25,
+      "file_lines": [
+        9,
+        35
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "n_raw_selected": 25,
+      "n_plotted": 25,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": []
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "TiO2_N2_77K_Desorption",
+      "raw_argmax_x": 0.99,
+      "plotted_argmax_x": 0.99,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

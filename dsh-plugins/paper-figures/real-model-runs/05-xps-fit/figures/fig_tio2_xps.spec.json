@@ -1,0 +1,114 @@
+{
+  "name": "fig_tio2_xps",
+  "journal": "wiley",
+  "width": "double",
+  "height_mm": 100,
+  "layout": [
+    [
+      "a",
+      "b"
+    ]
+  ],
+  "panel_labels": "(a)",
+  "panels": [
+    {
+      "id": "a",
+      "type": "xps",
+      "legend_loc": "upper left",
+      "series": [
+        {
+          "id": "ti2p",
+          "file": "data/TiO2_Ti2p.txt",
+          "x": "Binding Energy (eV)",
+          "y": "Intensity (counts)",
+          "label": "Ti 2p",
+          "style": "markers",
+          "transforms": [
+            {
+              "op": "crop",
+              "min": 455,
+              "max": 468
+            }
+          ]
+        }
+      ],
+      "xlabel": "Binding energy (eV)",
+      "ylabel": "Intensity (counts)",
+      "fit": {
+        "series": "ti2p",
+        "background": "shirley",
+        "end_points": 15,
+        "lineshape": "GL",
+        "lorentzian_percent": 30,
+        "residuals": true,
+        "components": [
+          {
+            "id": "ti2p32",
+            "label": "Ti4+ 2p3/2",
+            "center": 458.75,
+            "fwhm": 1.0
+          },
+          {
+            "id": "ti2p12",
+            "label": "Ti4+ 2p1/2",
+            "center": {
+              "ref": "ti2p32",
+              "offset": 5.7
+            },
+            "fwhm": 1.95,
+            "area": {
+              "ref": "ti2p32",
+              "ratio": 0.5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "type": "xps",
+      "legend_loc": "upper left",
+      "series": [
+        {
+          "id": "o1s",
+          "file": "data/TiO2_O1s.txt",
+          "x": "Binding Energy (eV)",
+          "y": "Intensity (counts)",
+          "label": "O 1s",
+          "style": "markers",
+          "transforms": [
+            {
+              "op": "crop",
+              "min": 526,
+              "max": 536
+            }
+          ]
+        }
+      ],
+      "xlabel": "Binding energy (eV)",
+      "ylabel": "Intensity (counts)",
+      "fit": {
+        "series": "o1s",
+        "background": "shirley",
+        "end_points": 15,
+        "lineshape": "GL",
+        "lorentzian_percent": 30,
+        "residuals": true,
+        "components": [
+          {
+            "id": "olattice",
+            "label": "Ti-O-Ti (lattice O)",
+            "center": 530.0,
+            "fwhm": 1.15
+          },
+          {
+            "id": "ooh",
+            "label": "Ti-OH (surface OH)",
+            "center": 531.55,
+            "fwhm": 1.6
+          }
+        ]
+      }
+    }
+  ]
+}

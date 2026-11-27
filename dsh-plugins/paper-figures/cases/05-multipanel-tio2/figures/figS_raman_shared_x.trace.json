@@ -1,0 +1,212 @@
+{
+  "figure": "figS_raman_shared_x",
+  "checked_at": "2026-11-27T19:42:17+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T19:42:16+00:00",
+  "summary": "26/26 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/figS_raman_shared_x.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/figS_raman_shared_x.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/figS_raman_shared_x.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/figS_raman_shared_x.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/figS_raman_shared_x.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "a:T400",
+      "path": "data/raman/TiO2_400C_raman.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "a:T400",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "a:T400",
+      "header_line": 4
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "a:T400",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        5,
+        1605
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "a:T400",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "a:T400",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "a:T400",
+      "raw_argmax_x": 144.0,
+      "plotted_argmax_x": 144.0,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "b:T800",
+      "path": "data/raman/TiO2_800C_raman.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "b:T800",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "b:T800",
+      "header_line": 4
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "b:T800",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        5,
+        1605
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "b:T800",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "b:T800",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "b:T800",
+      "raw_argmax_x": 445.5,
+      "plotted_argmax_x": 445.5,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "a:T400",
+      "label": "E$_\\mathrm{g}$",
+      "x_peak": 144.0,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "a:T400",
+      "label": "B$_\\mathrm{1g}$",
+      "x_peak": 399.5,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "a:T400",
+      "label": "A$_\\mathrm{1g}$+B$_\\mathrm{1g}$",
+      "x_peak": 514.5,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "a:T400",
+      "label": "E$_\\mathrm{g}$",
+      "x_peak": 638.0,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "b:T800",
+      "label": "E$_\\mathrm{g}$",
+      "x_peak": 445.5,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "b:T800",
+      "label": "A$_\\mathrm{1g}$",
+      "x_peak": 612.0,
+      "detail": null
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

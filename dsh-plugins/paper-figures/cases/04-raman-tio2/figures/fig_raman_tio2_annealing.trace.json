@@ -1,8 +1,8 @@
 {
   "figure": "fig_raman_tio2_annealing",
-  "checked_at": "2026-11-27T15:54:10+00:00",
+  "checked_at": "2026-11-27T19:42:15+00:00",
   "status": "pass",
-  "provenance_created": "2026-11-27T15:54:09+00:00",
+  "provenance_created": "2026-11-27T19:42:14+00:00",
   "summary": "30/30 checks passed",
   "failed": [],
   "checks": [

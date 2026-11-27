@@ -1,0 +1,150 @@
+{
+  "figure": "fig_nmr_ethyl_acetate_13C_CDCl3",
+  "checked_at": "2026-11-27T19:36:59+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T19:36:33+00:00",
+  "summary": "19/19 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "path": "data/ethyl_acetate_13C_CDCl3.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "rows": 32768,
+      "expected": 32768
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "header_line": 9
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "selected": 32768,
+      "expected": 32768,
+      "file_lines": [
+        10,
+        32777
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "n_raw_selected": 32768,
+      "n_plotted": 32768,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": []
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "raw_argmax_x": 77.16086,
+      "plotted_argmax_x": 77.16086,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "label": "C=O",
+      "x_peak": 171.36052,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "label": "CDCl$_3$",
+      "x_peak": 77.16086,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "label": "OCH$_2$",
+      "x_peak": 60.49043,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "label": "CH$_3$C(O)",
+      "x_peak": 21.04099,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "label": "OCH$_2$CH$_3$",
+      "x_peak": 14.19263,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "ethyl_acetate_13C_CDCl3",
+      "label": "TMS",
+      "x_peak": -0.00214,
+      "detail": null
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

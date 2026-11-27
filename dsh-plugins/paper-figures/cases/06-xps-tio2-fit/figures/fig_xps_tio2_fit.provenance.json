@@ -1,0 +1,528 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "fig_xps_tio2_fit",
+  "type": "composite",
+  "created": "2026-11-27T19:42:23+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.2.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    175.0,
+    72.0
+  ],
+  "journal": "wiley",
+  "outputs": {
+    "pdf": {
+      "path": "figures/fig_xps_tio2_fit.pdf",
+      "sha256": "5fb4a236569234a299d66b5f70e8e8453bd841beb8c4659d81c7e1527ae6bb6b"
+    },
+    "png": {
+      "path": "figures/fig_xps_tio2_fit.png",
+      "sha256": "4df5feb90a283d66fdef2df9642ff34cb161da78e8df349083b681c2878b3fa2"
+    },
+    "plotted": {
+      "path": "figures/fig_xps_tio2_fit.plotted.json",
+      "sha256": "304d3a2d8013aa0770afaa3c4c8339008f0e5a8a742051fccb3a2000d7ba32e2"
+    },
+    "spec": {
+      "path": "figures/fig_xps_tio2_fit.spec.json",
+      "sha256": "7d2497f2a13fd1556acaa6abc09b6d4ca3f73a78f8dd0e877d1ece3192791db8"
+    },
+    "script": {
+      "path": "figures/fig_xps_tio2_fit.py",
+      "sha256": "e55df07d5e47219ee875e373a2066e7a6f020c560410f55e1d90a1a964aeb7db"
+    }
+  },
+  "series": [
+    {
+      "id": "Ti2p",
+      "key": "a:Ti2p",
+      "panel": "a",
+      "label": "Ti 2p data",
+      "color": "black",
+      "source": {
+        "path": "data/TiO2_Ti2p.txt",
+        "sha256": "700b9e365858e5ce2011f7b48748b2b775dd2e6c2ebc0fded67b1f02e094f36e",
+        "bytes": 5211,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 8,
+          "first_data_line": 9,
+          "last_data_line": 409,
+          "n_rows": 401,
+          "n_columns": 2,
+          "columns": [
+            "Binding Energy (eV)",
+            "Intensity (counts)"
+          ],
+          "skipped_lines_before_data": 8,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Binding Energy (eV)",
+        "index": 0,
+        "unit_raw": "eV",
+        "unit_plotted": "eV"
+      },
+      "y": {
+        "column": "Intensity (counts)",
+        "index": 1,
+        "unit_raw": "counts",
+        "unit_plotted": "counts"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 401,
+        "data_row_index_first": 0,
+        "data_row_index_last": 400,
+        "file_line_first": 9,
+        "file_line_last": 409,
+        "contiguous": true
+      },
+      "transforms": [],
+      "landmarks": {
+        "raw_argmax_x": 458.7,
+        "plotted_argmax_x": 458.7
+      },
+      "plotted": {
+        "n": 401,
+        "x_range": [
+          452.0,
+          472.0
+        ],
+        "y_range": [
+          828.0,
+          39469.0
+        ],
+        "arrays_sha256": "93151aeb72a68387d8921f6cafa8325223ff5e0c02179d51024e11b8655c8565"
+      }
+    },
+    {
+      "id": "O1s",
+      "key": "b:O1s",
+      "panel": "b",
+      "label": "O 1s data",
+      "color": "black",
+      "source": {
+        "path": "data/TiO2_O1s.txt",
+        "sha256": "5454cffd0f0dbb4002a07bdbf4feacae4df5cca3a02a91ab63ddd2a635e696b3",
+        "bytes": 3880,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 8,
+          "first_data_line": 9,
+          "last_data_line": 289,
+          "n_rows": 281,
+          "n_columns": 2,
+          "columns": [
+            "Binding Energy (eV)",
+            "Intensity (counts)"
+          ],
+          "skipped_lines_before_data": 8,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Binding Energy (eV)",
+        "index": 0,
+        "unit_raw": "eV",
+        "unit_plotted": "eV"
+      },
+      "y": {
+        "column": "Intensity (counts)",
+        "index": 1,
+        "unit_raw": "counts",
+        "unit_plotted": "counts"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 281,
+        "data_row_index_first": 0,
+        "data_row_index_last": 280,
+        "file_line_first": 9,
+        "file_line_last": 289,
+        "contiguous": true
+      },
+      "transforms": [],
+      "landmarks": {
+        "raw_argmax_x": 530.0,
+        "plotted_argmax_x": 530.0
+      },
+      "plotted": {
+        "n": 281,
+        "x_range": [
+          524.0,
+          538.0
+        ],
+        "y_range": [
+          1407.0,
+          52575.0
+        ],
+        "arrays_sha256": "c187f5cd0ca2b0adde3485570a2dc02486edd9fe9edec8bcc3de00fe383d3704"
+      }
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "panel_label_style": "(a)",
+  "layout": [
+    [
+      "a",
+      "b"
+    ]
+  ],
+  "panels": [
+    {
+      "id": "a",
+      "letter": "(a)",
+      "type": "xps",
+      "axes": {
+        "xlabel": "Binding energy (eV)",
+        "ylabel": "Intensity (a.u.)",
+        "xlim": [
+          472.5,
+          451.5
+        ],
+        "ylim": [
+          -1110.724373388155,
+          41541.21184115126
+        ],
+        "x_reversed": true,
+        "shared": []
+      },
+      "series": [
+        "a:Ti2p"
+      ],
+      "sources": [
+        "data/TiO2_Ti2p.txt"
+      ],
+      "reference_marks": [],
+      "peak_labels": [],
+      "fit": {
+        "series": "Ti2p",
+        "series_key": "a:Ti2p",
+        "window": [
+          452.0,
+          472.0
+        ],
+        "spec": {
+          "series": "Ti2p",
+          "background": "shirley",
+          "end_points": 15,
+          "lineshape": "GL",
+          "lorentzian_percent": 30,
+          "components": [
+            {
+              "id": "Ti2p3",
+              "label": "Ti$^{4+}$ 2p$_{3/2}$",
+              "center": 458.6,
+              "fwhm": 1.1
+            },
+            {
+              "id": "Ti2p1",
+              "label": "Ti$^{4+}$ 2p$_{1/2}$",
+              "center": {
+                "ref": "Ti2p3",
+                "offset": 5.7
+              },
+              "area": {
+                "ref": "Ti2p3",
+                "ratio": 0.5
+              },
+              "fwhm": 2.0
+            }
+          ]
+        },
+        "residual_panel": true,
+        "background": {
+          "method": "shirley",
+          "end_points": 15,
+          "intensity_low_BE_end": 898.2666666666667,
+          "intensity_high_BE_end": 1487.9333333333334,
+          "iterations": 6
+        },
+        "lineshape": {
+          "name": "GL",
+          "lorentzian_percent": 30.0,
+          "definition": "GL(m) = exp(-4 ln2 (1-m/100) t^2) / (1 + 4 (m/100) t^2), t = (E-E0)/FWHM (CasaXPS product form)",
+          "unit_area": 1.0419867797321092
+        },
+        "weighting": "poisson",
+        "components": [
+          {
+            "id": "Ti2p3",
+            "label": "Ti$^{4+}$ 2p$_{3/2}$",
+            "center": {
+              "value": 458.7492777255546,
+              "sigma": 0.0005248242614932801,
+              "free": true,
+              "bounds": [
+                457.1,
+                460.1
+              ],
+              "at_bound": false
+            },
+            "fwhm": {
+              "value": 0.9994533169443172,
+              "sigma": 0.0010689845303802088,
+              "free": true,
+              "bounds": [
+                0.2,
+                5.0
+              ],
+              "at_bound": false
+            },
+            "area": {
+              "value": 40102.33756498338,
+              "sigma": 41.59747616867065,
+              "free": true,
+              "bounds": [
+                0.0,
+                null
+              ],
+              "at_bound": false
+            },
+            "height": 38507.46823810398,
+            "area_percent": 66.66666666666666
+          },
+          {
+            "id": "Ti2p1",
+            "label": "Ti$^{4+}$ 2p$_{1/2}$",
+            "center": {
+              "value": 464.44927772555457,
+              "sigma": 0.0005248242614932801,
+              "constraint": "center = Ti2p3.center + 5.7"
+            },
+            "fwhm": {
+              "value": 1.955208178474917,
+              "sigma": 0.0037156003016201532,
+              "free": true,
+              "bounds": [
+                0.2,
+                5.0
+              ],
+              "at_bound": false
+            },
+            "area": {
+              "value": 20051.16878249169,
+              "sigma": 20.798738084335326,
+              "constraint": "area = Ti2p3.area × 0.5"
+            },
+            "height": 9842.025335563187,
+            "area_percent": 33.33333333333333
+          }
+        ],
+        "constraints": [
+          "Ti2p1.center = Ti2p3.center + 5.7",
+          "Ti2p1.area = Ti2p3.area × 0.5"
+        ],
+        "free_parameters": [
+          "Ti2p3.center",
+          "Ti2p3.fwhm",
+          "Ti2p3.area",
+          "Ti2p1.fwhm"
+        ],
+        "quality": {
+          "n_points": 401,
+          "n_free": 4,
+          "chi2": 446.8108878712917,
+          "chi2_reduced": 1.125468231413833,
+          "r2": 0.9999040652477869,
+          "iterations": 6,
+          "converged": true,
+          "chi2_definition": "sum((y - fit)^2 / sigma^2), sigma^2 = max(counts, 1)"
+        },
+        "uncertainty_method": "1-sigma from (J^T W J)^-1 x reduced chi-square; constrained parameters propagated linearly",
+        "arrays_sha256": "b766c2d3c34b261c03c2f0844a69660675f2009f7dc375db184cb7a696485700"
+      }
+    },
+    {
+      "id": "b",
+      "letter": "(b)",
+      "type": "xps",
+      "axes": {
+        "xlabel": "Binding energy (eV)",
+        "ylabel": "Intensity (a.u.)",
+        "xlim": [
+          538.35,
+          523.65
+        ],
+        "ylim": [
+          -1151.4,
+          55133.4
+        ],
+        "x_reversed": true,
+        "shared": []
+      },
+      "series": [
+        "b:O1s"
+      ],
+      "sources": [
+        "data/TiO2_O1s.txt"
+      ],
+      "reference_marks": [],
+      "peak_labels": [],
+      "fit": {
+        "series": "O1s",
+        "series_key": "b:O1s",
+        "window": [
+          524.0,
+          538.0
+        ],
+        "spec": {
+          "series": "O1s",
+          "background": "shirley",
+          "end_points": 15,
+          "lineshape": "GL",
+          "lorentzian_percent": 30,
+          "components": [
+            {
+              "id": "O_lat",
+              "label": "Ti–O–Ti (lattice)",
+              "center": 530.1,
+              "fwhm": 1.2
+            },
+            {
+              "id": "O_OH",
+              "label": "Ti–OH (surface)",
+              "center": 531.6,
+              "fwhm": 1.5
+            }
+          ]
+        },
+        "residual_panel": true,
+        "background": {
+          "method": "shirley",
+          "end_points": 15,
+          "intensity_low_BE_end": 1511.6666666666667,
+          "intensity_high_BE_end": 2210.0666666666666,
+          "iterations": 6
+        },
+        "lineshape": {
+          "name": "GL",
+          "lorentzian_percent": 30.0,
+          "definition": "GL(m) = exp(-4 ln2 (1-m/100) t^2) / (1 + 4 (m/100) t^2), t = (E-E0)/FWHM (CasaXPS product form)",
+          "unit_area": 1.0419867797321092
+        },
+        "weighting": "poisson",
+        "components": [
+          {
+            "id": "O_lat",
+            "label": "Ti–O–Ti (lattice)",
+            "center": {
+              "value": 530.0000522236583,
+              "sigma": 0.0008295768662044544,
+              "free": true,
+              "bounds": [
+                528.6,
+                531.6
+              ],
+              "at_bound": false
+            },
+            "fwhm": {
+              "value": 1.148887071730554,
+              "sigma": 0.0015137849107184256,
+              "free": true,
+              "bounds": [
+                0.2,
+                5.0
+              ],
+              "at_bound": false
+            },
+            "area": {
+              "value": 59934.28949422943,
+              "sigma": 93.89074267771846,
+              "free": true,
+              "bounds": [
+                0.0,
+                null
+              ],
+              "at_bound": false
+            },
+            "height": 50065.18323289169,
+            "area_percent": 82.20266890560988
+          },
+          {
+            "id": "O_OH",
+            "label": "Ti–OH (surface)",
+            "center": {
+              "value": 531.55025506934,
+              "sigma": 0.005176320016155814,
+              "free": true,
+              "bounds": [
+                530.1,
+                533.1
+              ],
+              "at_bound": false
+            },
+            "fwhm": {
+              "value": 1.6034538781238734,
+              "sigma": 0.009233885762893584,
+              "free": true,
+              "bounds": [
+                0.2,
+                5.0
+              ],
+              "at_bound": false
+            },
+            "area": {
+              "value": 12976.104161054,
+              "sigma": 82.9460622047159,
+              "free": true,
+              "bounds": [
+                0.0,
+                null
+              ],
+              "at_bound": false
+            },
+            "height": 7766.505279399187,
+            "area_percent": 17.79733109439012
+          }
+        ],
+        "constraints": [],
+        "free_parameters": [
+          "O_lat.center",
+          "O_lat.fwhm",
+          "O_lat.area",
+          "O_OH.center",
+          "O_OH.fwhm",
+          "O_OH.area"
+        ],
+        "quality": {
+          "n_points": 281,
+          "n_free": 6,
+          "chi2": 278.6716337962537,
+          "chi2_reduced": 1.0133513956227407,
+          "r2": 0.9999432325315508,
+          "iterations": 5,
+          "converged": true,
+          "chi2_definition": "sum((y - fit)^2 / sigma^2), sigma^2 = max(counts, 1)"
+        },
+        "uncertainty_method": "1-sigma from (J^T W J)^-1 x reduced chi-square; constrained parameters propagated linearly",
+        "arrays_sha256": "5b4cfae49677f61faa372e725b1861990f77b7c96f38812fe3239570f8a819bc"
+      }
+    }
+  ]
+}

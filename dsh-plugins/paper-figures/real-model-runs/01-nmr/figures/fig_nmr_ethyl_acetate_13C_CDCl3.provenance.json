@@ -1,0 +1,274 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "fig_nmr_ethyl_acetate_13C_CDCl3",
+  "type": "nmr",
+  "created": "2026-11-27T19:36:33+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.2.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    85.0,
+    63.8
+  ],
+  "journal": "wiley",
+  "outputs": {
+    "pdf": {
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.pdf",
+      "sha256": "8f5f0500f1f8728293b1a2854bb2f79a87415105ba468c07ce3030ca07a93494"
+    },
+    "png": {
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.png",
+      "sha256": "dea155c580c6bf20a2d0891e59d2048f90eb92699ceb6e4074bbca7009cf5974"
+    },
+    "plotted": {
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.plotted.json",
+      "sha256": "98db276c7678d7bd09c7186368596e1ea8f1035c1b056fa659e2b5333bc8d969"
+    },
+    "spec": {
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.spec.json",
+      "sha256": "2e19331b56b903f696fe754654e6210d0f73908db30e40f39d37ca0d1b8e7c88"
+    },
+    "script": {
+      "path": "figures/fig_nmr_ethyl_acetate_13C_CDCl3.py",
+      "sha256": "8cb67404f7daaaaec743f19e9b9d77738e644cef944cce0ff1fc5be0ce2f2ae9"
+    }
+  },
+  "series": [
+    {
+      "id": "ethyl_acetate_13C_CDCl3",
+      "key": "ethyl_acetate_13C_CDCl3",
+      "panel": null,
+      "label": "ethyl acetate in CDCl$_3$ with TMS",
+      "color": "#0072B2",
+      "source": {
+        "path": "data/ethyl_acetate_13C_CDCl3.txt",
+        "sha256": "36a090dd2b5a2cf09b171756ae0c3f4a15bf104363f4783af94fb54b4d5a5a13",
+        "bytes": 622718,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 9,
+          "first_data_line": 10,
+          "last_data_line": 32777,
+          "n_rows": 32768,
+          "n_columns": 2,
+          "columns": [
+            "Chemical shift (ppm)",
+            "Intensity (a.u.)"
+          ],
+          "skipped_lines_before_data": 9,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Chemical shift (ppm)",
+        "index": 0,
+        "unit_raw": "ppm",
+        "unit_plotted": "ppm"
+      },
+      "y": {
+        "column": "Intensity (a.u.)",
+        "index": 1,
+        "unit_raw": "a.u.",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 32768,
+        "data_row_index_first": 0,
+        "data_row_index_last": 32767,
+        "file_line_first": 10,
+        "file_line_last": 32777,
+        "contiguous": true
+      },
+      "transforms": [],
+      "landmarks": {
+        "raw_argmax_x": 77.16086,
+        "plotted_argmax_x": 77.16086
+      },
+      "plotted": {
+        "n": 32768,
+        "x_range": [
+          -10.0,
+          230.0
+        ],
+        "y_range": [
+          -0.015663,
+          0.946439
+        ],
+        "arrays_sha256": "a313ec72dd50b77bd4bd9ba80ca1836bcc505605b0f91284a259c0cde78f76ee"
+      }
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "axes": {
+    "xlabel": "$\\delta_\\mathrm{C}$ (ppm)",
+    "ylabel": "Intensity (a.u.)",
+    "xlim": [
+      180.0,
+      -10.0
+    ],
+    "ylim": [
+      -0.19076556400000003,
+      1.1242354496
+    ],
+    "x_reversed": true,
+    "shared": []
+  },
+  "reference_marks": [
+    {
+      "label": "Fulmer 2010",
+      "positions": [
+        171.36,
+        77.16,
+        60.49,
+        21.04,
+        14.19
+      ],
+      "relative_heights": [
+        0.12,
+        0.12,
+        0.12,
+        0.12,
+        0.12
+      ],
+      "source": "Fulmer 2010",
+      "drawn_as": "tick row 1 below the data; tick height proportional to intensity, floored at 30% of the tallest so weak lines stay visible"
+    }
+  ],
+  "peak_labels": [
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "series_key": "ethyl_acetate_13C_CDCl3",
+      "text": "C=O",
+      "x_requested": 171.36,
+      "window": 1.5,
+      "x_peak": 171.36052,
+      "y_peak": 0.212358,
+      "is_local_max": true,
+      "offset_from_requested": 0.0005199999999945248,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[0]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "series_key": "ethyl_acetate_13C_CDCl3",
+      "text": "CDCl$_3$",
+      "x_requested": 77.16,
+      "window": 1.5,
+      "x_peak": 77.16086,
+      "y_peak": 0.946439,
+      "is_local_max": true,
+      "offset_from_requested": 0.0008600000000029695,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[1]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "series_key": "ethyl_acetate_13C_CDCl3",
+      "text": "OCH$_2$",
+      "x_requested": 60.49,
+      "window": 1.5,
+      "x_peak": 60.49043,
+      "y_peak": 0.784833,
+      "is_local_max": true,
+      "offset_from_requested": 0.00043000000000148475,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[2]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "series_key": "ethyl_acetate_13C_CDCl3",
+      "text": "CH$_3$C(O)",
+      "x_requested": 21.04,
+      "window": 1.5,
+      "x_peak": 21.04099,
+      "y_peak": 0.690307,
+      "is_local_max": true,
+      "offset_from_requested": 0.0009900000000016007,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[3]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "series_key": "ethyl_acetate_13C_CDCl3",
+      "text": "OCH$_2$CH$_3$",
+      "x_requested": 14.19,
+      "window": 1.5,
+      "x_peak": 14.19263,
+      "y_peak": 0.614356,
+      "is_local_max": true,
+      "offset_from_requested": 0.00262999999999991,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[4]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.13,
+        "auto": true
+      }
+    },
+    {
+      "series": "ethyl_acetate_13C_CDCl3",
+      "series_key": "ethyl_acetate_13C_CDCl3",
+      "text": "TMS",
+      "x_requested": 0.0,
+      "window": 1.0,
+      "x_peak": -0.00214,
+      "y_peak": 0.286636,
+      "is_local_max": true,
+      "offset_from_requested": -0.00214,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[5]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
+    }
+  ]
+}

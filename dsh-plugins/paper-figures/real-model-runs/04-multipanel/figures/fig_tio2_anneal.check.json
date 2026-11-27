@@ -1,0 +1,10 @@
+{
+  "figure": "fig_tio2_anneal",
+  "checked_at": "2026-11-27T19:38:46+00:00",
+  "passed": true,
+  "errors": 0,
+  "warnings": 0,
+  "repair_rules": "按 code 对症修复,一次只改被点名的对象,改完重跑体检;连续两轮告警数没有下降就停下来,如实报告剩下的诊断。不许为了通过体检删掉物理量、单位、峰位标注或连线标签——先挪位置,再调间距,最后才精简措辞。",
+  "issues": [],
+  "spec_changes": []
+}

@@ -1,0 +1,483 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "fig_cv_ferrocene_scanrates",
+  "type": "cv",
+  "created": "2026-11-27T19:38:04+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.2.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    85.0,
+    63.8
+  ],
+  "journal": "wiley",
+  "outputs": {
+    "pdf": {
+      "path": "figures/fig_cv_ferrocene_scanrates.pdf",
+      "sha256": "d90bd572d93f9fa9983827e584e8545102e439fe16bb803e34d1a674b48d4be0"
+    },
+    "png": {
+      "path": "figures/fig_cv_ferrocene_scanrates.png",
+      "sha256": "6c2e837bc300ceeffced8bd6a0f922e26b5ac7d849718486f314329e5170f89b"
+    },
+    "plotted": {
+      "path": "figures/fig_cv_ferrocene_scanrates.plotted.json",
+      "sha256": "40efc95f0e2c7a16f4d6b9687b6f4589b0aeb0c13e529867eb1a49379a4a313b"
+    },
+    "spec": {
+      "path": "figures/fig_cv_ferrocene_scanrates.spec.json",
+      "sha256": "f8616fe6bd8c432ad5052f6b0f02f147da4b67ef46f204f04b135e06727c1a22"
+    },
+    "script": {
+      "path": "figures/fig_cv_ferrocene_scanrates.py",
+      "sha256": "91edf4f40f9da973979fb6b1cbcad102983e9fdc66c796a25548c790b528e64a"
+    }
+  },
+  "series": [
+    {
+      "id": "Fc_025mVs",
+      "key": "Fc_025mVs",
+      "panel": null,
+      "label": "25 mV s$^{-1}$",
+      "color": "#1f4e79",
+      "source": {
+        "path": "data/Fc_025mVs.csv",
+        "sha256": "fe47fc3b386b54d2ec938b32252d1962bfb56b7a6c2cc116c4747bcf1d25b8e4",
+        "bytes": 33452,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "comma",
+          "header_line": 10,
+          "first_data_line": 11,
+          "last_data_line": 1611,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Potential (V vs. Ag/Ag+)",
+            "Current (A)"
+          ],
+          "skipped_lines_before_data": 10,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Potential (V vs. Ag/Ag+)",
+        "index": 0,
+        "unit_raw": "V vs. Ag/Ag+",
+        "unit_plotted": "V"
+      },
+      "y": {
+        "column": "Current (A)",
+        "index": 1,
+        "unit_raw": "A",
+        "unit_plotted": "µA"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 11,
+        "file_line_last": 1611,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V",
+          "note": "reference scale conversion to Fc/Fc+: E1/2(ferrocene) = 0.090 V vs Ag/Ag+ (measured in-house), so E(Fc/Fc+) = E(Ag/Ag+) - 0.090 V"
+        },
+        {
+          "op": "convert",
+          "from_unit": "A",
+          "to_unit": "µA",
+          "axis": "y",
+          "factor": 1000000.0,
+          "unit": "µA"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 0.122,
+        "plotted_argmax_x": 0.032
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          -0.33999999999999997,
+          0.4600000000000001
+        ],
+        "y_range": [
+          -11.65431,
+          14.70548
+        ],
+        "arrays_sha256": "5b4c8d9b89babe1ee57198f7d1c771a172bec5b5a79b35f4395e9a1d55baec03"
+      }
+    },
+    {
+      "id": "Fc_050mVs",
+      "key": "Fc_050mVs",
+      "panel": null,
+      "label": "50 mV s$^{-1}$",
+      "color": "#2e75b6",
+      "source": {
+        "path": "data/Fc_050mVs.csv",
+        "sha256": "c72dd13f89994df3a56b734815b09c85a96d2ff6d4346c6b765d3e2880838569",
+        "bytes": 33451,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "comma",
+          "header_line": 10,
+          "first_data_line": 11,
+          "last_data_line": 1611,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Potential (V vs. Ag/Ag+)",
+            "Current (A)"
+          ],
+          "skipped_lines_before_data": 10,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Potential (V vs. Ag/Ag+)",
+        "index": 0,
+        "unit_raw": "V vs. Ag/Ag+",
+        "unit_plotted": "V"
+      },
+      "y": {
+        "column": "Current (A)",
+        "index": 1,
+        "unit_raw": "A",
+        "unit_plotted": "µA"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 11,
+        "file_line_last": 1611,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V",
+          "note": "reference scale conversion to Fc/Fc+: E1/2(ferrocene) = 0.090 V vs Ag/Ag+ (measured in-house), so E(Fc/Fc+) = E(Ag/Ag+) - 0.090 V"
+        },
+        {
+          "op": "convert",
+          "from_unit": "A",
+          "to_unit": "µA",
+          "axis": "y",
+          "factor": 1000000.0,
+          "unit": "µA"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 0.125,
+        "plotted_argmax_x": 0.035
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          -0.33999999999999997,
+          0.4600000000000001
+        ],
+        "y_range": [
+          -16.444490000000002,
+          20.79637
+        ],
+        "arrays_sha256": "7d6970cf8461e566942b8f637f17481c783b30ed32cff32e88dfd35edc70f260"
+      }
+    },
+    {
+      "id": "Fc_100mVs",
+      "key": "Fc_100mVs",
+      "panel": null,
+      "label": "100 mV s$^{-1}$",
+      "color": "#548235",
+      "source": {
+        "path": "data/Fc_100mVs.csv",
+        "sha256": "8c8306cbd3311db9c27644ca41fd1e355edefc1e4ac03237bc0bed811e0fcd57",
+        "bytes": 33452,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "comma",
+          "header_line": 10,
+          "first_data_line": 11,
+          "last_data_line": 1611,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Potential (V vs. Ag/Ag+)",
+            "Current (A)"
+          ],
+          "skipped_lines_before_data": 10,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Potential (V vs. Ag/Ag+)",
+        "index": 0,
+        "unit_raw": "V vs. Ag/Ag+",
+        "unit_plotted": "V"
+      },
+      "y": {
+        "column": "Current (A)",
+        "index": 1,
+        "unit_raw": "A",
+        "unit_plotted": "µA"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 11,
+        "file_line_last": 1611,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V",
+          "note": "reference scale conversion to Fc/Fc+: E1/2(ferrocene) = 0.090 V vs Ag/Ag+ (measured in-house), so E(Fc/Fc+) = E(Ag/Ag+) - 0.090 V"
+        },
+        {
+          "op": "convert",
+          "from_unit": "A",
+          "to_unit": "µA",
+          "axis": "y",
+          "factor": 1000000.0,
+          "unit": "µA"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 0.121,
+        "plotted_argmax_x": 0.031
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          -0.33999999999999997,
+          0.4600000000000001
+        ],
+        "y_range": [
+          -23.24214,
+          29.388840000000002
+        ],
+        "arrays_sha256": "0735ea90ee8c33e042a7dd3c80ab213758fd1d2cd14c6c0e57029b4d8e208b22"
+      }
+    },
+    {
+      "id": "Fc_200mVs",
+      "key": "Fc_200mVs",
+      "panel": null,
+      "label": "200 mV s$^{-1}$",
+      "color": "#bf8f00",
+      "source": {
+        "path": "data/Fc_200mVs.csv",
+        "sha256": "9e14bc598c2cb3ee2db093ad42c2dd5a4f9dcbbae680b5a55d0e19c8eec5f499",
+        "bytes": 33452,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "comma",
+          "header_line": 10,
+          "first_data_line": 11,
+          "last_data_line": 1611,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Potential (V vs. Ag/Ag+)",
+            "Current (A)"
+          ],
+          "skipped_lines_before_data": 10,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Potential (V vs. Ag/Ag+)",
+        "index": 0,
+        "unit_raw": "V vs. Ag/Ag+",
+        "unit_plotted": "V"
+      },
+      "y": {
+        "column": "Current (A)",
+        "index": 1,
+        "unit_raw": "A",
+        "unit_plotted": "µA"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 11,
+        "file_line_last": 1611,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V",
+          "note": "reference scale conversion to Fc/Fc+: E1/2(ferrocene) = 0.090 V vs Ag/Ag+ (measured in-house), so E(Fc/Fc+) = E(Ag/Ag+) - 0.090 V"
+        },
+        {
+          "op": "convert",
+          "from_unit": "A",
+          "to_unit": "µA",
+          "axis": "y",
+          "factor": 1000000.0,
+          "unit": "µA"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 0.125,
+        "plotted_argmax_x": 0.035
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          -0.33999999999999997,
+          0.4600000000000001
+        ],
+        "y_range": [
+          -32.86011,
+          41.522729999999996
+        ],
+        "arrays_sha256": "93eac682d3ae4023986b1359395b643d99eb1b48afd1397d8a331ea93bd8a2cc"
+      }
+    },
+    {
+      "id": "Fc_400mVs",
+      "key": "Fc_400mVs",
+      "panel": null,
+      "label": "400 mV s$^{-1}$",
+      "color": "#c00000",
+      "source": {
+        "path": "data/Fc_400mVs.csv",
+        "sha256": "3ad97c22a7b36a821e6d1bf27ee44b43e496f8e1ceb6572462737e5fee7be7b0",
+        "bytes": 33452,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "comma",
+          "header_line": 10,
+          "first_data_line": 11,
+          "last_data_line": 1611,
+          "n_rows": 1601,
+          "n_columns": 2,
+          "columns": [
+            "Potential (V vs. Ag/Ag+)",
+            "Current (A)"
+          ],
+          "skipped_lines_before_data": 10,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Potential (V vs. Ag/Ag+)",
+        "index": 0,
+        "unit_raw": "V vs. Ag/Ag+",
+        "unit_plotted": "V"
+      },
+      "y": {
+        "column": "Current (A)",
+        "index": 1,
+        "unit_raw": "A",
+        "unit_plotted": "µA"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 1601,
+        "data_row_index_first": 0,
+        "data_row_index_last": 1600,
+        "file_line_first": 11,
+        "file_line_last": 1611,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V",
+          "note": "reference scale conversion to Fc/Fc+: E1/2(ferrocene) = 0.090 V vs Ag/Ag+ (measured in-house), so E(Fc/Fc+) = E(Ag/Ag+) - 0.090 V"
+        },
+        {
+          "op": "convert",
+          "from_unit": "A",
+          "to_unit": "µA",
+          "axis": "y",
+          "factor": 1000000.0,
+          "unit": "µA"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 0.127,
+        "plotted_argmax_x": 0.037000000000000005
+      },
+      "plotted": {
+        "n": 1601,
+        "x_range": [
+          -0.33999999999999997,
+          0.4600000000000001
+        ],
+        "y_range": [
+          -46.38496,
+          58.65955
+        ],
+        "arrays_sha256": "98766a4ac10fb627d0da771f6863b1b73219337566857e4852fe51df422f87cb"
+      }
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "axes": {
+    "xlabel": "Potential (V vs. Fc/Fc$^{+}$)",
+    "ylabel": "Current (µA)",
+    "xlim": [
+      -0.356,
+      0.4760000000000001
+    ],
+    "ylim": [
+      -51.6371855,
+      63.911775500000005
+    ],
+    "x_reversed": false,
+    "shared": []
+  },
+  "reference_marks": [],
+  "peak_labels": []
+}

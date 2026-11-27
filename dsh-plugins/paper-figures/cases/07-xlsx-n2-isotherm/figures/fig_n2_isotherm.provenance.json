@@ -1,0 +1,250 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "fig_n2_isotherm",
+  "type": "isotherm",
+  "created": "2026-11-27T19:42:26+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.2.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    85.0,
+    64.0
+  ],
+  "journal": "wiley",
+  "outputs": {
+    "pdf": {
+      "path": "figures/fig_n2_isotherm.pdf",
+      "sha256": "a60bda358611690c43e40b6a8122991f2eb6d65812c596a1dca311b8d6ed0d4c"
+    },
+    "png": {
+      "path": "figures/fig_n2_isotherm.png",
+      "sha256": "7544b9ac566c545c8b983e2c4943a2456a4c4a0aca31a13a280e08b7d2c93349"
+    },
+    "plotted": {
+      "path": "figures/fig_n2_isotherm.plotted.json",
+      "sha256": "2f9b8185a7a32168841cd1075c736f1f5de5ae1884234adf9b1b76abf11609c7"
+    },
+    "spec": {
+      "path": "figures/fig_n2_isotherm.spec.json",
+      "sha256": "cb44cf73fdee0604e34757d4e83febb6b8355421780bd7d74b784080e58763ab"
+    },
+    "script": {
+      "path": "figures/fig_n2_isotherm.py",
+      "sha256": "69c3bb5f22dfdcc85c25b68314b05b2f6d9daae0c0443af1ee92603f1bc9e471"
+    }
+  },
+  "series": [
+    {
+      "id": "ads",
+      "key": "ads",
+      "panel": null,
+      "label": "Adsorption",
+      "color": "#0072B2",
+      "source": {
+        "path": "data/TiO2_N2_77K.xlsx",
+        "sha256": "9f822b43285cdc13fc0d36bc5a0e015a726c677d7520555dfca0da568a0ae4f9",
+        "bytes": 4394,
+        "parse": {
+          "format": "xlsx",
+          "reader": "openpyxl 3.1.5",
+          "sheet": "Adsorption",
+          "sheet_index": 1,
+          "sheets": [
+            "Summary",
+            "Adsorption",
+            "Desorption"
+          ],
+          "header_row": 8,
+          "units_row": 9,
+          "first_data_row": 10,
+          "last_data_row": 39,
+          "blank_rows_skipped": [],
+          "column_letters": [
+            "A",
+            "B"
+          ],
+          "cell_range": "A10:B39",
+          "merged_cells": [
+            "A1:B1"
+          ],
+          "n_rows": 30,
+          "n_columns": 2,
+          "columns": [
+            "Relative Pressure (P/P0)",
+            "Quantity Adsorbed (cm³/g STP)"
+          ],
+          "first_data_line": 10,
+          "last_data_line": 39,
+          "delimiter_name": null,
+          "encoding": null
+        },
+        "sheet": "Adsorption",
+        "cell_range": "A10:B39"
+      },
+      "x": {
+        "column": "Relative Pressure (P/P0)",
+        "index": 0,
+        "unit_raw": "",
+        "unit_plotted": ""
+      },
+      "y": {
+        "column": "Quantity Adsorbed (cm³/g STP)",
+        "index": 1,
+        "unit_raw": "cm³/g STP",
+        "unit_plotted": "cm³/g STP"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 30,
+        "data_row_index_first": 0,
+        "data_row_index_last": 29,
+        "file_line_first": 10,
+        "file_line_last": 39,
+        "contiguous": true
+      },
+      "transforms": [],
+      "landmarks": {
+        "raw_argmax_x": 0.99,
+        "plotted_argmax_x": 0.99
+      },
+      "plotted": {
+        "n": 30,
+        "x_range": [
+          0.01,
+          0.99
+        ],
+        "y_range": [
+          13.9962,
+          236.1265
+        ],
+        "arrays_sha256": "b46fc17631db7c0300afe7b63e7418dd7adc7a2c5183f2329c250f7ea0d0ed09"
+      }
+    },
+    {
+      "id": "des",
+      "key": "des",
+      "panel": null,
+      "label": "Desorption",
+      "color": "#0072B2",
+      "source": {
+        "path": "data/TiO2_N2_77K.xlsx",
+        "sha256": "9f822b43285cdc13fc0d36bc5a0e015a726c677d7520555dfca0da568a0ae4f9",
+        "bytes": 4394,
+        "parse": {
+          "format": "xlsx",
+          "reader": "openpyxl 3.1.5",
+          "sheet": "Desorption",
+          "sheet_index": 2,
+          "sheets": [
+            "Summary",
+            "Adsorption",
+            "Desorption"
+          ],
+          "header_row": 8,
+          "units_row": null,
+          "first_data_row": 9,
+          "last_data_row": 35,
+          "blank_rows_skipped": [
+            18,
+            28
+          ],
+          "column_letters": [
+            "A",
+            "B"
+          ],
+          "cell_range": "A9:B35",
+          "merged_cells": [
+            "A1:B1"
+          ],
+          "n_rows": 25,
+          "n_columns": 2,
+          "columns": [
+            "Relative Pressure (P/P0)",
+            "Quantity Adsorbed (cm³/g STP)"
+          ],
+          "first_data_line": 9,
+          "last_data_line": 35,
+          "delimiter_name": null,
+          "encoding": null
+        },
+        "sheet": "Desorption",
+        "cell_range": "A9:B35"
+      },
+      "x": {
+        "column": "Relative Pressure (P/P0)",
+        "index": 0,
+        "unit_raw": "",
+        "unit_plotted": ""
+      },
+      "y": {
+        "column": "Quantity Adsorbed (cm³/g STP)",
+        "index": 1,
+        "unit_raw": "cm³/g STP",
+        "unit_plotted": "cm³/g STP"
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 25,
+        "data_row_index_first": 0,
+        "data_row_index_last": 24,
+        "file_line_first": 9,
+        "file_line_last": 35,
+        "contiguous": true
+      },
+      "transforms": [],
+      "landmarks": {
+        "raw_argmax_x": 0.99,
+        "plotted_argmax_x": 0.99
+      },
+      "plotted": {
+        "n": 25,
+        "x_range": [
+          0.1,
+          0.99
+        ],
+        "y_range": [
+          28.0122,
+          235.4886
+        ],
+        "arrays_sha256": "c456c4d621505b668f4f75d020364cf75b824d7fe01d356cd981d0f638b68b01"
+      }
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "axes": {
+    "xlabel": "Relative pressure ($P/P_0$)",
+    "ylabel": "Quantity adsorbed (cm$^3$ g$^{-1}$, STP)",
+    "xlim": [
+      -0.029199999999999997,
+      1.0292
+    ],
+    "ylim": [
+      2.8896849999999983,
+      247.233015
+    ],
+    "x_reversed": false,
+    "shared": []
+  },
+  "reference_marks": [],
+  "peak_labels": []
+}

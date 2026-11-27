@@ -1,0 +1,241 @@
+{
+  "figure": "fig_xrd_tio2_anneal",
+  "checked_at": "2026-11-27T19:37:42+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T19:37:36+00:00",
+  "summary": "29/29 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/fig_xrd_tio2_anneal.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/fig_xrd_tio2_anneal.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/fig_xrd_tio2_anneal.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/fig_xrd_tio2_anneal.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/fig_xrd_tio2_anneal.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "TiO2_400C",
+      "path": "data/TiO2_400C.xy",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "TiO2_400C",
+      "rows": 3501,
+      "expected": 3501
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "TiO2_400C",
+      "header_line": 7
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "TiO2_400C",
+      "selected": 3501,
+      "expected": 3501,
+      "file_lines": [
+        8,
+        3508
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "TiO2_400C",
+      "n_raw_selected": 3501,
+      "n_plotted": 3501,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "TiO2_400C",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "TiO2_400C",
+      "raw_argmax_x": 25.3,
+      "plotted_argmax_x": 25.3,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "TiO2_600C",
+      "path": "data/TiO2_600C.xy",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "TiO2_600C",
+      "rows": 3501,
+      "expected": 3501
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "TiO2_600C",
+      "header_line": 7
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "TiO2_600C",
+      "selected": 3501,
+      "expected": 3501,
+      "file_lines": [
+        8,
+        3508
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "TiO2_600C",
+      "n_raw_selected": 3501,
+      "n_plotted": 3501,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize",
+        "offset"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "TiO2_600C",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "TiO2_600C",
+      "raw_argmax_x": 25.32,
+      "plotted_argmax_x": 25.32,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "TiO2_800C",
+      "path": "data/TiO2_800C.xy",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "TiO2_800C",
+      "rows": 3501,
+      "expected": 3501
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "TiO2_800C",
+      "header_line": 7
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "TiO2_800C",
+      "selected": 3501,
+      "expected": 3501,
+      "file_lines": [
+        8,
+        3508
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "TiO2_800C",
+      "n_raw_selected": 3501,
+      "n_plotted": 3501,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "baseline",
+        "normalize",
+        "offset"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "TiO2_800C",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "TiO2_800C",
+      "raw_argmax_x": 27.44,
+      "plotted_argmax_x": 27.44,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "TiO2_400C",
+      "label": "A(101)",
+      "x_peak": 25.3,
+      "detail": null
+    },
+    {
+      "check": "peak_label_position",
+      "ok": true,
+      "series": "TiO2_800C",
+      "label": "R(110)",
+      "x_peak": 27.44,
+      "detail": null
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

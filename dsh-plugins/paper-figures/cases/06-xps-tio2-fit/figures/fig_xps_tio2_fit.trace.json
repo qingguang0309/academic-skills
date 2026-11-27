@@ -1,0 +1,208 @@
+{
+  "figure": "fig_xps_tio2_fit",
+  "checked_at": "2026-11-27T19:42:25+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T19:42:23+00:00",
+  "summary": "26/26 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/fig_xps_tio2_fit.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/fig_xps_tio2_fit.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/fig_xps_tio2_fit.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/fig_xps_tio2_fit.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/fig_xps_tio2_fit.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "a:Ti2p",
+      "path": "data/TiO2_Ti2p.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "a:Ti2p",
+      "rows": 401,
+      "expected": 401
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "a:Ti2p",
+      "header_line": 8
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "a:Ti2p",
+      "selected": 401,
+      "expected": 401,
+      "file_lines": [
+        9,
+        409
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "a:Ti2p",
+      "n_raw_selected": 401,
+      "n_plotted": 401,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": []
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "a:Ti2p",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "a:Ti2p",
+      "raw_argmax_x": 458.7,
+      "plotted_argmax_x": 458.7,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "b:O1s",
+      "path": "data/TiO2_O1s.txt",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "b:O1s",
+      "rows": 281,
+      "expected": 281
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "b:O1s",
+      "header_line": 8
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "b:O1s",
+      "selected": 281,
+      "expected": 281,
+      "file_lines": [
+        9,
+        289
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "b:O1s",
+      "n_raw_selected": 281,
+      "n_plotted": 281,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": []
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "b:O1s",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "b:O1s",
+      "raw_argmax_x": 530.0,
+      "plotted_argmax_x": 530.0,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "fit_parameters",
+      "ok": true,
+      "series": "a:Ti2p",
+      "panel": "a",
+      "max_rel_diff": 0.0,
+      "chi2_reduced": [
+        1.125468231413833,
+        1.125468231413833
+      ],
+      "detail": null
+    },
+    {
+      "check": "fit_envelope",
+      "ok": true,
+      "series": "a:Ti2p",
+      "max_abs_diff": 0.0,
+      "detail": null
+    },
+    {
+      "check": "fit_arrays_hash",
+      "ok": true,
+      "series": "a:Ti2p",
+      "detail": null
+    },
+    {
+      "check": "fit_parameters",
+      "ok": true,
+      "series": "b:O1s",
+      "panel": "b",
+      "max_rel_diff": 0.0,
+      "chi2_reduced": [
+        1.0133513956227407,
+        1.0133513956227407
+      ],
+      "detail": null
+    },
+    {
+      "check": "fit_envelope",
+      "ok": true,
+      "series": "b:O1s",
+      "max_abs_diff": 0.0,
+      "detail": null
+    },
+    {
+      "check": "fit_arrays_hash",
+      "ok": true,
+      "series": "b:O1s",
+      "detail": null
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

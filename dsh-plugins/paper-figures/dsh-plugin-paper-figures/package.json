@@ -1,8 +1,8 @@
 {
   "name": "dsh-plugin-paper-figures",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Raw instrument data (XRD, XPS, Raman, FTIR, CV, EIS, isotherms) -> journal-standard figures with a layout check, a provenance record per plotted series and a trace-back check against the raw files. Tools + Skill + workbench panel.",
+  "description": "Raw instrument data (XRD, XPS incl. peak fitting, Raman, FTIR, NMR, CV, EIS, isotherms; text or .xlsx) -> journal figures, single or multi-panel, with a layout check, provenance per plotted series and a trace-back check against the raw files. Tools + Skill + Agent preset + workbench panel.",
   "type": "module",
   "license": "MIT",
   "exports": {
@@ -10,14 +10,30 @@
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json"
   },
-  "files": ["index.js", "client.js", "cordis.patch.yml", "locale/*.json", "python/*.py", "skills", "README.md", "LICENSE"],
-  "engines": { "dsh": "^0.2.2-rc.5" },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "python/*.py",
+    "presets",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "dsh": "^0.2.2-rc.5"
+  },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-sidebar-right"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
     }
   }
 }

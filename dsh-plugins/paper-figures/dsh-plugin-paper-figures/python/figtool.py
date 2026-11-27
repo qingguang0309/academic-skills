@@ -4,7 +4,7 @@
     python figtool.py env
     python figtool.py inspect  <file-or-dir> [--workspace W]
     python figtool.py render   <spec.json | -> [--workspace W] [--out-dir figures]
-    python figtool.py check    <spec.json | figure-name> [--workspace W]
+    python figtool.py check    <spec.json | figure-name> [--workspace W] [--no-sketch]
     python figtool.py trace    <figure-name> [--workspace W] [--no-reproduce]
     python figtool.py show     <figure-name> [--workspace W]
     python figtool.py list     [--workspace W]
@@ -43,6 +43,11 @@ def _env():
             info["arial"] = os.path.basename(fm.findfont("Arial", fallback_to_default=False))
         except Exception:  # noqa: BLE001
             info["arial"] = "not installed (falls back to Liberation Sans / DejaVu Sans; font/fallback warning)"
+    try:
+        import openpyxl
+        info["openpyxl"] = openpyxl.__version__
+    except Exception:  # noqa: BLE001
+        info["openpyxl"] = "not installed (optional: .xlsx is read with the built-in zip+xml reader)"
     info["missing"] = missing
     return info
 
@@ -67,6 +72,7 @@ def main(argv=None):
     ap.add_argument("--workspace", default=os.getcwd())
     ap.add_argument("--out-dir", default="figures")
     ap.add_argument("--no-reproduce", action="store_true")
+    ap.add_argument("--no-sketch", action="store_true")
     a = ap.parse_args(argv)
     ws = os.path.abspath(a.workspace)
     out_dir = a.out_dir if os.path.isabs(a.out_dir) else os.path.join(ws, a.out_dir)
@@ -96,10 +102,11 @@ def main(argv=None):
             results = []
             for f in files[:40]:
                 try:
-                    results.append(fc.inspect_file(f, ws))
+                    results.extend(fc.inspect_path(f, ws))
                 except Exception as exc:  # noqa: BLE001
                     results.append({"file": fc.rel(f, ws), "error": str(exc)})
-            res = {"ok": True, "files": results, "truncated": len(files) > 40}
+            res = {"ok": True, "files": results, "truncated": len(files) > 40,
+                   "draft_specs": fc.draft_specs(results)}
         elif a.command == "render":
             spec = _spec_from(a.target, ws, out_dir)
             r = fc.render(spec, ws, out_dir=out_dir)
@@ -110,7 +117,7 @@ def main(argv=None):
                 res["error"] = r["blocked_reason"]
         elif a.command == "check":
             spec = _spec_from(a.target, ws, out_dir)
-            r = fc.check(spec, ws)
+            r = fc.check(spec, ws, sketch=not a.no_sketch)
             res = {"ok": True, **r}
         elif a.command == "trace":
             r = fc.trace(a.target, ws, out_dir=out_dir, reproduce=not a.no_reproduce)
@@ -128,7 +135,10 @@ def main(argv=None):
     except Exception as exc:  # noqa: BLE001
         sys.stdout = real_stdout
         traceback.print_exc(file=sys.stderr)
-        _emit({"ok": False, "error": f"{exc.__class__.__name__}: {exc}"}, 1)
+        out = {"ok": False, "error": f"{exc.__class__.__name__}: {exc}"}
+        if getattr(exc, "field", None) or getattr(exc, "fix", None):
+            out.update({"status": "invalid-spec", "field": exc.field, "fix": exc.fix})
+        _emit(out, 1)
     sys.stdout = real_stdout
     _emit(res, 0)
 

@@ -2,11 +2,11 @@
   "schema": "paper-figures-provenance/1",
   "figure": "fig_raman_tio2_annealing",
   "type": "raman",
-  "created": "2026-11-27T15:54:09+00:00",
+  "created": "2026-11-27T19:42:14+00:00",
   "status": "exported",
   "generator": {
     "plugin": "dsh-plugin-paper-figures",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "paperfig_source": {
       "repo": "academic-skills/skills/paper-figures",
       "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
@@ -16,7 +16,8 @@
     "python": "3.13.3",
     "numpy": "2.4.4",
     "matplotlib": "3.10.9",
-    "pillow": "11.2.1"
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
   },
   "workspace_hint": "paths are relative to the DSH session working directory",
   "size_mm": [
@@ -24,19 +25,6 @@
     70.0
   ],
   "journal": "wiley",
-  "axes": {
-    "xlabel": "Raman shift (cm$^{-1}$)",
-    "ylabel": "Intensity (a.u.)",
-    "xlim": [
-      100.0,
-      900.0
-    ],
-    "ylim": [
-      -1.06412,
-      4.442368
-    ],
-    "x_reversed": false
-  },
   "outputs": {
     "pdf": {
       "path": "figures/fig_raman_tio2_annealing.pdf",
@@ -48,7 +36,7 @@
     },
     "plotted": {
       "path": "figures/fig_raman_tio2_annealing.plotted.json",
-      "sha256": "9ddca9fb37d5a8c024ed2001e8a4f8d0dae3b44354763078434dcf2160cd4957"
+      "sha256": "a031dfb3f0fd96b4adc4b89e4139f5da3a056492748f543f5fdea35d06cc0d68"
     },
     "spec": {
       "path": "figures/fig_raman_tio2_annealing.spec.json",
@@ -56,12 +44,14 @@
     },
     "script": {
       "path": "figures/fig_raman_tio2_annealing.py",
-      "sha256": "34269e8d3290e5fdca1b39bed2f7f81193ca8511b5356a6359984996f85d08f0"
+      "sha256": "4bf3a3b0f60c71a928b78284c8b888227be657a7663fc2af253e18d79a93e67b"
     }
   },
   "series": [
     {
       "id": "T400",
+      "key": "T400",
+      "panel": null,
       "label": "400 °C",
       "color": "#0072B2",
       "source": {
@@ -137,6 +127,8 @@
     },
     {
       "id": "T600",
+      "key": "T600",
+      "panel": null,
       "label": "600 °C",
       "color": "#D55E00",
       "source": {
@@ -219,6 +211,8 @@
     },
     {
       "id": "T800",
+      "key": "T800",
+      "panel": null,
       "label": "800 °C",
       "color": "#009E73",
       "source": {
@@ -300,6 +294,25 @@
       }
     }
   ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  },
+  "axes": {
+    "xlabel": "Raman shift (cm$^{-1}$)",
+    "ylabel": "Intensity (a.u.)",
+    "xlim": [
+      100.0,
+      900.0
+    ],
+    "ylim": [
+      -1.06412,
+      4.442368
+    ],
+    "x_reversed": false,
+    "shared": []
+  },
   "reference_marks": [
     {
       "label": "Anatase",
@@ -330,38 +343,60 @@
   "peak_labels": [
     {
       "series": "T400",
+      "series_key": "T400",
       "text": "E$_\\mathrm{g}$",
       "x_requested": 144.0,
       "window": 6.0,
       "x_peak": 144.0,
       "y_peak": 1.0,
       "is_local_max": true,
-      "offset_from_requested": 0.0
+      "offset_from_requested": 0.0,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[0]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     },
     {
       "series": "T800",
+      "series_key": "T800",
       "text": "E$_\\mathrm{g}$",
       "x_requested": 447.0,
       "window": 10.0,
       "x_peak": 445.5,
       "y_peak": 3.7,
       "is_local_max": true,
-      "offset_from_requested": -1.5
+      "offset_from_requested": -1.5,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[1]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     },
     {
       "series": "T800",
+      "series_key": "T800",
       "text": "A$_\\mathrm{1g}$",
       "x_requested": 612.0,
       "window": 10.0,
       "x_peak": 612.0,
       "y_peak": 3.5571268165923455,
       "is_local_max": true,
-      "offset_from_requested": 0.0
+      "offset_from_requested": 0.0,
+      "ha": "auto",
+      "dy": 0.0,
+      "field": "peak_labels[2]",
+      "placed": {
+        "ha": "center",
+        "dy": 0.0,
+        "auto": true
+      }
     }
-  ],
-  "check": {
-    "passed": true,
-    "errors": 0,
-    "warnings": 0
-  }
+  ]
 }

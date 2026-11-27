@@ -1,8 +1,8 @@
 {
   "figure": "fig_13C_ethyl_acetate",
-  "checked_at": "2026-11-27T15:54:03+00:00",
+  "checked_at": "2026-11-27T19:42:08+00:00",
   "status": "pass",
-  "provenance_created": "2026-11-27T15:54:01+00:00",
+  "provenance_created": "2026-11-27T19:42:06+00:00",
   "summary": "19/19 checks passed",
   "failed": [],
   "checks": [

@@ -1,0 +1,91 @@
+{
+  "name": "fig_xps_tio2_fit",
+  "journal": "wiley",
+  "width": "double",
+  "height_mm": 72,
+  "layout": [
+    [
+      "a",
+      "b"
+    ]
+  ],
+  "panels": [
+    {
+      "id": "a",
+      "type": "xps",
+      "series": [
+        {
+          "id": "Ti2p",
+          "file": "data/TiO2_Ti2p.txt",
+          "x": "Binding Energy (eV)",
+          "y": "Intensity (counts)",
+          "label": "Ti 2p data"
+        }
+      ],
+      "fit": {
+        "series": "Ti2p",
+        "background": "shirley",
+        "end_points": 15,
+        "lineshape": "GL",
+        "lorentzian_percent": 30,
+        "components": [
+          {
+            "id": "Ti2p3",
+            "label": "Ti$^{4+}$ 2p$_{3/2}$",
+            "center": 458.6,
+            "fwhm": 1.1
+          },
+          {
+            "id": "Ti2p1",
+            "label": "Ti$^{4+}$ 2p$_{1/2}$",
+            "center": {
+              "ref": "Ti2p3",
+              "offset": 5.7
+            },
+            "area": {
+              "ref": "Ti2p3",
+              "ratio": 0.5
+            },
+            "fwhm": 2.0
+          }
+        ]
+      },
+      "legend_loc": "upper left"
+    },
+    {
+      "id": "b",
+      "type": "xps",
+      "series": [
+        {
+          "id": "O1s",
+          "file": "data/TiO2_O1s.txt",
+          "x": "Binding Energy (eV)",
+          "y": "Intensity (counts)",
+          "label": "O 1s data"
+        }
+      ],
+      "fit": {
+        "series": "O1s",
+        "background": "shirley",
+        "end_points": 15,
+        "lineshape": "GL",
+        "lorentzian_percent": 30,
+        "components": [
+          {
+            "id": "O_lat",
+            "label": "Ti–O–Ti (lattice)",
+            "center": 530.1,
+            "fwhm": 1.2
+          },
+          {
+            "id": "O_OH",
+            "label": "Ti–OH (surface)",
+            "center": 531.6,
+            "fwhm": 1.5
+          }
+        ]
+      },
+      "legend_loc": "upper left"
+    }
+  ]
+}

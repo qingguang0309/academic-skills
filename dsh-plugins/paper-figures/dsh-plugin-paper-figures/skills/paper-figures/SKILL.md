@@ -1,78 +1,81 @@
 ---
 name: paper-figures
-description: Use whenever the user wants a publication figure from raw instrument data (XRD, XPS, Raman, FTIR, NMR, CV/LSV, EIS, sorption isotherms, any x-y export), wants to redo/check a figure, or asks where a plotted curve comes from. Makes journal-size figures with the figure_* tools, which record provenance and trace the figure back to the raw files. 论文图、作图、出图、XRD/XPS/CV/EIS 数据画图、图的数据溯源与核对都用这个 skill。
+description: Use whenever the user wants a publication figure from raw instrument data (XRD, XPS incl. peak fitting, Raman, FTIR, NMR, CV/LSV, EIS, sorption isotherms, any x-y export, csv/txt or .xlsx), a multi-panel figure, wants to redo/check a figure, or asks where a plotted curve comes from. Makes journal-size figures with the figure_* tools, which record provenance and trace the figure back to the raw files. 论文图、组图、XPS 分峰、XRD/CV/EIS/等温线画图、xlsx 数据出图、图的数据溯源与核对都用这个 skill。
 ---
 
-# paper-figures (DSH tools edition)
+# paper-figures — do these six steps, in order, with the figure_* tools only
 
-Goal: a figure a reviewer can trust — journal size and style, no layout defects, and every plotted
-number traceable to a raw file, a row range and a list of declared transformations.
-The tools do the heavy work. Your job: pick the right columns and transforms, fix diagnostics, look at the result, report honestly.
+1. `figure_inspect {"path": "<data folder or file>"}` → read `draft_specs` (ready specs with the exact column names) and their `todo`.
+2. Edit one draft (labels, journal, transforms, reference lines, fit, panels) → `figure_render {"spec": "<JSON>"}`.
+3. Result `blocked` / `invalid-spec`: change exactly the fields named in `spec_changes` / `field` + `fix`, render again. Max 3 rounds, then report what is left.
+4. `figure_check {"name": "<name>"}` → read `LAYOUT`: every label with its position in mm, the peak it marks, gaps, data overlap, a character sketch.
+   This replaces looking at the PNG (only use an image tool if your model accepts images).
+5. `figure_trace {"name": "<name>"}` → must be `pass`. `stale` = raw file changed → re-render; `fail` = edited outside the pipeline → tell the user.
+6. `figure_provenance {"action": "show", "name": "<name>"}` → write the caption/methods (files, rows/cycle/sheet, every transform, fit model) and answer in the user's language.
 
-## Must do, in this order
+Every tool result ends with `NEXT STEP:` — do that. **Do not** read plugin source, write helper scripts, run Python or shell
+to look at data or pixels, spawn workflows/sub-agents, call other models, or open files outside the working folder or any
+credential file. The tools already return everything needed. Missing information (a constant, an electrode area, which cycle)
+→ ask the user.
 
-1. **Inspect first.** `figure_inspect {"path": "<file or folder>"}`. Read `detected.type`, the columns with units,
-   and `parse` (header line, data lines). If confidence is low or columns are ambiguous, ask the user — do not guess a column.
-2. **Write a spec and render.** `figure_render {"spec": "<JSON string>"}` (schema in the tool description).
-   - Use the column names exactly as `figure_inspect` printed them.
-   - Every change to the numbers must be a `transforms` entry (unit conversion, reference-electrode shift, area
-     normalisation, baseline, normalise, smooth, crop). Never pre-process data in your own script or by hand:
-     anything outside `transforms` is invisible to provenance and trace-back.
-   - Give `note` for any physical constant you use (e.g. `"E(RHE)=E(Ag/AgCl)+0.197+0.0591*pH, pH 7"`, electrode area). Take such
-     values from the data file metadata or from the user; if missing, ask.
-   - Default journal `wiley`, width `single`; use what the user names.
-3. **If export is blocked**, fix the spec using the diagnostics' `fixes`, in the listed order, and render again.
-   Never delete units, labels or data to pass; if two rounds do not reduce the errors, stop and report the remaining diagnostics.
-4. **Look at the PNG** with the file-read tool (`figures/<name>.png`). The check cannot see colour confusion or a misleading
-   scale. Fix and re-render if needed.
-5. **Trace back.** `figure_trace {"name": "<name>"}`. Report the status. `pass` = raw files unchanged, rows and
-   transforms reproduce the plotted arrays exactly, clean re-render is identical. `stale` = raw data changed after
-   rendering → re-render. `fail` = something was edited outside the pipeline → say so, do not hide it.
-6. **Report** in the user's language: figure files (`.pdf` for the manuscript, `.png` preview, `.py` to reproduce),
-   design choices in one or two lines, and a caption/methods sentence built from `figure_provenance {"action":"show"}`
-   (source files, cycle/rows used, every transformation with its parameters). Mention smoothing or normalisation explicitly.
+## Spec reference (one block)
 
-## Rules
+```
+single panel: {"name","type":xrd|xps|raman|ftir|nmr|cv|eis|isotherm|line, "journal":wiley|acs|rsc|elsevier|nature|science,
+  "width":"single"|"double"|mm, "height_mm",
+  "series":[{"id","file","sheet"(xlsx),"x","y","yerr","label","color","style":line|markers|line+markers,
+             "where":{"column","equals"|"min"|"max"}, "rows":[a,b], "branch":adsorption|desorption, "transforms":[...]}],
+  "xlabel","ylabel","xlim","xlim_reason","ylim","legend","legend_loc","stack_gap","nucleus",
+  "reference":[{"label","positions":[...],"intensities":[...],"source"}],
+  "peak_labels":[{"series","x","text","window"}],          # placed automatically next to the measured maximum
+  "fit":{...}}                                              # XPS, see below
+transforms: crop{min,max} | convert{axis,to} | scale{axis,factor,unit} | divide{axis,value,unit,note} | shift{axis,value,unit,note}
+  | baseline{method:min|linear} | normalize{method:max|minmax|value} | offset{value} | smooth{method,window,order} | negate{axis} | downsample{every}
+multi-panel: {"name","journal","width":"double","height_mm","layout":[["a","b","c"]] (rows of ids, "." = empty),
+  "panel_labels":"auto"|"a"|"A"|"(a)"|"none", "share_x":true|[["a","b"]], "share_y":..., "panels":[{"id":"a", <single-panel keys>}, ...]}
+fit: {"series","background":"shirley"|"linear","end_points":15,"lineshape":"GL"|"SGL","lorentzian_percent":30,
+  "components":[{"id","label","center":458.6,"fwhm":1.0},
+                {"id","label","center":{"ref":"<id>","offset":5.7},"area":{"ref":"<id>","ratio":0.5},"fwhm":2.0}]}
+  parameter forms: number = free start value | {"value","fixed":true} | {"value","min","max"} | {"ref","offset"} (center) | {"ref","ratio"} (area, fwhm)
+only when a check asks for it: "edge_reason", "unlabelled_reason", "yerr_reason", series "yerr_note", "aspect_reason", "xlim_reason"
+```
 
-- Do not invent data. If the user has no data, say so; sample data in this plugin is synthetic and labelled as such.
-- One figure = one spec = one name (`fig2_cv`, `figS3_xps_Ti2p`). Re-rendering the same name overwrites it and invalidates the old trace.
-- Units: `Quantity (unit)`, e.g. `Potential (V vs. RHE)`, `Current density (mA cm-2)`. XPS, FTIR and NMR x axes run high → low (automatic).
-- Reference positions (JCPDS/ICDD lines, literature NMR shifts, Raman modes) go in `reference` as tick rows, with their `source`.
-  Copy the numbers from a source the user gives or names; never type positions from memory without saying so.
-- `peak_labels` sit on the measured maximum within `window`; a label where the data have no peak blocks export
-  (`annotation/not-a-peak`). Label text is yours: write the measured value or the assignment, not a guess.
-- NMR: type `nmr`; the x label is set to δ with the nucleus (δ_C, δ_H) automatically, do not write your own. Say solvent,
-  reference (TMS or residual solvent) and spectrometer frequency in the caption.
-- Chemical text: write formulas and isotopes plainly (`CDCl3`, `OCH2`, `TiO2`, `13C{1H}`); the plugin sets the sub/superscripts.
-  Any formula left without them blocks export (`text/unformatted-formula`).
-- Intensity in a.u. (NMR, XRD, Raman, XPS): y tick numbers are hidden automatically; do not set `ylim`/`show_y_ticks` to bring them back.
-- x range: do not set `xlim` wider than the data. To show a window, use a `crop` transform (the axis follows it). An x range more
-  than 3 % beyond the data blocks export (`axis/xlim-beyond-data`) unless you give `xlim_reason`; if a label at the edge
-  collides with the frame, prefer `"ha": "left"/"right"` on that label.
-- Stacked spectra (XRD/XPS/Raman/FTIR, several series) are offset automatically; offsets are recorded as transforms.
-- CV files with several cycles: select one with `"where": {"column": "Cycle", "equals": 2}` and say which cycle in the caption.
-- EIS: −Z'' is plotted automatically when the file stores Z'' negative (recorded as a `negate` transform); axes are 1:1.
-- Colour-blind-safe palette (Okabe–Ito) is the default; do not switch to rainbow/jet.
+## Rules that matter
 
-## Where results are
+- Every change to the numbers is a `transforms` entry (unit conversion, reference-electrode shift, area normalisation, baseline,
+  normalise, smooth, crop) — anything else is invisible to provenance and trace-back. Give `note` for every constant you use and
+  take constants from the file metadata or the user.
+- Column names exactly as `figure_inspect` prints them. Workbooks: add `"sheet"`; provenance records sheet + cell range.
+- Reference positions (cards, literature shifts, Raman modes) only from a source the user gives or names; put it in `source`.
+- `peak_labels` must sit on a measured maximum (`annotation/not-a-peak` blocks export). Leave `ha`/`dy` out; placement is automatic.
+- Formulas and isotopes plainly (`TiO2`, `CDCl3`, `13C`); sub/superscripts are automatic. For symmetry labels use mathtext (`E$_\mathrm{g}$`).
+- XPS fits: binding-energy axis runs high → low automatically; Shirley background for core levels; GL(30) is the usual line shape.
+  Doublets: tie the partner with `{"ref","offset"}` (spin–orbit splitting) and `{"ref","ratio"}` (area 1:2 for p, 2:3 for d, 3:4 for f).
+  Share a FWHM (`{"ref","ratio":1}`) only where the widths are physically equal; Ti 2p1/2 is broader than 2p3/2 (Coster–Kronig),
+  so leave it free. Report χ²red, R² and the ± values from the result; say the splitting/ratio were constrained.
+- Multi-panel: one spec, one provenance record; the same sample label gets the same colour in every panel; letters follow the
+  journal (`(a)` Wiley/ACS/RSC/Elsevier, `a` Nature, `A` Science). Use `share_x` only for the same quantity and unit.
+- Intensity in a.u.: no y tick numbers (automatic). Do not set `xlim` wider than the data; crop instead.
+- Export is blocked when a peak or a data symbol sits on the frame (`data/peak-at-edge`, `data/marker-at-edge`: widen the crop or
+  delete `ylim`), when an NMR signal (solvent, TMS) or a listed reference shift present in the data has no label, when the file has an
+  error column you did not plot (`yerr`) or the error bars are hidden behind the symbols (`yerr_note`, say it in the caption), and when
+  the figure is taller than 1.2 × its width (single panel). Let `height_mm` default unless the user names a size.
+- Notation is automatic: Ti4+, Fc/Fc+, O2-, 2p3/2, P/P0, 2theta, (deg), cm3/g, mV/s are typeset (Ti⁴⁺, 2p₃/₂, P/P₀, 2θ, (°), cm³ g⁻¹);
+  write them plainly.
+- CV with several cycles: `"where": {"column": "Cycle", "equals": 2}` and name the cycle in the caption. EIS: −Z'' and 1:1 axes are automatic.
+- Never invent data. Sample/case data in this plugin are synthetic and labelled so.
 
-`figures/<name>.pdf|.png|.py|.spec.json|.provenance.json|.check.json|.trace.json|.plotted.json` plus `figures/_lib/`
-(copies of paperfig.py and figcore.py so `python figures/<name>.py` reproduces the figure without DSH).
-The **Figures** tab in the right sidebar shows the preview next to sources, transforms, check and trace status.
+## Files
 
-## No figure_* tools in this host?
+`figures/<name>.pdf|.png|.py|.spec.json|.provenance.json|.check.json|.trace.json|.plotted.json` + `figures/_lib/`
+(`python figures/<name>.py` reproduces the figure without DSH). The **Figures** tab in the right sidebar shows preview, panels,
+sources, transforms, fits, check and trace status.
 
-If the skill is loaded without the plugin's tools (a host that only loads Skills), run the same operations through the
-shell from the session working directory; each prints one JSON object:
-`python <figtool> inspect data` · `python <figtool> render specs/x.json` (or `render -` with the spec on stdin) ·
-`python <figtool> check <name>` · `python <figtool> trace <name>` · `python <figtool> show <name>` · `python <figtool> list`,
-where `<figtool>` is `scripts/figtool.py` in this skill folder (standalone copy) or `../../python/figtool.py` (inside the DSH plugin).
-Needs Python with numpy + matplotlib (`python <figtool> env` checks). Same rules and outputs as above.
+## Host without the figure_* tools
 
-## More detail (read only when needed)
+Run the same operations through a shell in the working folder (each prints one JSON object):
+`python <figtool> inspect data` · `render specs/x.json` (or `render -` with the spec on stdin) · `check <name>` · `trace <name>` ·
+`show <name>` · `list`, where `<figtool>` is `scripts/figtool.py` here (standalone copy) or `../../python/figtool.py` (inside the DSH plugin).
+Needs Python with numpy + matplotlib (`python <figtool> env`); openpyxl optional.
 
-- `references/chart-types.md` — conventions per measurement type (what reviewers expect for XRD, XPS, CV, EIS…).
-- `references/journal-specs.md` — column widths, font sizes, DPI per publisher.
-- `references/color-and-style.md` — palette and style notes.
-Multi-panel figures, schematics and fitted XPS components are outside these tools: build them with paperfig.py
-directly (copy in `figures/_lib/`) and say that those panels have no automatic provenance.
+More detail only when needed: `references/chart-types.md` (per-measurement conventions), `references/journal-specs.md`, `references/color-and-style.md`.

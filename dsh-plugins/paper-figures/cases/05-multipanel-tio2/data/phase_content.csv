@@ -1,0 +1,13 @@
+# Anatase content from XRD (Spurr-Myers, K = 1.26), computed by analysis/phase_fraction.py
+# Integrated A(101) 24.2-26.4 deg and R(110) 26.6-28.3 deg above a linear background; 1-sigma = counting error only
+# source data/xrd/TiO2_400C.xy sha256 5876ad7260c6aeccf95f9ccac45972892a8a67f463d93450a1534ce42819138b
+# source data/xrd/TiO2_500C.xy sha256 6e70407106642dc6a837d74f4224c37f5af9b8c4d21f98a6ede4ad859b9f0edb
+# source data/xrd/TiO2_600C.xy sha256 30ad8b3bb9e26e40c0b693dbe4228bc1abc3913dd04aadb8889457135506770a
+# source data/xrd/TiO2_700C.xy sha256 25280f125541a8c8b152418b69547c5d1e4f4f7f84c4b9445fa0363031b1481b
+# source data/xrd/TiO2_800C.xy sha256 3c04afd1b97ffcdffe13fd945326cfdc99de887fca743736a9d0bf5dc4c1b176
+Annealing temperature (°C),Anatase content (wt%),Uncertainty (wt%)
+400,100.00,0.12
+500,94.77,0.15
+600,71.39,0.17
+700,32.46,0.12
+800,0.00,0.19

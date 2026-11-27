@@ -2,11 +2,11 @@
   "schema": "paper-figures-provenance/1",
   "figure": "fig_cv_ferrocene",
   "type": "cv",
-  "created": "2026-11-27T15:54:06+00:00",
+  "created": "2026-11-27T19:42:11+00:00",
   "status": "exported",
   "generator": {
     "plugin": "dsh-plugin-paper-figures",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "paperfig_source": {
       "repo": "academic-skills/skills/paper-figures",
       "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
@@ -16,7 +16,8 @@
     "python": "3.13.3",
     "numpy": "2.4.4",
     "matplotlib": "3.10.9",
-    "pillow": "11.2.1"
+    "pillow": "11.2.1",
+    "openpyxl": "3.1.5"
   },
   "workspace_hint": "paths are relative to the DSH session working directory",
   "size_mm": [
@@ -24,19 +25,6 @@
     65.0
   ],
   "journal": "wiley",
-  "axes": {
-    "xlabel": "Potential (V vs. Fc/Fc$^+$)",
-    "ylabel": "Current (µA)",
-    "xlim": [
-      -0.356,
-      0.4760000000000001
-    ],
-    "ylim": [
-      -51.6371855,
-      63.911775500000005
-    ],
-    "x_reversed": false
-  },
   "outputs": {
     "pdf": {
       "path": "figures/fig_cv_ferrocene.pdf",
@@ -48,7 +36,7 @@
     },
     "plotted": {
       "path": "figures/fig_cv_ferrocene.plotted.json",
-      "sha256": "5a1a6a349c8982c90b22cba05f86ce510c0c8d5f71cdf2e41b50c40cee5de88f"
+      "sha256": "22c5a175d7f9518c16a3bc03a08a4c929b8da21fd430683f4603d9f07195ee1f"
     },
     "spec": {
       "path": "figures/fig_cv_ferrocene.spec.json",
@@ -56,12 +44,14 @@
     },
     "script": {
       "path": "figures/fig_cv_ferrocene.py",
-      "sha256": "6e0b8e43d9453f8bb1f55519846cd98513a33b714c399d60e377acb4c5144883"
+      "sha256": "37a47755a54bd2c30f1a2d64db3b13736ff999ee2bef5d035fb341f61ae07489"
     }
   },
   "series": [
     {
       "id": "v025",
+      "key": "v025",
+      "panel": null,
       "label": "25 mV s$^{-1}$",
       "color": "#0072B2",
       "source": {
@@ -142,6 +132,8 @@
     },
     {
       "id": "v050",
+      "key": "v050",
+      "panel": null,
       "label": "50 mV s$^{-1}$",
       "color": "#D55E00",
       "source": {
@@ -222,6 +214,8 @@
     },
     {
       "id": "v100",
+      "key": "v100",
+      "panel": null,
       "label": "100 mV s$^{-1}$",
       "color": "#009E73",
       "source": {
@@ -302,6 +296,8 @@
     },
     {
       "id": "v200",
+      "key": "v200",
+      "panel": null,
       "label": "200 mV s$^{-1}$",
       "color": "#E69F00",
       "source": {
@@ -382,6 +378,8 @@
     },
     {
       "id": "v400",
+      "key": "v400",
+      "panel": null,
       "label": "400 mV s$^{-1}$",
       "color": "#CC79A7",
       "source": {
@@ -461,11 +459,25 @@
       }
     }
   ],
-  "reference_marks": [],
-  "peak_labels": [],
   "check": {
     "passed": true,
     "errors": 0,
     "warnings": 0
-  }
+  },
+  "axes": {
+    "xlabel": "Potential (V vs. Fc/Fc$^+$)",
+    "ylabel": "Current (µA)",
+    "xlim": [
+      -0.356,
+      0.4760000000000001
+    ],
+    "ylim": [
+      -51.6371855,
+      63.911775500000005
+    ],
+    "x_reversed": false,
+    "shared": []
+  },
+  "reference_marks": [],
+  "peak_labels": []
 }

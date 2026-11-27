@@ -1,8 +1,8 @@
 {
   "figure": "fig_cv_ferrocene",
-  "checked_at": "2026-11-27T15:54:08+00:00",
+  "checked_at": "2026-11-27T19:42:12+00:00",
   "status": "pass",
-  "provenance_created": "2026-11-27T15:54:06+00:00",
+  "provenance_created": "2026-11-27T19:42:11+00:00",
   "summary": "41/41 checks passed",
   "failed": [],
   "checks": [
