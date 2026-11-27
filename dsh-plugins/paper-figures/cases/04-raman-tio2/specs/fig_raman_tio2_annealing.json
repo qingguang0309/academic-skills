@@ -1,0 +1,27 @@
+{
+  "name": "fig_raman_tio2_annealing",
+  "type": "raman",
+  "journal": "wiley",
+  "width": "single",
+  "height_mm": 70,
+  "stack_gap": 0.35,
+  "series": [
+    {"id": "T400", "file": "data/TiO2_400C_raman.txt", "x": "Raman shift (cm-1)", "y": "Intensity (a.u.)", "label": "400 °C",
+     "transforms": [{"op": "baseline", "method": "min"}, {"op": "normalize", "method": "max"}]},
+    {"id": "T600", "file": "data/TiO2_600C_raman.txt", "x": "Raman shift (cm-1)", "y": "Intensity (a.u.)", "label": "600 °C",
+     "transforms": [{"op": "baseline", "method": "min"}, {"op": "normalize", "method": "max"}]},
+    {"id": "T800", "file": "data/TiO2_800C_raman.txt", "x": "Raman shift (cm-1)", "y": "Intensity (a.u.)", "label": "800 °C",
+     "transforms": [{"op": "baseline", "method": "min"}, {"op": "normalize", "method": "max"}]}
+  ],
+  "reference": [
+    {"label": "Anatase", "color": "0.15", "positions": [144, 197, 399, 516, 639],
+     "source": "Ohsaka et al., J. Raman Spectrosc. 1978, 7, 321"},
+    {"label": "Rutile", "color": "0.5", "positions": [143, 240, 447, 612],
+     "source": "Porto et al., Phys. Rev. 1967, 154, 522 (240 cm-1: second-order band)"}
+  ],
+  "peak_labels": [
+    {"series": "T400", "x": 144, "text": "E$_\\mathrm{g}$", "window": 6},
+    {"series": "T800", "x": 447, "text": "E$_\\mathrm{g}$", "window": 10},
+    {"series": "T800", "x": 612, "text": "A$_\\mathrm{1g}$", "window": 10}
+  ]
+}

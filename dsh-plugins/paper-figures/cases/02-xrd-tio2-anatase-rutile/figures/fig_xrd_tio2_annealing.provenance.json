@@ -1,0 +1,400 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "fig_xrd_tio2_annealing",
+  "type": "xrd",
+  "created": "2026-11-27T15:54:04+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.1.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    85.0,
+    70.0
+  ],
+  "journal": "wiley",
+  "axes": {
+    "xlabel": "2$\\theta$ (°)",
+    "ylabel": "Intensity (a.u.)",
+    "xlim": [
+      10.0,
+      80.0
+    ],
+    "ylim": [
+      -1.06412,
+      4.442368
+    ],
+    "x_reversed": false
+  },
+  "outputs": {
+    "pdf": {
+      "path": "figures/fig_xrd_tio2_annealing.pdf",
+      "sha256": "3b69bf65276c3e7fea1e6acef80958d68c48c122e4e39ffc48e44bc6fa11c7f8"
+    },
+    "png": {
+      "path": "figures/fig_xrd_tio2_annealing.png",
+      "sha256": "4ae628ac8d783c2efe0c81708fbe3d2e78449430c160d242a3bc01ac18ab72a5"
+    },
+    "plotted": {
+      "path": "figures/fig_xrd_tio2_annealing.plotted.json",
+      "sha256": "2f153c72906c953cdf4d33221a29fd820148ccabc05de331019e1b0ccf4c09e1"
+    },
+    "spec": {
+      "path": "figures/fig_xrd_tio2_annealing.spec.json",
+      "sha256": "65ca19ce636da81999f8e3360b43a1e49d5254f28e5b25140b749cab6da46690"
+    },
+    "script": {
+      "path": "figures/fig_xrd_tio2_annealing.py",
+      "sha256": "4b42f7b620fa70aa7abdc0624370cc2a3a43e8a769e01040372edda39c0d232d"
+    }
+  },
+  "series": [
+    {
+      "id": "T400",
+      "label": "400 °C",
+      "color": "#0072B2",
+      "source": {
+        "path": "data/TiO2_400C.xy",
+        "sha256": "b51f399f0dfae8fbdff9e48b08178fb600a4488f0d5e54a80c7a03d5c96b7156",
+        "bytes": 32584,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 7,
+          "first_data_line": 8,
+          "last_data_line": 3508,
+          "n_rows": 3501,
+          "n_columns": 2,
+          "columns": [
+            "2Theta (deg)",
+            "Intensity (counts)"
+          ],
+          "skipped_lines_before_data": 7,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "2Theta (deg)",
+        "index": 0,
+        "unit_raw": "deg",
+        "unit_plotted": "deg"
+      },
+      "y": {
+        "column": "Intensity (counts)",
+        "index": 1,
+        "unit_raw": "counts",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 3501,
+        "data_row_index_first": 0,
+        "data_row_index_last": 3500,
+        "file_line_first": 8,
+        "file_line_last": 3508,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min",
+          "subtracted": 42.0
+        },
+        {
+          "op": "normalize",
+          "method": "max",
+          "divisor": 2593.0
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 25.3,
+        "plotted_argmax_x": 25.3
+      },
+      "plotted": {
+        "n": 3501,
+        "x_range": [
+          10.0,
+          80.0
+        ],
+        "y_range": [
+          0.0,
+          1.0
+        ],
+        "arrays_sha256": "0ef0bb347f8694773090c04f56c8c0ec1313df7de2ce1699ceba15b2acb11e77"
+      }
+    },
+    {
+      "id": "T600",
+      "label": "600 °C",
+      "color": "#D55E00",
+      "source": {
+        "path": "data/TiO2_600C.xy",
+        "sha256": "619b0f18d2c498cf526c47cf7e5af7b5a96105ca06a7f2d7b6ee3e30711ba1a4",
+        "bytes": 32655,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 7,
+          "first_data_line": 8,
+          "last_data_line": 3508,
+          "n_rows": 3501,
+          "n_columns": 2,
+          "columns": [
+            "2Theta (deg)",
+            "Intensity (counts)"
+          ],
+          "skipped_lines_before_data": 7,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "2Theta (deg)",
+        "index": 0,
+        "unit_raw": "deg",
+        "unit_plotted": "deg"
+      },
+      "y": {
+        "column": "Intensity (counts)",
+        "index": 1,
+        "unit_raw": "counts",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 3501,
+        "data_row_index_first": 0,
+        "data_row_index_last": 3500,
+        "file_line_first": 8,
+        "file_line_last": 3508,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min",
+          "subtracted": 35.0
+        },
+        {
+          "op": "normalize",
+          "method": "max",
+          "divisor": 2562.0
+        },
+        {
+          "op": "offset",
+          "axis": "y",
+          "value": 1.35,
+          "auto": true,
+          "note": "stacking: series 1 shifted by 1.35"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 25.32,
+        "plotted_argmax_x": 25.32
+      },
+      "plotted": {
+        "n": 3501,
+        "x_range": [
+          10.0,
+          80.0
+        ],
+        "y_range": [
+          1.35,
+          2.35
+        ],
+        "arrays_sha256": "a8ebaf08d4842a8dea89848b648fb908d82a675a616e5e4c68b72d46062e6e90"
+      }
+    },
+    {
+      "id": "T800",
+      "label": "800 °C",
+      "color": "#009E73",
+      "source": {
+        "path": "data/TiO2_800C.xy",
+        "sha256": "ec100a5d729d4fd74644723ab5ea931270cfbb58fc2e664278e18def9f8edcb3",
+        "bytes": 32145,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 7,
+          "first_data_line": 8,
+          "last_data_line": 3508,
+          "n_rows": 3501,
+          "n_columns": 2,
+          "columns": [
+            "2Theta (deg)",
+            "Intensity (counts)"
+          ],
+          "skipped_lines_before_data": 7,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "2Theta (deg)",
+        "index": 0,
+        "unit_raw": "deg",
+        "unit_plotted": "deg"
+      },
+      "y": {
+        "column": "Intensity (counts)",
+        "index": 1,
+        "unit_raw": "counts",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 3501,
+        "data_row_index_first": 0,
+        "data_row_index_last": 3500,
+        "file_line_first": 8,
+        "file_line_last": 3508,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "baseline",
+          "method": "min",
+          "subtracted": 36.0
+        },
+        {
+          "op": "normalize",
+          "method": "max",
+          "divisor": 2490.0
+        },
+        {
+          "op": "offset",
+          "axis": "y",
+          "value": 2.7,
+          "auto": true,
+          "note": "stacking: series 2 shifted by 2.7"
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 27.44,
+        "plotted_argmax_x": 27.44
+      },
+      "plotted": {
+        "n": 3501,
+        "x_range": [
+          10.0,
+          80.0
+        ],
+        "y_range": [
+          2.7,
+          3.7
+        ],
+        "arrays_sha256": "3e0c8385e93529f09488cc80e3681fa8f242c4623e40b1dce51efc65a3d56c9e"
+      }
+    }
+  ],
+  "reference_marks": [
+    {
+      "label": "Anatase",
+      "positions": [
+        25.3,
+        36.95,
+        37.79,
+        38.56,
+        48.03,
+        53.89,
+        55.06,
+        62.1,
+        62.68,
+        68.76,
+        70.28,
+        74.05,
+        75.04,
+        76.03
+      ],
+      "relative_heights": [
+        100,
+        10,
+        20,
+        10,
+        35,
+        20,
+        20,
+        4,
+        14,
+        6,
+        6,
+        2,
+        10,
+        4
+      ],
+      "source": "ICDD PDF 21-1272 (a = 3.7852 Å, c = 9.5139 Å), 2θ computed for Cu Kα1 1.540598 Å",
+      "drawn_as": "tick row 1 below the data; tick height proportional to intensity, floored at 30% of the tallest so weak lines stay visible"
+    },
+    {
+      "label": "Rutile",
+      "positions": [
+        27.44,
+        36.08,
+        39.19,
+        41.24,
+        44.05,
+        54.32,
+        56.63,
+        62.75,
+        64.05,
+        69.01,
+        69.79
+      ],
+      "relative_heights": [
+        100,
+        50,
+        8,
+        25,
+        10,
+        60,
+        20,
+        10,
+        10,
+        20,
+        12
+      ],
+      "source": "ICDD PDF 21-1276 (a = 4.5933 Å, c = 2.9592 Å), 2θ computed for Cu Kα1 1.540598 Å",
+      "drawn_as": "tick row 2 below the data; tick height proportional to intensity, floored at 30% of the tallest so weak lines stay visible"
+    }
+  ],
+  "peak_labels": [
+    {
+      "series": "T600",
+      "text": "A(101)",
+      "x_requested": 25.3,
+      "window": 0.3,
+      "x_peak": 25.32,
+      "y_peak": 2.35,
+      "is_local_max": true,
+      "offset_from_requested": 0.019999999999999574
+    },
+    {
+      "series": "T800",
+      "text": "R(110)",
+      "x_requested": 27.44,
+      "window": 0.3,
+      "x_peak": 27.44,
+      "y_peak": 3.7,
+      "is_local_max": true,
+      "offset_from_requested": 0.0
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  }
+}

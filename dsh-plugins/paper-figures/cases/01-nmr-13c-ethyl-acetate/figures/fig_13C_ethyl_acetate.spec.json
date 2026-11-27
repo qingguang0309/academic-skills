@@ -1,0 +1,73 @@
+{
+  "name": "fig_13C_ethyl_acetate",
+  "type": "nmr",
+  "journal": "acs",
+  "width": "single",
+  "height_mm": 55,
+  "series": [
+    {
+      "id": "EtOAc",
+      "file": "data/ethyl_acetate_13C_CDCl3.txt",
+      "x": "Chemical shift (ppm)",
+      "y": "Intensity (a.u.)",
+      "label": "Ethyl acetate, CDCl$_3$, 100.6 MHz",
+      "transforms": [
+        {
+          "op": "normalize",
+          "method": "max"
+        }
+      ]
+    }
+  ],
+  "xlim": [
+    185,
+    -12
+  ],
+  "reference": [
+    {
+      "label": "Literature",
+      "positions": [
+        171.36,
+        77.16,
+        60.49,
+        21.04,
+        14.19
+      ],
+      "source": "Fulmer et al., Organometallics 2010, 29, 2176 (ethyl acetate and CDCl3 in CDCl3)"
+    }
+  ],
+  "peak_labels": [
+    {
+      "x": 171.36,
+      "text": "171.4",
+      "window": 0.3
+    },
+    {
+      "x": 77.16,
+      "text": "CDCl$_3$",
+      "window": 0.05
+    },
+    {
+      "x": 60.49,
+      "text": "60.5",
+      "window": 0.3
+    },
+    {
+      "x": 21.04,
+      "text": "21.0",
+      "window": 0.3,
+      "ha": "right"
+    },
+    {
+      "x": 14.19,
+      "text": "14.2",
+      "window": 0.3,
+      "ha": "left"
+    },
+    {
+      "x": 0.0,
+      "text": "TMS",
+      "window": 0.3
+    }
+  ]
+}

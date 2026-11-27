@@ -1,0 +1,59 @@
+PASS  01 13C NMR   C=O maximum at 171.36 ppm (Fulmer 2010)                                measured 171.361 ppm
+PASS  01 13C NMR   OCH2 maximum at 60.49 ppm (Fulmer 2010)                                measured 60.490 ppm
+PASS  01 13C NMR   CH3C(O) maximum at 21.04 ppm (Fulmer 2010)                             measured 21.041 ppm
+PASS  01 13C NMR   OCH2CH3 maximum at 14.19 ppm (Fulmer 2010)                             measured 14.193 ppm
+PASS  01 13C NMR   CDCl3 triplet upfield line at 76.84 ppm                                measured 76.839 ppm
+PASS  01 13C NMR   CDCl3 triplet centre line at 77.16 ppm                                 measured 77.161 ppm
+PASS  01 13C NMR   CDCl3 triplet downfield line at 77.48 ppm                              measured 77.476 ppm
+PASS  01 13C NMR   TMS at 0.00 ppm                                                        measured -0.002 ppm
+PASS  01 13C NMR   no signal above 3 sigma outside the expected lines                     max 0.016
+PASS  02 XRD       anatase (101) from a = 3.7852, c = 9.5139 A is 25.28-25.31 deg         25.303 deg
+PASS  02 XRD       rutile (110) from a = 4.5933, c = 2.9592 A is 27.43-27.46 deg          27.438 deg
+PASS  02 XRD       TiO2_400C: A(101) maximum within 0.04 deg of 25.30                     measured 25.30
+PASS  02 XRD       TiO2_600C: A(101) maximum within 0.04 deg of 25.30                     measured 25.32
+PASS  02 XRD       TiO2_600C: R(110) maximum within 0.04 deg of 27.44                     measured 27.44
+PASS  02 XRD       TiO2_800C: R(110) maximum within 0.04 deg of 27.44                     measured 27.44
+PASS  02 XRD       400 °C: anatase fraction (Spurr-Myers) > 0.98                          1.000
+PASS  02 XRD       600 °C: anatase fraction (Spurr-Myers) 0.70 ± 0.03                     0.712
+PASS  02 XRD       800 °C: anatase fraction (Spurr-Myers) < 0.02                          0.000
+PASS  03 CV        25 mV/s: ΔEp in 57-75 mV (reversible 1 e-, small iR)                   ΔEp = 62 mV
+PASS  03 CV        25 mV/s: E1/2 = 0.090 ± 0.003 V vs Ag/Ag+                              E1/2 = 0.0901 V
+PASS  03 CV        25 mV/s: ipc/ipa (Nicholson) = 1.00 ± 0.05                             1.027
+PASS  03 CV        50 mV/s: ΔEp in 57-75 mV (reversible 1 e-, small iR)                   ΔEp = 64 mV
+PASS  03 CV        50 mV/s: E1/2 = 0.090 ± 0.003 V vs Ag/Ag+                              E1/2 = 0.0900 V
+PASS  03 CV        50 mV/s: ipc/ipa (Nicholson) = 1.00 ± 0.05                             1.029
+PASS  03 CV        100 mV/s: ΔEp in 57-75 mV (reversible 1 e-, small iR)                  ΔEp = 66 mV
+PASS  03 CV        100 mV/s: E1/2 = 0.090 ± 0.003 V vs Ag/Ag+                             E1/2 = 0.0901 V
+PASS  03 CV        100 mV/s: ipc/ipa (Nicholson) = 1.00 ± 0.05                            1.029
+PASS  03 CV        200 mV/s: ΔEp in 57-75 mV (reversible 1 e-, small iR)                  ΔEp = 69 mV
+PASS  03 CV        200 mV/s: E1/2 = 0.090 ± 0.003 V vs Ag/Ag+                             E1/2 = 0.0903 V
+PASS  03 CV        200 mV/s: ipc/ipa (Nicholson) = 1.00 ± 0.05                            1.034
+PASS  03 CV        400 mV/s: ΔEp in 57-75 mV (reversible 1 e-, small iR)                  ΔEp = 73 mV
+PASS  03 CV        400 mV/s: E1/2 = 0.090 ± 0.003 V vs Ag/Ag+                             E1/2 = 0.0904 V
+PASS  03 CV        400 mV/s: ipc/ipa (Nicholson) = 1.00 ± 0.05                            1.037
+PASS  03 CV        ipa ∝ √v (Randles-Ševčík), R² ≥ 0.999                                  R² = 0.99999, slope 91.50 µA (V/s)^-1/2, intercept 0.26 µA
+PASS  03 CV        D from the Randles-Ševčík slope within 10 % of 2.4e-5 cm² s⁻¹          D = 2.32e-05 cm² s⁻¹
+PASS  04 Raman     TiO2_400C_raman: mode at 144 cm-1 (±3)                                 measured 144.0 cm-1
+PASS  04 Raman     TiO2_400C_raman: mode at 399 cm-1 (±3)                                 measured 399.5 cm-1
+PASS  04 Raman     TiO2_400C_raman: mode at 516 cm-1 (±3)                                 measured 514.5 cm-1
+PASS  04 Raman     TiO2_400C_raman: mode at 639 cm-1 (±3)                                 measured 638.0 cm-1
+PASS  04 Raman     TiO2_800C_raman: mode at 447 cm-1 (±3)                                 measured 445.5 cm-1
+PASS  04 Raman     TiO2_800C_raman: mode at 612 cm-1 (±3)                                 measured 612.0 cm-1
+PASS  01 figures   at least one figure with provenance                                    1 figure(s)
+PASS  01 figures   fig_13C_ethyl_acetate: exported                                        exported
+PASS  01 figures   fig_13C_ethyl_acetate: layout/convention check 0 errors 0 warnings     0 errors, 0 warnings
+PASS  01 figures   fig_13C_ethyl_acetate: trace-back pass                                 pass 19/19 checks passed
+PASS  02 figures   at least one figure with provenance                                    1 figure(s)
+PASS  02 figures   fig_xrd_tio2_annealing: exported                                       exported
+PASS  02 figures   fig_xrd_tio2_annealing: layout/convention check 0 errors 0 warnings    0 errors, 0 warnings
+PASS  02 figures   fig_xrd_tio2_annealing: trace-back pass                                pass 29/29 checks passed
+PASS  03 figures   at least one figure with provenance                                    1 figure(s)
+PASS  03 figures   fig_cv_ferrocene: exported                                             exported
+PASS  03 figures   fig_cv_ferrocene: layout/convention check 0 errors 0 warnings          0 errors, 0 warnings
+PASS  03 figures   fig_cv_ferrocene: trace-back pass                                      pass 41/41 checks passed
+PASS  04 figures   at least one figure with provenance                                    1 figure(s)
+PASS  04 figures   fig_raman_tio2_annealing: exported                                     exported
+PASS  04 figures   fig_raman_tio2_annealing: layout/convention check 0 errors 0 warnings  0 errors, 0 warnings
+PASS  04 figures   fig_raman_tio2_annealing: trace-back pass                              pass 30/30 checks passed
+
+57/57 checks passed

@@ -1,0 +1,115 @@
+{
+  "name": "fig_cv_ferrocene",
+  "type": "cv",
+  "journal": "wiley",
+  "width": "single",
+  "height_mm": 65,
+  "series": [
+    {
+      "id": "v025",
+      "file": "data/Fc_025mVs.csv",
+      "x": "Potential (V vs. Ag/Ag+)",
+      "y": "Current (A)",
+      "label": "25 mV s$^{-1}$",
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V vs. Fc/Fc$^+$",
+          "note": "E1/2 of ferrocene measured in these files = 0.090 V vs Ag/Ag+ (verify_cases.py)"
+        },
+        {
+          "op": "convert",
+          "axis": "y",
+          "to": "µA"
+        }
+      ]
+    },
+    {
+      "id": "v050",
+      "file": "data/Fc_050mVs.csv",
+      "x": "Potential (V vs. Ag/Ag+)",
+      "y": "Current (A)",
+      "label": "50 mV s$^{-1}$",
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V vs. Fc/Fc$^+$",
+          "note": "E1/2 of ferrocene measured in these files = 0.090 V vs Ag/Ag+ (verify_cases.py)"
+        },
+        {
+          "op": "convert",
+          "axis": "y",
+          "to": "µA"
+        }
+      ]
+    },
+    {
+      "id": "v100",
+      "file": "data/Fc_100mVs.csv",
+      "x": "Potential (V vs. Ag/Ag+)",
+      "y": "Current (A)",
+      "label": "100 mV s$^{-1}$",
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V vs. Fc/Fc$^+$",
+          "note": "E1/2 of ferrocene measured in these files = 0.090 V vs Ag/Ag+ (verify_cases.py)"
+        },
+        {
+          "op": "convert",
+          "axis": "y",
+          "to": "µA"
+        }
+      ]
+    },
+    {
+      "id": "v200",
+      "file": "data/Fc_200mVs.csv",
+      "x": "Potential (V vs. Ag/Ag+)",
+      "y": "Current (A)",
+      "label": "200 mV s$^{-1}$",
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V vs. Fc/Fc$^+$",
+          "note": "E1/2 of ferrocene measured in these files = 0.090 V vs Ag/Ag+ (verify_cases.py)"
+        },
+        {
+          "op": "convert",
+          "axis": "y",
+          "to": "µA"
+        }
+      ]
+    },
+    {
+      "id": "v400",
+      "file": "data/Fc_400mVs.csv",
+      "x": "Potential (V vs. Ag/Ag+)",
+      "y": "Current (A)",
+      "label": "400 mV s$^{-1}$",
+      "transforms": [
+        {
+          "op": "shift",
+          "axis": "x",
+          "value": -0.09,
+          "unit": "V vs. Fc/Fc$^+$",
+          "note": "E1/2 of ferrocene measured in these files = 0.090 V vs Ag/Ag+ (verify_cases.py)"
+        },
+        {
+          "op": "convert",
+          "axis": "y",
+          "to": "µA"
+        }
+      ]
+    }
+  ],
+  "legend_loc": "upper left"
+}

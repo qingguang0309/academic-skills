@@ -1,0 +1,216 @@
+{
+  "schema": "paper-figures-provenance/1",
+  "figure": "fig_13C_ethyl_acetate",
+  "type": "nmr",
+  "created": "2026-11-27T15:54:01+00:00",
+  "status": "exported",
+  "generator": {
+    "plugin": "dsh-plugin-paper-figures",
+    "version": "0.1.0",
+    "paperfig_source": {
+      "repo": "academic-skills/skills/paper-figures",
+      "commit": "f1acef54c70f1d701a120fcd0e32adcbbd1dd536",
+      "file": "scripts/paperfig.py",
+      "sha256": "d8b350d9b646a3ff3021d99a00fba80da66cf8bf510fd40d697a53f82d15cbb5"
+    },
+    "python": "3.13.3",
+    "numpy": "2.4.4",
+    "matplotlib": "3.10.9",
+    "pillow": "11.2.1"
+  },
+  "workspace_hint": "paths are relative to the DSH session working directory",
+  "size_mm": [
+    84.6,
+    55.0
+  ],
+  "journal": "acs",
+  "axes": {
+    "xlabel": "$\\delta_\\mathrm{C}$ (ppm)",
+    "ylabel": "Intensity (a.u.)",
+    "xlim": [
+      185.0,
+      -12.0
+    ],
+    "ylim": [
+      -0.2015613938140757,
+      1.1878583295912362
+    ],
+    "x_reversed": true
+  },
+  "outputs": {
+    "pdf": {
+      "path": "figures/fig_13C_ethyl_acetate.pdf",
+      "sha256": "66ab0b146e5d7905621beee3b7bbabdfecd4ea543d18332168a49011cef0ea03"
+    },
+    "png": {
+      "path": "figures/fig_13C_ethyl_acetate.png",
+      "sha256": "17150948eba7f443eec29324751f04a1f5cdecf94280aeac473c350c9c3c1374"
+    },
+    "plotted": {
+      "path": "figures/fig_13C_ethyl_acetate.plotted.json",
+      "sha256": "b11bff377969e653cf4ae8725396ec3d6eedadb7243245c79b2ae64454e924d2"
+    },
+    "spec": {
+      "path": "figures/fig_13C_ethyl_acetate.spec.json",
+      "sha256": "3344e76d17bf60da0e2356a8aaed304439f0b9865a728db36ced1323ebdc0680"
+    },
+    "script": {
+      "path": "figures/fig_13C_ethyl_acetate.py",
+      "sha256": "acd11b204bc2437a0dbf7f3d78a1bfb9297a6db06264c54b192a0e8608a13725"
+    }
+  },
+  "series": [
+    {
+      "id": "EtOAc",
+      "label": "Ethyl acetate, CDCl$_3$, 100.6 MHz",
+      "color": "#0072B2",
+      "source": {
+        "path": "data/ethyl_acetate_13C_CDCl3.txt",
+        "sha256": "36a090dd2b5a2cf09b171756ae0c3f4a15bf104363f4783af94fb54b4d5a5a13",
+        "bytes": 622718,
+        "parse": {
+          "encoding": "utf-8-sig",
+          "delimiter_name": "tab",
+          "header_line": 9,
+          "first_data_line": 10,
+          "last_data_line": 32777,
+          "n_rows": 32768,
+          "n_columns": 2,
+          "columns": [
+            "Chemical shift (ppm)",
+            "Intensity (a.u.)"
+          ],
+          "skipped_lines_before_data": 9,
+          "trailing_lines_ignored": 0
+        }
+      },
+      "x": {
+        "column": "Chemical shift (ppm)",
+        "index": 0,
+        "unit_raw": "ppm",
+        "unit_plotted": "ppm"
+      },
+      "y": {
+        "column": "Intensity (a.u.)",
+        "index": 1,
+        "unit_raw": "a.u.",
+        "unit_plotted": "a.u."
+      },
+      "rows": {
+        "where": null,
+        "range": null,
+        "selected": 32768,
+        "data_row_index_first": 0,
+        "data_row_index_last": 32767,
+        "file_line_first": 10,
+        "file_line_last": 32777,
+        "contiguous": true
+      },
+      "transforms": [
+        {
+          "op": "normalize",
+          "method": "max",
+          "divisor": 0.946439
+        }
+      ],
+      "landmarks": {
+        "raw_argmax_x": 77.16086,
+        "plotted_argmax_x": 77.16086
+      },
+      "plotted": {
+        "n": 32768,
+        "x_range": [
+          -10.0,
+          230.0
+        ],
+        "y_range": [
+          -0.01654940254997945,
+          1.0
+        ],
+        "arrays_sha256": "34fd2803cc1d0f36a7e63adf7342caf09d8621000e1d773082c8adf10d8dd5af"
+      }
+    }
+  ],
+  "reference_marks": [
+    {
+      "label": "Literature",
+      "positions": [
+        171.36,
+        77.16,
+        60.49,
+        21.04,
+        14.19
+      ],
+      "relative_heights": null,
+      "source": "Fulmer et al., Organometallics 2010, 29, 2176 (ethyl acetate and CDCl3 in CDCl3)",
+      "drawn_as": "tick row 1 below the data; equal tick heights"
+    }
+  ],
+  "peak_labels": [
+    {
+      "series": "EtOAc",
+      "text": "171.4",
+      "x_requested": 171.36,
+      "window": 0.3,
+      "x_peak": 171.36052,
+      "y_peak": 0.22437579178372824,
+      "is_local_max": true,
+      "offset_from_requested": 0.0005199999999945248
+    },
+    {
+      "series": "EtOAc",
+      "text": "CDCl$_3$",
+      "x_requested": 77.16,
+      "window": 0.05,
+      "x_peak": 77.16086,
+      "y_peak": 1.0,
+      "is_local_max": true,
+      "offset_from_requested": 0.0008600000000029695
+    },
+    {
+      "series": "EtOAc",
+      "text": "60.5",
+      "x_requested": 60.49,
+      "window": 0.3,
+      "x_peak": 60.49043,
+      "y_peak": 0.8292483720556739,
+      "is_local_max": true,
+      "offset_from_requested": 0.00043000000000148475
+    },
+    {
+      "series": "EtOAc",
+      "text": "21.0",
+      "x_requested": 21.04,
+      "window": 0.3,
+      "x_peak": 21.04099,
+      "y_peak": 0.7293729442679349,
+      "is_local_max": true,
+      "offset_from_requested": 0.0009900000000016007
+    },
+    {
+      "series": "EtOAc",
+      "text": "14.2",
+      "x_requested": 14.19,
+      "window": 0.3,
+      "x_peak": 14.19263,
+      "y_peak": 0.6491237153160425,
+      "is_local_max": true,
+      "offset_from_requested": 0.00262999999999991
+    },
+    {
+      "series": "EtOAc",
+      "text": "TMS",
+      "x_requested": 0.0,
+      "window": 0.3,
+      "x_peak": -0.00214,
+      "y_peak": 0.3028573421002304,
+      "is_local_max": true,
+      "offset_from_requested": -0.00214
+    }
+  ],
+  "check": {
+    "passed": true,
+    "errors": 0,
+    "warnings": 0
+  }
+}

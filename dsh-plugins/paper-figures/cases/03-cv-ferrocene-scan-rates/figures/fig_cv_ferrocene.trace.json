@@ -1,0 +1,341 @@
+{
+  "figure": "fig_cv_ferrocene",
+  "checked_at": "2026-11-27T15:54:08+00:00",
+  "status": "pass",
+  "provenance_created": "2026-11-27T15:54:06+00:00",
+  "summary": "41/41 checks passed",
+  "failed": [],
+  "checks": [
+    {
+      "check": "output_sha256:pdf",
+      "ok": true,
+      "path": "figures/fig_cv_ferrocene.pdf",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:png",
+      "ok": true,
+      "path": "figures/fig_cv_ferrocene.png",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:plotted",
+      "ok": true,
+      "path": "figures/fig_cv_ferrocene.plotted.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:spec",
+      "ok": true,
+      "path": "figures/fig_cv_ferrocene.spec.json",
+      "detail": null
+    },
+    {
+      "check": "output_sha256:script",
+      "ok": true,
+      "path": "figures/fig_cv_ferrocene.py",
+      "detail": null
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "v025",
+      "path": "data/Fc_025mVs.csv",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "v025",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "v025",
+      "header_line": 10
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "v025",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        11,
+        1611
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "v025",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "shift",
+        "convert"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "v025",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "v025",
+      "raw_argmax_x": 0.122,
+      "plotted_argmax_x": 0.032,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "v050",
+      "path": "data/Fc_050mVs.csv",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "v050",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "v050",
+      "header_line": 10
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "v050",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        11,
+        1611
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "v050",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "shift",
+        "convert"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "v050",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "v050",
+      "raw_argmax_x": 0.125,
+      "plotted_argmax_x": 0.035,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "v100",
+      "path": "data/Fc_100mVs.csv",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "v100",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "v100",
+      "header_line": 10
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "v100",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        11,
+        1611
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "v100",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "shift",
+        "convert"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "v100",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "v100",
+      "raw_argmax_x": 0.121,
+      "plotted_argmax_x": 0.031,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "v200",
+      "path": "data/Fc_200mVs.csv",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "v200",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "v200",
+      "header_line": 10
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "v200",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        11,
+        1611
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "v200",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "shift",
+        "convert"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "v200",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "v200",
+      "raw_argmax_x": 0.125,
+      "plotted_argmax_x": 0.035,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "raw_sha256",
+      "ok": true,
+      "series": "v400",
+      "path": "data/Fc_400mVs.csv",
+      "detail": null
+    },
+    {
+      "check": "raw_reparse",
+      "ok": true,
+      "series": "v400",
+      "rows": 1601,
+      "expected": 1601
+    },
+    {
+      "check": "column_names",
+      "ok": true,
+      "series": "v400",
+      "header_line": 10
+    },
+    {
+      "check": "row_selection",
+      "ok": true,
+      "series": "v400",
+      "selected": 1601,
+      "expected": 1601,
+      "file_lines": [
+        11,
+        1611
+      ]
+    },
+    {
+      "check": "arrays_match",
+      "ok": true,
+      "series": "v400",
+      "n_raw_selected": 1601,
+      "n_plotted": 1601,
+      "max_abs_dx": 0.0,
+      "max_abs_dy": 0.0,
+      "detail": null,
+      "transforms": [
+        "shift",
+        "convert"
+      ]
+    },
+    {
+      "check": "plotted_hash",
+      "ok": true,
+      "series": "v400",
+      "detail": null
+    },
+    {
+      "check": "peak_position",
+      "ok": true,
+      "series": "v400",
+      "raw_argmax_x": 0.127,
+      "plotted_argmax_x": 0.037000000000000005,
+      "note": "x of the strongest raw point; compare with the plotted maximum (x transforms shift it on purpose)"
+    },
+    {
+      "check": "rerender_identical_png",
+      "ok": true,
+      "status": "exported",
+      "detail": null
+    }
+  ]
+}

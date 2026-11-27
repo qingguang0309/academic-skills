@@ -1,0 +1,8 @@
+- insert:
+    - id: paper-figures
+      name: dsh-plugin-paper-figures
+      config:
+        python: auto
+        figuresDir: figures
+        timeoutSeconds: 180
+        blockSessionLogUpload: false
