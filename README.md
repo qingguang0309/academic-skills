@@ -14,6 +14,7 @@
 | [paper-word](skills/paper-word/) | ✅ 可用 | 学术 Word 文档风格规范：python-docx 脚本一键套版——页眉左侧北大校徽 + 右侧文档标题 + 北大红分隔线，页脚"第X页/共X页"页码域，全文各级标题（Title/Subtitle/Heading 1–9，所有级别）统一北大红（样式级 + 段落级双重兜底），正文宋体 + Times New Roman、标题微软雅黑 + Arial；技术文档强制参考文献 + 脚注，写作强调去 AI 味、结论先行、直接简洁。与 docx skill 配合：先生成内容再套版 |
 | [anatomy](skills/anatomy/) | ✅ 可用 | 引自 [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy)（MIT，来源与改动见 UPSTREAM.md）。把一个技术概念做成真实可动的实体装置来讲解：等轴测 SVG，几十到上百个小零件，四档明暗、正确遮挡顺序，卡片带图号/标题/操作提示/实时读数，缓动交互；可叠 WebGL 着色器（火焰、尾焰、水面、焦散、灯光），可选 3D 转动模式，可导出 A4 海报/工程图/讲义 PDF。几何审计证明管线不穿模、line 检查保证每条线都有落点。产出 Node 构建脚本 + 独立 HTML/SVG 或 React 组件。paper-figures 的装置示意图路线由它出图 |
 | [referee-report](skills/referee-report/) | ✅ 可用 | 写同行评审意见（referee report），沿用 "Comments:" 模板（粗体 Comments: + 一段总评 + 编号意见，无标题、表格与结论栏），A4 纸 1–2 页，默认全英文，输出 .docx：先通读正文、SI 并逐页渲染看图，按八项清单找问题（新颖性对照作者前作、验证是否覆盖真正的主张、正文/图/表/SI 同一个量自己算一遍核对、对照与基线、统计与误差、替代解释、可复现性、写作与格式），先定结论再动笔（投顶刊另问重要性够不够），结论写进总评段末句；8–12 条意见按重要性排序，每条按观察→为什么重要→具体要求三步写，带图号、式号和具体数字，格式类小问题合并放最后；中英文去 AI 味禁用词与写法规则逐句自查；内置 build_comments.py（python-docx，Calibri 10.5 pt、1.5 倍行距、Word 自动编号，`_{}`/`^{}` 转真下标上标，可 `--template` 沿用用户模板格式并清除作者元数据），soffice 渲染核对必须 1–2 页 |
+| [results-discussion-lite](skills/results-discussion-lite/) | ✅ 可用 | 把已有数据表、统计输出、图注/图片和文献笔记写成可投稿的「结果」与「讨论」章节（中文或英文，分节或合并）：先建数字底账，均值/差值/百分比/Welch p 都用 Python 标准库复算并标"复算"；动笔前逐条过 20 条陷阱清单（SD/SE 混用、照抄图注"显著"、伪重复、交互项张冠李戴、分层方向相反、文献"方向同幅度小"写成一致、转述无全文文献、作者稿强表述等）；措辞强度与检验结果相符，阴性/反向结果照写，机制标推测；交付正文 + 逐数值 source_map + 相对作者稿的删改与待确认 boundary + result.json，check_result.py（标准库）自检字段、残留内部编号、status 与 `[待确认]` 是否一致 |
 | [chat-to-obsidian](skills/chat-to-obsidian/) | ✅ 可用 | 把和 Claude 的对话整理成 Obsidian 知识笔记，用 Filesystem 扩展（桌面版）或原生文件工具（Claude Code）直接写进本地 vault：先列出已有笔记查重、找双链对象、沿用标签，同主题合并更新而不另起一篇；提炼时只留结论、机制、判据、实测和命令，删掉来回追问和走错的路，后文的更正折进正文；格式固定为 frontmatter（tags/created/source）+ 导语（可选核心概念卡）+ 内容型小节 + `## 相关`（带联系说明的双链，并在旧笔记里补回链）+ `## 术语表`（大白话）；check_note.py 检查 frontmatter、一级标题、术语表格式、双链是否存在、对话痕迹词 |
 
 此外,仓库内置 **[paperflow](paperflow/)** —— 基于 LangGraph 的论文生成流水线:大纲之后**文献链与图表链并行**(按主题现场生成 matplotlib 图),引用经 Crossref/Semantic Scholar 真实性核验(自动剔除编造 DOI),再渲染进**标准 LaTeX 模板**(SCI 单栏投稿格式 / 北京大学 pkuthss 学位论文)并用 tectonic 编译 PDF,QA 不过自动修订。LLM 后端默认走**本机 claude CLI 登录态**(不需要 API key),端到端演示见 [examples/paperflow-demo](examples/paperflow-demo/)。
@@ -30,12 +31,12 @@ skill 改得好不好用数字说话:**[evals/paper-figures](evals/paper-figures
 
 ```bash
 git clone https://github.com/qingguang0309/academic-skills.git
-cp -r academic-skills/skills/paper-figures academic-skills/skills/paper-slides academic-skills/skills/paper-polish academic-skills/skills/paper-word academic-skills/skills/chat-to-obsidian academic-skills/skills/anatomy academic-skills/skills/referee-report ~/.claude/skills/
+cp -r academic-skills/skills/paper-figures academic-skills/skills/paper-slides academic-skills/skills/paper-polish academic-skills/skills/paper-word academic-skills/skills/chat-to-obsidian academic-skills/skills/anatomy academic-skills/skills/referee-report academic-skills/skills/results-discussion-lite ~/.claude/skills/
 ```
 
 或只装进某个项目：复制到项目的 `.claude/skills/` 下。
 
-运行时依赖：paper-figures 需要 Python + matplotlib（导出可编辑 PPTX 另需 python-pptx）；paper-slides 需要 Node.js（生成时 `npm install pptxgenjs`），视觉检查用 LibreOffice + poppler（`soffice`/`pdftoppm`，可选）；paper-word 和 referee-report 需要 Python + python-docx（referee-report 的页数核对另用 LibreOffice + poppler）；anatomy 需要 Node.js 20.10+（kit 只用内置模块，无需 npm install）与 Chrome/Chromium（截图与检查），paper-figures 的装置示意图路线依赖它；paper-polish 和 chat-to-obsidian 的脚本只用 Python 标准库（chat-to-obsidian 在桌面版对话里需开启 Filesystem 扩展并授权 vault 目录）。
+运行时依赖：paper-figures 需要 Python + matplotlib（导出可编辑 PPTX 另需 python-pptx）；paper-slides 需要 Node.js（生成时 `npm install pptxgenjs`），视觉检查用 LibreOffice + poppler（`soffice`/`pdftoppm`，可选）；paper-word 和 referee-report 需要 Python + python-docx（referee-report 的页数核对另用 LibreOffice + poppler）；anatomy 需要 Node.js 20.10+（kit 只用内置模块，无需 npm install）与 Chrome/Chromium（截图与检查），paper-figures 的装置示意图路线依赖它；paper-polish、results-discussion-lite 和 chat-to-obsidian 的脚本只用 Python 标准库（chat-to-obsidian 在桌面版对话里需开启 Filesystem 扩展并授权 vault 目录）。
 
 也可以作为插件市场安装：
 
@@ -130,6 +131,11 @@ academic-skills/
 │           └── pku_logo.png      # 页眉北大校徽
 │   ├── referee-report/
 │   │   └── SKILL.md              # 审稿流程、八项清单、意见结构、去 AI 味规则 + 内置 Comments 版式生成脚本
+│   ├── results-discussion-lite/
+│   │   ├── SKILL.md              # 结果与讨论写作：8 步流程、20 条陷阱清单、写作规则、result.json 规则
+│   │   ├── scripts/check_result.py # 标准库自检：contract 字段、内部编号残留、status 一致性
+│   │   ├── examples/             # 最小调用示例（虚构输入/输出）
+│   │   └── benchmark/            # 合成案例上的对照评估记录
 │   └── anatomy/                  # 引自 wheresryan22/anatomy(MIT)
 │       ├── SKILL.md              # 概念→实体装置、工作流程、工艺规则
 │       ├── UPSTREAM.md           # 上游提交号、与上游的差别、同步命令
