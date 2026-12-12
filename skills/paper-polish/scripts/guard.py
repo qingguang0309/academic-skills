@@ -9,6 +9,7 @@
 
   error   引用键增删、\\ref/\\label 变化、公式改动、凭空多出来的数字(可能是编造)
   warning 数字消失(信息丢失)、结论力度被升级(suggest → demonstrate)、段落大幅扩写或删减
+          否定、限定范围、条件被改动(not 增删、only/some/all 互换、if/when/under 丢失——意思可能反了或变宽了)
   info    专有名词/化学式/缩写消失、待作者确认的 [请确认: …] 标记清单、改写前后的 AI 味诊断对比
 
 改写稿里新增的数字若写在 [请确认: …] 标记里,视为留给作者核对,不算编造。
@@ -34,6 +35,21 @@ HEDGE = re.compile(r"\b(?:may|might|could|suggests?|suggested|indicat(?:e|es|ed)
 STRONG = re.compile(r"\b(?:demonstrat(?:e|es|ed)|prov(?:e|es|ed|en)|confirm(?:s|ed)?|establish(?:es|ed)?|"
                     r"clearly|undoubtedly|definitively|conclusively|always|guarantees?)\b", re.I)
 NUM = re.compile(r"(?<![A-Za-z_\\])[-−–]?\d+(?:[.,]\d+)*(?![A-Za-z\d])(?:\s?(?:%|‰))?")  # 2p、3d 这类标签不算数字
+# 句义骨架:否定、限定范围、条件。改写只该动措辞,这三类词的增删往往意味着意思反了、范围变宽或条件丢了。
+NEG = re.compile(r"\b(?:not|no|never|none|neither|nor|cannot|without)\b|n't\b|"
+                 r"(?:并非|尚未|没有|未|无(?!论|机|线|序|定形|量纲)|不(?!同|断|仅|但|过|久|少|论|管|妨|宜|锈|对称|饱和|可逆))", re.I)
+SCOPE = re.compile(r"\b(?:all|every|each|only|solely|exclusively|some|most|partly|partially|mostly|few|several|"
+                   r"majority|minority|any)\b|(?:所有|全部|每个|每一|仅|只有|部分|大多|多数|少数|个别)", re.I)
+COND = re.compile(r"\b(?:if|unless|when|whenever|provided|assuming|under|except|whereas|only when|as long as)\b|"
+                  r"(?:如果|若|当|除非|只要|假设|在[^,，。;；]{1,15}(?:时|条件下|下))", re.I)
+
+
+def _skeleton(text):
+    t = CONFIRM.sub(" ", text)
+    norm = lambda rx: Counter(m.group(0).lower().replace("n't", "not") for m in rx.finditer(t))
+    return norm(NEG), norm(SCOPE), norm(COND)
+
+
 TERM = re.compile(r"\b(?:[A-Z][a-z]?\d*(?:[A-Z][a-z]?\d*)+|[A-Z]{2,}[A-Za-z0-9-]*|[A-Za-z]+-\d+[A-Za-z]*)\b")
 
 
@@ -76,6 +92,35 @@ def _para_strength(text):
     return len(HEDGE.findall(text)), len(STRONG.findall(text))
 
 
+CJK = re.compile(r"[\u4e00-\u9fff]")
+
+
+def _is_cjk(t):
+    t = CONFIRM.sub("", t)
+    return len(CJK.findall(t)) > 0.3 * max(len(re.sub(r"\s+", "", t)), 1)
+
+
+def _tokens(t):
+    """英文按词,中文按字(中文没有空格,按空格切会把整段当成一个词)。"""
+    t = CONFIRM.sub(" ", t)
+    return list(re.sub(r"\s+", "", t)) if _is_cjk(t) else t.split()
+
+
+class _Block:
+    """guard 用的段落:英文段沿用 deai_lint 的切分;中文段(lint 不检查)在这里补上,words 记汉字数。"""
+    def __init__(self, a, text, words):
+        self.a, self.text, self.words = a, text, words
+
+
+def _blocks(doc):
+    out = [_Block(p.a, p.text, p.words) for p in doc.paragraphs]
+    seen = {p.a for p in doc.paragraphs}
+    for m in re.finditer(r"(?:[^\n]*\S[^\n]*(?:\n|$))+", doc.masked):
+        if m.start() not in seen and _is_cjk(m.group(0)) and len(CJK.findall(m.group(0))) >= 20:
+            out.append(_Block(m.start(), m.group(0), len(CJK.findall(CONFIRM.sub("", m.group(0))))))
+    return sorted(out, key=lambda b: b.a)
+
+
 def align(pa, pb):
     """按段落文字相似度对齐(处理段落合并/拆分),返回 (i, j, ratio) 列表。"""
     ta = [re.sub(r"\s+", " ", p.text).strip().lower() for p in pa]
@@ -86,7 +131,7 @@ def align(pa, pb):
         for j, b in enumerate(tb):
             if j in used:
                 continue
-            r = difflib.SequenceMatcher(None, a.split(), b.split(), autojunk=False).ratio()
+            r = difflib.SequenceMatcher(None, _tokens(a), _tokens(b), autojunk=False).ratio()
             if r > best:
                 best, bj = r, j
         if bj is not None and best >= 0.25:
@@ -132,10 +177,11 @@ def guard(orig_path, rev_path):
         add("fact/term-removed", "info", f"这些专有名词/化学式/缩写在改写稿中不再出现: {', '.join(gone_terms[:15])}",
             items=gone_terms, fixes=["核对是否丢了研究对象或方法名"])
 
-    wa = sum(p.words for p in A.paragraphs)
-    wb = sum(p.words for p in B.paragraphs)
-    for i, j, r in align(A.paragraphs, B.paragraphs):
-        pa, pb = A.paragraphs[i], B.paragraphs[j]
+    BA, BB = _blocks(A), _blocks(B)
+    wa = sum(p.words for p in BA)          # 英文按词、中文按汉字计
+    wb = sum(p.words for p in BB)
+    for i, j, r in align(BA, BB):
+        pa, pb = BA[i], BB[j]
         ha, sa = _para_strength(pa.text)
         hb, sb = _para_strength(pb.text)
         if sb > sa and hb <= ha:
@@ -143,6 +189,26 @@ def guard(orig_path, rev_path):
                 f"段落结论力度被升级:hedging {ha}→{hb},强断言 {sa}→{sb}",
                 line=B.line(pb.a), text=re.sub(r"\s+", " ", pb.text)[:120],
                 fixes=["证据等级没变,措辞就不该变强;间接证据用 suggest / indicate"])
+        na, qa, ca = _skeleton(pa.text)
+        nb, qb, cb = _skeleton(pb.text)
+        snip = re.sub(r"\s+", " ", pb.text)[:120]
+        if sum(na.values()) != sum(nb.values()):
+            add("meaning/negation", "warning",
+                f"否定词数量变了:{sum(na.values())}→{sum(nb.values())}"
+                f"(原 {', '.join(sorted(na.elements())) or '无'};改后 {', '.join(sorted(nb.elements())) or '无'})",
+                line=B.line(pb.a), text=snip,
+                fixes=["逐句对回原文:主体、动作、对象没变时,否定也不该增删;none 与 not all 不是一回事"])
+        lost_q, new_q = sorted((qa - qb).elements()), sorted((qb - qa).elements())
+        if lost_q or new_q:
+            add("meaning/scope", "warning",
+                f"限定范围的词变了:删 {', '.join(lost_q) or '无'};增 {', '.join(new_q) or '无'}",
+                line=B.line(pb.a), text=snip,
+                fixes=["some → all、删掉 only,都会把结论推广到原文没覆盖的对象;原文的范围原样保留"])
+        lost_c = sorted((ca - cb).elements())
+        if lost_c:
+            add("meaning/condition", "warning", f"条件词在改写稿里少了:{', '.join(lost_c)}",
+                line=B.line(pb.a), text=snip,
+                fixes=["核对温度、浓度、数据集、只在某条件下成立等限定是不是被删了;条件丢了结论就变宽"])
         if pa.words >= 30:
             ch = (pb.words - pa.words) / pa.words
             if ch > 0.35:
@@ -185,7 +251,7 @@ def main(argv=None):
         c = res["counts"]
         wa, wb = res["words"]
         print(f"[guard] {os.path.basename(a.original)} → {os.path.basename(a.revised)}:"
-              f"{wa} → {wb} 词({(wb - wa) / max(wa, 1):+.0%});"
+              f"{wa} → {wb} 词/字({(wb - wa) / max(wa, 1):+.0%});"
               f"error {c.get('error', 0)} / warning {c.get('warning', 0)} / info {c.get('info', 0)}")
         la, lb = res["lint_total"]
         print(f"  AI 味诊断 {la} → {lb} 条;按类:" + ", ".join(

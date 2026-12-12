@@ -1,5 +1,5 @@
 {
- "_doc": "paper-polish 去 AI 味词表。excess:Kobak et al. 2025(Sci. Adv. 11:eadt3813,数据 MIT 许可,github.com/berenslab/llm-excess-vocab)PubMed 摘要中 2024 年相对 2021–22 外推值的超额比例 ratio,按词族归并。tier:marker=单次出现即提示;density=同段 >=2 个超额词或全文每千词 >=3 个才提示。phrases/residue/claims 为正则,忽略大小写。whitelist 中的术语永不提示。所有词表项都是提示,不是判决:判据是删掉它句子丢不丢信息。",
+ "_doc": "paper-polish 去 AI 味词表。excess:Kobak et al. 2025(Sci. Adv. 11:eadt3813,数据 MIT 许可,github.com/berenslab/llm-excess-vocab)PubMed 摘要中 2024 年相对 2021–22 外推值的超额比例 ratio,按词族归并。tier:marker=单次出现即提示;density=同段 >=2 个超额词或全文每千词 >=3 个才提示。phrases/residue/claims 为正则,忽略大小写。whitelist 中的术语永不提示。所有词表项都是提示,不是判决:判据是删掉它句子丢不丢信息。collocation 为句级搭配与修饰范围规则(全称+否定、动词配不上宾语、improve 接越低越好的量、指代不明的 This、借了印象没交代属性的比喻),每条自带 code 与 severity;方法见 references/sentence-audit.md。",
  "excess": [
   {
    "lemma": "delve",
@@ -746,5 +746,42 @@
   "serve as baselines",
   "role-playing",
   "significant figures"
+ ],
+ "collocation": [
+  {
+   "code": "scope/all-not",
+   "severity": "warning",
+   "re": "\\b(?:all|every|each|both)\\b(?:\\s+of)?(?:\\s+(?:the|our|these|those|its|their))?(?:\\s+[\\w-]+){0,3}?\\s+(?:(?:do|does|did|are|is|were|was|have|has|had|can|could|will|would|should)\\s+not\\b|(?:don't|doesn't|didn't|aren't|isn't|weren't|wasn't|haven't|hasn't|cannot|can't)\\b)",
+   "why": "全称词在前、否定在后,有两种读法:一个都没有(none),或不是全部(not all)。读者可能读成与作者相反的那一种",
+   "fix": "一个都没有 → None of the samples showed …;不是全部 → Not all samples showed … / Only 3 of 8 samples showed …"
+  },
+  {
+   "code": "colloc/direction",
+   "severity": "info",
+   "re": "\\b(?:improv|enhanc|boost|optimi[sz])(?:e|es|ed|ing|ement|ements)?\\s+(?:(?:the|its|our|their|a|an)\\s+)?(?:(?!(?:to|for|of|that|which|with|by|in|on|at|from|when|while|because)\\b)[\\w-]+\\s+){0,2}(?:overpotential|tafel slope|error|mae|rmse|loss|latency|energy barrier|barrier|resistance|cost|perplexity|failure rate|error rate|detection limit)s?\\b",
+   "why": "improve / enhance 接“越低越好”的量(过电位、误差、损失、能垒……),读者不知道数值是升了还是降了",
+   "fix": "直接写方向和幅度:lowers the overpotential by 40 mV / reduces the MAE from 0.12 to 0.08 eV"
+  },
+  {
+   "code": "colloc/verb-object",
+   "severity": "warning",
+   "re": "\\b(?:shorten|lengthen|prolong)(?:s|ed|ing)?\\s+(?:(?:both|the|its|our|their)\\s+)?(?:(?:(?!(?:to|for|of|that|which|with|by|in|on|at|from|when|while|because|but|while|whereas|(?:lower|reduc|decreas|increas|rais|improv|cut|minimi[sz]|maximi[sz]|boost)\\w*)\\b)[\\w-]+\\s+)){0,7}?(?:rate|ratio|accuracy|error|errors|percentage|efficiency|yield|cost|costs|selectivity|loss)\\b",
+   "why": "shorten / lengthen 只能接时长或距离;一个动词统摄几个宾语时,后一个宾语常常配不上(shorten the time and the error rate)",
+   "fix": "把每个宾语单独配回动词:shortens the screening time and lowers the error rate"
+  },
+  {
+   "code": "colloc/vague-this",
+   "severity": "info",
+   "re": "(?:^|[.;:]\\s+)(?:This|These|Such)\\s+(?:is|was|are|were|shows?|showed|suggests?|indicates?|demonstrates?|means|implies|leads?|led|results?|highlights?|confirms?|allows?|enables?|reflects?|explains?)\\b",
+   "why": "句首 This / These 后面直接跟动词,指代的是上一句的哪件事(数据、现象还是方法)要读者自己猜",
+   "fix": "在 This 后补上所指的名词:This shift in the d-band center suggests … / These failures indicate …"
+  },
+  {
+   "code": "colloc/metaphor",
+   "severity": "info",
+   "re": "\\bunlock(?:s|ed|ing)? (?:the )?(?:full )?(?:potential|power|promise)\\b|\\bbridges? the gap\\b|\\b(?:a |the )?double[- ]edged sword\\b|\\bholy grail\\b|\\bat the heart of\\b|\\b(?:a |the )?cornerstone of\\b|\\bkey to unlocking\\b|\\b(?:a |the )?missing piece\\b|\\bblack[- ]box nature\\b",
+   "why": "比喻只借来一种印象,没交代借的是哪一项属性;放进别人的论文也成立",
+   "fix": "把比喻换成它要说明的那件事:the model's predictions cannot be traced to individual descriptors"
+  }
  ]
 }

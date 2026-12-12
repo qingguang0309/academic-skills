@@ -16,6 +16,6 @@ Machine learning has emerged as a transformative tool in the realm of materials 
 DFT calculations were performed using VASP with the PAW method. The Hubbard U correction (DFT+U) was applied to the transition-metal $d$ states. A graph neural network was trained to predict adsorption energies, and the dataset was split into training and test sets.
 
 \section{Results and Discussion}
-The model achieves DFT-level accuracy on the test set, as shown in Figure~\ref{fig:parity}. The predicted activity trend demonstrates that the O 2p band center is the dominant descriptor. Our model significantly outperforms previous approaches and generalizes to unseen chemistries. These findings highlight the importance of electronic-structure descriptors and shed light on the design principles of perovskite catalysts.
+The model achieves DFT-level accuracy on the test set, as shown in Figure~\ref{fig:parity}. The predicted activity trend demonstrates that the O 2p band center is the dominant descriptor. Because the network replaces most DFT relaxations, the workflow shortens both the screening time and the prediction error. All of the tested descriptors do not reproduce the activity trend equally well. Our model significantly outperforms previous approaches and generalizes to unseen chemistries. These findings highlight the importance of electronic-structure descriptors and shed light on the design principles of perovskite catalysts.
 
 \end{document}

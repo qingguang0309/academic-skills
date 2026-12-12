@@ -8,7 +8,7 @@ Screening perovskite oxides for the oxygen evolution reaction (OER) needs an act
 \end{abstract}
 
 \section{Introduction}
-Perovskite oxides are attractive OER catalysts because their A- and B-site composition can be tuned widely at low cost \cite{suntivich2011}. Their activity is usually rationalized through the adsorption energies of oxygen intermediates. The composition space is too large to screen experimentally, and computing these adsorption energies with DFT for every candidate is too expensive for large-scale screening. Existing descriptors each capture only part of the surface chemistry [请确认: 举一个具体失效的例子].
+Perovskite oxides are attractive OER catalysts because their A- and B-site composition can be tuned widely at low cost \cite{suntivich2011}. Their activity is usually rationalized through the adsorption energies of oxygen intermediates. The composition space is too large to screen experimentally, and computing these adsorption energies with DFT is too expensive for large-scale screening. Existing descriptors often miss part of the surface chemistry [请确认: 举一个具体失效的例子].
 
 Machine-learning models trained on DFT data can cover much larger chemical spaces at a fraction of the cost \cite{butler2018}. Most models reported so far, however, are tested on random splits, so it is unclear how well they transfer to compositions outside the training set. Here we combine DFT with a graph neural network and ask two questions: how accurately the network reproduces DFT adsorption energies, and which descriptor best explains the resulting activity trend.
 
@@ -16,6 +16,6 @@ Machine-learning models trained on DFT data can cover much larger chemical space
 DFT calculations were performed using VASP with the PAW method and the [请确认: 泛函] functional. A Hubbard U correction (DFT+U) was applied to the transition-metal $d$ states, with [请确认: 各元素 U_eff]. [请确认: 截断能、k 点网格、收敛判据.] A graph neural network was trained to predict adsorption energies; the dataset was split into training and test sets [请确认: 比例与划分方式].
 
 \section{Results and Discussion}
-On the test set the model reproduces the DFT adsorption energies (Figure~\ref{fig:parity}; [请确认: MAE 与基线模型的误差]). In the predicted activity trend, the O 2p band center is the strongest single descriptor [请确认: 相关系数或对比的描述符]. [请确认: 与已有方法的比较结果;若有分布外测试,在此给出.] This points to O 2p–metal hybridization, rather than [请确认: 被排除的因素], as the quantity to target when designing perovskite OER catalysts.
+On the test set the model reproduces the DFT adsorption energies (Figure~\ref{fig:parity}; [请确认: MAE 与基线模型的误差]). Because the network replaces most DFT relaxations, the workflow shortens the screening time and lowers the prediction error [请确认: 两项各自的数值]. In the predicted activity trend, the O 2p band center is the strongest single descriptor [请确认: 相关系数或对比的描述符]. Not all of the tested descriptors reproduce the activity trend equally well [请确认: 各描述符的相关系数]. [请确认: 与已有方法的比较结果;若有分布外测试,在此给出.] This points to O 2p–metal hybridization, rather than [请确认: 被排除的因素], as the quantity to target when designing perovskite OER catalysts.
 
 \end{document}

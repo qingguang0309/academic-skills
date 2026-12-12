@@ -1,6 +1,6 @@
 ---
 name: paper-polish
-description: 学术论文去 AI 味与润色。核心是给 AI 起草或 AI 味重的英文论文去 AI 味：脚本体检（LLM 超额词、套话、无证据的强断言、生成残留、专业细节缺失、节奏雷同），按"断言对证据"逐段改写，再逐项对照原稿确保数字、引用、公式一个没动、没有凭空多出事实；辅助解决语言不地道、逻辑不顺、时态与 hedging 用得不准的问题。只要用户提到去AI味、降AI味、AI 写的论文、humanize、de-slop、润色、修改论文、polish、improve my manuscript、让论文更地道，或上传/粘贴了论文稿件（.tex/.md/.docx/文本）要求改进，就必须使用本 skill。内置 DFT+ML 期刊论文与 LLM agent 会议论文两套领域配置。输出修改报告（中文讲解为什么这样改）+ 修改后全文。目标是写作质量与诚信，不是规避 AI 检测。
+description: 学术论文去 AI 味与润色。核心是给 AI 起草或 AI 味重的英文论文去 AI 味：脚本体检（LLM 超额词、套话、无证据的强断言、生成残留、专业细节缺失、节奏雷同），按"断言对证据"逐段改写，逐句查动词与宾语是否配得上、否定和 only 落在哪里，再逐项对照原稿确保数字、引用、公式一个没动、否定与限定条件没被改掉、没有凭空多出事实；辅助解决语言不地道、逻辑不顺、时态与 hedging 用得不准的问题。只要用户提到去AI味、降AI味、AI 写的论文、humanize、de-slop、润色、修改论文、polish、improve my manuscript、让论文更地道，或上传/粘贴了论文稿件（.tex/.md/.docx/文本）要求改进，就必须使用本 skill。内置 DFT+ML 期刊论文与 LLM agent 会议论文两套领域配置。输出修改报告（中文讲解为什么这样改）+ 修改后全文。目标是写作质量与诚信，不是规避 AI 检测。
 ---
 
 # Paper Polish — 去 AI 味与论文润色
@@ -22,7 +22,10 @@ description: 学术论文去 AI 味与润色。核心是给 AI 起草或 AI 味�
    合理的 hedging、会议论文的 we，都是正常写法。详见 references/patterns.md 第七节。
 5. **讲清为什么。** 每处修改都用中文解释原因，能引申一般规律的就讲，让作者下次自己能写好。
    修改建议必须直接可用，复制进稿子就行。
-6. **不是规避检测。** 本 skill 不以骗过 AI 检测器为目标，也不给出"AI 概率"。作者用了 AI 就按
+6. **最小改法。** 能换一个词解决就只换这个词。改完逐项对回原文:主体、动作、对象、否定、程度、条件、
+   结论强度都没变,改稿里新出现的动作、意图、数量、因果在原文里都找得到依据。`guard.py` 查否定、限定范围
+   和条件词的增删。
+7. **不是规避检测。** 本 skill 不以骗过 AI 检测器为目标，也不给出"AI 概率"。作者用了 AI 就按
    期刊或会议的要求披露（见 references/disclosure.md），去 AI 味和披露并不矛盾。
 
 ## 为什么不直接用现成的"去 AI 味"工具
@@ -59,8 +62,8 @@ python3 scripts/deai_lint.py paper.tex --profile dft-ml --bib refs.bib
 ```
 
 输出按修复顺序排好的诊断：`residue/`（生成残留、提示注入，必须处理）→ `cite/`（引用键不在 bib 里）→
-`claim/`（断言与证据）→ `spec/`（领域细节缺失）→ `phrase/`、`vocab/`（套话与超额词）→
-`struct/`（节奏）。每条都有行号、原文片段和修法。诊断代码与改法见 references/patterns.md。
+`claim/`（断言与证据）→ `scope/`（全称与否定的范围有歧义）→ `spec/`（领域细节缺失）→
+`colloc/`（动词配不上宾语、方向不明、指代不明、空比喻）→ `phrase/`、`vocab/`（套话与超额词）→ `struct/`（节奏）。每条都有行号、原文片段和修法。诊断代码与改法见 references/patterns.md。
 
 另有各节超额词密度。Liang et al.（*Nat. Hum. Behav.* 2025）对 arXiv 与 Nature 系论文的统计显示，
 LLM 改写痕迹在摘要中最多、引言次之——先改这两节。
@@ -94,9 +97,26 @@ LLM 改写痕迹在摘要中最多、引言次之——先改这两节。
 - 套话删掉或换成具体内容；超额词问一句"删掉它丢不丢信息"。
 - 节奏问题最后处理：拆长句、删多余的递进词和段尾总结。
 
-### 第 4 步：语言与逻辑润色（辅助）
+### 第 4 步：句级审查与语言润色（辅助）
 
-去 AI 味之后，再过一遍语言层面的问题。动笔前读 references/editor-checklist.md，保证覆盖面；
+**先做句级审查。** 读 references/sentence-audit.md，对 `scope/`、`colloc/` 诊断点名的句子、断言—证据表里的
+句子，以及摘要、结论和每段首句，逐句做六步：复述原意 → 圈出主体、动作、对象 → 把修饰语和否定接回它修饰的
+成分 → 按字面试读 → 沿疑点读前后句（前提与结论、现象与解释、并列维度、指代、类比、引述范围）→ 给最小改法
+并回读。每条记成：
+
+```
+**S2** [Results, para 1, sentence 3] 搭配 · 可确定
+> 原文：… the workflow shortens both the screening time and the prediction error.
+> 关系：shortens (v.) → prediction error（并列宾语之二）
+> 读者会读到：误差像时长一样能"缩短"；作者要说的是误差降低了。
+> 修改：… the workflow shortens the screening time and lowers the prediction error.
+> 改动范围：只给第二个宾语换了动词；主体、对象、结论强度不变。
+```
+
+类型为搭配 / 修饰范围 / 指代 / 句间关系 / 比喻 / 引述范围；把握为可确定 / 较可能 / 待上下文（待上下文要写出
+哪条信息能决定）。有两种实质不同的读法时，给两种改法并写明各自成立的条件。
+
+**再做语言与逻辑润色。** 去 AI 味之后，再过一遍语言层面的问题。动笔前读 references/editor-checklist.md，保证覆盖面；
 句式参考 references/phrasebank.md（按 section 组织的顶刊句式库）。每条意见分级：
 
 - **Major**：逻辑问题——gap statement 不清、逻辑跳跃、段落使命不明、关键比较缺失
@@ -134,6 +154,8 @@ python3 scripts/guard.py paper.tex paper_revised.tex
 
 - `guard.py` 的 error（引用、交叉引用、公式变了，或凭空多出数字）必须清零。
 - warning（数字消失、结论力度被升级、段落大幅扩写或删减）逐条确认是有意为之。
+- `meaning/` 三类 warning 最要紧：`negation`（否定词增删，none 与 not all 可能互换了）、`scope`（only/some/all
+  这类限定词变了，结论被推广）、`condition`（if/when/under 这类条件丢了）。逐句对回原文，确是有意改写就在报告里说明。
 - 剩下的 lint 诊断按顺序再改一轮。**连续两轮诊断数不再下降就停**，在报告里如实列出剩下的。
 - `spec/` 类诊断在作者补上细节之前会以 info 形式保留（"已用 [请确认] 留给作者"），这是正常的。
 
@@ -149,7 +171,7 @@ python3 scripts/guard.py paper.tex paper_revised.tex
 ## 二、断言—证据表      （第 2 步的表，加一列"改后写法"）
 ## 三、需要作者补充     （[请确认] 清单，按章节排列，说明每一项为什么审稿人会要）
 ## 四、去 AI 味改写记录  （原文 → 改后 → 原因，按章节；同类问题合并说明，不逐词罗列）
-## 五、语言与逻辑修改意见（Major / Moderate / Minor）
+## 五、句级审查与语言逻辑意见（S 条目 + Major / Moderate / Minor；同一动词的同类问题合并成一条）
 ## 六、编辑提问
 ## 七、对照检查         （guard.py 结果：引用/公式/数字是否保持，字数变化，仍需确认的 warning）
 ## 八、AI 使用披露      （目标期刊/会议的要求要点 + 一段可直接用的披露声明草稿）
@@ -172,13 +194,14 @@ python3 scripts/guard.py paper.tex paper_revised.tex
 paper-polish/
 ├── SKILL.md
 ├── scripts/
-│   ├── deai_lint.py        体检：LaTeX/Markdown 遮蔽、词表、断言—证据、领域细节、节奏（纯 Python 标准库）
-│   └── guard.py            对照：改写前后的引用、交叉引用、公式、数字、专有名词、结论力度
+│   ├── deai_lint.py        体检：LaTeX/Markdown 遮蔽、词表、断言—证据、搭配与修饰范围、领域细节、节奏（纯 Python 标准库）
+│   └── guard.py            对照：改写前后的引用、交叉引用、公式、数字、专有名词、结论力度、否定/限定/条件
 ├── data/
 │   ├── lexicon.json        词表与模式（数据，补词不改代码）
 │   └── NOTICE.md           超额词数据的来源与许可（Kobak et al. 2025，MIT）
 ├── references/
 │   ├── patterns.md             去 AI 味病灶目录、改法与"不要改的东西"
+│   ├── sentence-audit.md       句级审查：搭配、修饰范围、指代与句间关系，最小改法与回读
 │   ├── profile-dft-ml.md       DFT + ML 期刊论文必查清单
 │   ├── profile-agent-conf.md   LLM agent 会议论文必查清单
 │   ├── disclosure.md           各期刊/会议的 AI 使用披露要求与声明草稿
@@ -188,7 +211,8 @@ paper-polish/
 └── examples/               两篇 AI 初稿示例及改写后的版本（内容虚构）
 ```
 
-自测：`python3 scripts/deai_lint.py examples/dft-ml_ai-draft.tex` 应报出 30 条以上；
+自测：`python3 scripts/deai_lint.py examples/dft-ml_ai-draft.tex` 应报出 30 条以上（含 1 条 `scope/all-not`、
+1 条 `colloc/verb-object`）；
 `python3 scripts/guard.py examples/dft-ml_ai-draft.tex examples/dft-ml_revised.tex` 应为 0 error。
 
 ## 边界情况
@@ -198,8 +222,9 @@ paper-polish/
 - **投稿前最后一轮**：额外做一遍全文术语一致性扫描（同一材料名、缩写、样品编号前后是否统一）。
 - **用户要求"降到检测器 X% 以下"**：说明本 skill 不针对检测器优化，检测器分数也不能证明文字是谁写的；
   提供按本流程改写，并提醒按目标刊物的政策披露 AI 使用。
-- **中文稿件**：脚本的词表只覆盖英文；中文稿按 patterns.md 的病灶类别人工处理，
-  中文词表可借用同仓库 paper-slides 的 `references/ai-wordlist.json`。
+- **中文稿件**：脚本的词表只覆盖英文；中文稿按 patterns.md 的病灶类别和 sentence-audit.md 的
+  "中文论文常见病例"人工处理。装了同仓库的 paper-word 时，用它的 `scripts/zh_audit.py` 先跑一遍中文体检
+  （套话、空词、动宾与量词搭配、否定范围、修饰叠加、长定语）。`guard.py` 的否定/限定/条件对照也认中文。
 - **用户要求替他补数据或文献**：不补。告诉他缺什么、去哪里找（如 Materials Project 的计算设置），
   由他本人确认后填入。
 - **报告需要 Word 版本**：用 docx skill 生成，再用同仓库的 paper-word skill 套版。

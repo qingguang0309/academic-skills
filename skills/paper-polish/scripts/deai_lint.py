@@ -2,7 +2,8 @@
 """deai_lint — 论文 AI 味体检(LaTeX / Markdown / 纯文本,英文正文)。
 
 它不是 AI 检测器:不输出"AI 概率",也不以骗过检测器为目标。它找的是**让文字变差的具体痕迹**
-——空洞的高频词、对仗与总结的节拍、没有证据的强断言、生成残留、专业细节缺失——每条诊断都点名
+——空洞的高频词、对仗与总结的节拍、没有证据的强断言、生成残留、专业细节缺失、配不上的搭配与
+有歧义的修饰范围——每条诊断都点名
 位置、给出证据与修法,由人决定改不改。判据始终是:删掉它或改具体之后,句子丢不丢信息。
 
     python3 deai_lint.py paper.tex                          # 自动识别领域
@@ -43,7 +44,7 @@ def _find_lexicon():
 # ------------------------------------------------------------------ 诊断
 
 SEV_RANK = {"error": 0, "warning": 1, "info": 2}
-REPAIR_ORDER = ["residue/", "cite/", "claim/", "spec/", "phrase/", "vocab/", "hedge/", "struct/"]
+REPAIR_ORDER = ["residue/", "cite/", "claim/", "scope/", "spec/", "colloc/", "phrase/", "vocab/", "hedge/", "struct/"]
 REPAIR_RULES = ("按顺序处理:先删生成残留与占位符,再核对断言与证据,再补专业细节,最后才动词汇和节奏。"
                 "只改诊断点名的句子;不许新增数据、文献、实验细节——缺的用 [请确认: …] 留给作者。"
                 "连续两轮告警数没有下降就停下,如实报告剩下的诊断。")
@@ -336,6 +337,7 @@ class Linter:
             self.vocab(p)
             self.phrases(p)
             self.claims(p)
+            self.collocation(p)
             self.structure(p)
         self.doc_level()
         self.residue_raw()
@@ -347,7 +349,8 @@ class Linter:
         self.issues.sort(key=_order)
         return self.issues
 
-    AGGREGATE = ("claim/significance", "claim/unsupported", "struct/para-openers", "struct/uniform-length")
+    AGGREGATE = ("claim/significance", "claim/unsupported", "colloc/vague-this", "struct/para-openers",
+                 "struct/uniform-length")
 
     def _aggregate(self, issues):
         """info 级、同一代码超过 3 条的合并成一条(附行号清单),避免淹没真正要改的地方。"""
@@ -448,6 +451,16 @@ class Linter:
             self.add("hedge/stacked", hs["why"], line=self.doc.line(p.a + m.start()), section=p.section,
                      text=_snip(p.text[m.start():m.end() + 30]), fixes=[hs["fix"]])
         self._dens.extend((p, it, pos, m) for it, pos, m in dens)
+
+    # -- 搭配与修饰范围:一个词和它实际修饰、支配的成分是否配得上(全称+否定、动词统摄多个宾语、方向不明)
+    def collocation(self, p):
+        low = _wl_mask(p.text, self.lex["whitelist"])
+        for it in self.lex.get("collocation", []):
+            for m in re.finditer(it["re"], low, re.I):
+                pos = p.a + m.start()
+                self.add(it["code"], it["why"], line=self.doc.line(pos), section=p.section,
+                         text=_snip(self._sentence_at(p, pos) or p.text[m.start():m.end() + 40]),
+                         evidence={"match": m.group(0).strip()}, fixes=[it["fix"]], severity=it["severity"])
 
     # -- 断言与证据
     def claims(self, p):
