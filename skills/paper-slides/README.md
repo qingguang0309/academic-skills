@@ -5,6 +5,23 @@
 **这是一个自包含的 Claude Agent Skill**——整个 `paper-slides/` 目录可以单独打包分发，
 不依赖所在仓库的其它部分。
 
+## 效果展示
+
+一篇 Nature 论文的文献汇报，一次生成，共 15 页，下面是其中 4 页（`pku` 主题）。
+
+<table>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/qingguang0309/academic-skills/main/examples/autodna-slides/01-cover.png" alt="封面：北大红主题，标题、论文出处、汇报人与日期"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/qingguang0309/academic-skills/main/examples/autodna-slides/03-background.png" alt="研究背景页：首句结论、架构对比图、三条要点"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="https://raw.githubusercontent.com/qingguang0309/academic-skills/main/examples/autodna-slides/09-results.png" alt="实验结果页：首句关键数据标红，两组实测图并排"></td>
+    <td width="50%"><img src="https://raw.githubusercontent.com/qingguang0309/academic-skills/main/examples/autodna-slides/13-limitations.png" alt="局限与讨论页：左侧凝胶图，右侧四条局限"></td>
+  </tr>
+</table>
+
+> 页面中的论文插图引自 Wu M. et al., *Nature* **659**, 1103 (2026)，[doi:10.1038/s41586-026-11228-6](https://doi.org/10.1038/s41586-026-11228-6)，版权归原作者及 Springer Nature 所有，仅用于展示排版效果，不在本仓库 MIT 许可范围内。
+
 ## 它和"让模型写个 PPT"的区别
 
 不手拍坐标。所有页面通过 `scripts/slidekit.js` 的 Deck API 声明式生成：

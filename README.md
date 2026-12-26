@@ -23,6 +23,23 @@
 
 skill 改得好不好用数字说话:**[evals/paper-figures](evals/paper-figures/)** 固定 5 道出图题(XRD、CV+EIS、吸附等温线、技术路线图、TOC),模型第一次交付后立即冻结,按内容正确、独立体检零 error、人工看过三关打分,结果连同 skill 版本哈希记进 history.jsonl。
 
+## 效果展示
+
+**paper-slides**：一篇 Nature 论文的文献汇报，由 skill 一次生成，共 15 页，下面是其中 4 页（`pku` 主题）。
+
+<table>
+  <tr>
+    <td width="50%"><img src="examples/autodna-slides/01-cover.png" alt="封面：北大红主题，标题、论文出处、汇报人与日期"></td>
+    <td width="50%"><img src="examples/autodna-slides/03-background.png" alt="研究背景页：首句结论、架构对比图、三条要点"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="examples/autodna-slides/09-results.png" alt="实验结果页：首句关键数据标红，两组实测图并排"></td>
+    <td width="50%"><img src="examples/autodna-slides/13-limitations.png" alt="局限与讨论页：左侧凝胶图，右侧四条局限"></td>
+  </tr>
+</table>
+
+> 页面中的论文插图引自 Wu M. et al., *Nature* **659**, 1103 (2026)，[doi:10.1038/s41586-026-11228-6](https://doi.org/10.1038/s41586-026-11228-6)，版权归原作者及 Springer Nature 所有，仅用于展示排版效果，不在本仓库 MIT 许可范围内。
+
 ## 安装
 
 ### Claude Code（推荐）
@@ -76,6 +93,7 @@ cd web && npm install && npm run dev   # → http://localhost:3620
 | [tcm-flavonoid-slides](examples/tcm-flavonoid-slides/) | paper-slides 原生图表（柱/环/条/折线）+ 填充率治理：陈皮黄酮答辩 17 页 |
 | [diffusion-midterm-slides](examples/diffusion-midterm-slides/) | paper-slides 无色块版式 + LaTeX 公式/算法块：扩散模型少步采样中期考核 18 页 |
 | [pm25-defense-slides](examples/pm25-defense-slides/) | paper-slides 北大模板：PM2.5 队列研究答辩 19 页（Graphviz 技术路线图 + CC 实景照片 + 数据图） |
+| [autodna-slides](examples/autodna-slides/) | paper-slides 北大模板：Nature 论文文献汇报（15 页选 4 页截图） |
 | [bse-eds-report](examples/bse-eds-report/) | 真实基金申请书再生成研究计划报告；[slides/](examples/bse-eds-report/slides/) 为 paper-slides 生成的 18 页汇报 PPT |
 | [figflow-demo](examples/figflow-demo/) | figflow 分治出图：BSE–EDS 四阶段架构图（并行面板 + 锚点合成） |
 
