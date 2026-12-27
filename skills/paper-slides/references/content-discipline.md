@@ -55,7 +55,7 @@
 
 - 素材优先级：**实测谱图、原始数据图、系统截图、失败案例、具体限制** > 实景照片 > 概念架构图 / AI 示意图。一张带噪声的实测谱图，比一张干净的"平台架构图"更能说明你做了什么。
 - 失败案例要讲：哪次拟合没收敛、哪台仪器的数据对不上、原因是什么。它比成功案例更能证明工作是真的。
-- **图注分清实测与示意**：figure / chart 块加 `evidence: "measured" | "screenshot" | "photo" | "literature" | "simulated" | "schematic"`，图注自动带【实测】【截图】【实拍】【文献数据】【模拟】【示意】。没标的图 slidekit 报警；fetchimg / aiimg 取来的图已由署名行交代来源，不报。
+- **图注直接写内容**：不加【实测】【模拟】【示意】这类标签；结果来自计算或模拟时，顺着写明方法（如“DFT 计算的吸附能”）。figure / chart 块加 `evidence: "measured" | "screenshot" | "photo" | "literature" | "simulated" | "schematic"`，只供构建期检查（真实素材计数、文献图出处），不显示在页面上。
 - **图里的措辞一起改**：流程图节点、架构图标签里的"智能中枢""持续进化"同样是口号。`wordlint.py` 能直接扫流程图 JSON：`python3 wordlint.py deck.js assets/*.json`。
 
 ## 五、词汇与句式（幻灯精简版）

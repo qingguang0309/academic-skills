@@ -114,9 +114,9 @@ d.page({
 { type: "cards", cols: 3, items: [{ title: "…", text: "…" }] }
 
 // 图:自动读 PNG/JPEG 尺寸等比缩放,永不变形;caption 自动编号"图 N"
-// evidence 分清证据类型,图注自动带标签:measured 实测 / screenshot 截图 / photo 实拍 /
-// literature 文献数据 / simulated 模拟 / schematic 示意。自有的图不标会报警
-// (fetchimg / aiimg 取来的图由署名行交代来源,不报)。chart 块同样支持 evidence
+// evidence(可选)只供构建检查,不显示在图注里:measured 实测 / screenshot 截图 / photo 实拍 /
+// literature 文献 / simulated 模拟 / schematic 示意。前三类计入"真实素材",literature 必须配 credit。
+// chart 块同样支持 evidence
 { type: "figure", path: "assets/fig.png", caption: "图注", credit: "来源",
   evidence: "measured", maxH: 4.2, maxW: 9, frame: true }
 

@@ -113,13 +113,9 @@ const LANG = {
         ack: "Acknowledgements", ackPeople: "Supervision & Collaboration",
         ackSupport: "Funding & Facilities", org: "Affiliation" },
 };
-// 条目完成状态与图的证据类型:页面上渲染成固定措辞的标签,不让作者每次自己措辞
+// 条目完成状态:页面上渲染成固定措辞的标签,不让作者每次自己措辞
 LANG.zh.status = { done: "已实现", prelim: "初步测试", planned: "拟开展" };
 LANG.en.status = { done: "Done", prelim: "Preliminary", planned: "Planned" };
-LANG.zh.evidence = { measured: "实测", screenshot: "截图", photo: "实拍", literature: "文献",
-                     simulated: "模拟", schematic: "示意" };
-LANG.en.evidence = { measured: "Measured", screenshot: "Screenshot", photo: "Photo", literature: "Literature",
-                     simulated: "Simulated", schematic: "Schematic" };
 LANG.zh.tag = (s) => `【${s}】`;
 LANG.en.tag = (s) => `[${s}] `;
 
@@ -131,7 +127,9 @@ function titleUnits(t) {
   for (const ch of plainText(t).replace(/\s+/g, "")) n += CJK_RE.test(ch) ? 1 : 0.5;
   return n;
 }
-// 算作"真实素材"的证据类型(实景照片另由 credits.json 计)
+// 图的素材类型。只供构建期检查使用,不会出现在图注里
+const EVIDENCE = ["measured", "screenshot", "photo", "literature", "simulated", "schematic"];
+// 其中算作"真实素材"的类型(实景照片另由 credits.json 计)
 const REAL_EVIDENCE = new Set(["measured", "screenshot", "photo"]);
 // 标题、正文、底部总结说同一件事,最常见的形态就是贴着这些标签的提示框
 const SUMMARY_LABEL = /^(本页)?(小结|总结|结论|要点|启示|核心观点|一句话|summary|takeaway|key\s*points?|bottom\s*line)/i;
@@ -512,20 +510,12 @@ class Deck {
       `(如"研究背景""实验方法"),结论写进正文首句 conclusion`);
   }
 
-  // 条目完成状态【已实现】【初步测试】【拟开展】,图的证据类型【实测】【模拟】【示意】……
+  // 条目完成状态【已实现】【初步测试】【拟开展】
   _statusTag(it, ctx) {
     if (!it || !it.status) return "";
     const s = this.L.status[it.status];
     if (s) return this.L.tag(s);
     this.warns.push(`页 ${ctx ? ctx.no : "?"} 条目 status "${it.status}" 无效——只接受 done / prelim / planned`);
-    return "";
-  }
-  _evidenceTag(b, ctx) {
-    if (!b || !b.evidence) return "";
-    const s = this.L.evidence[b.evidence];
-    if (s) return this.L.tag(s);
-    this.warns.push(`页 ${ctx ? ctx.no : "?"} 图的 evidence "${b.evidence}" 无效——只接受 ` +
-      Object.keys(this.L.evidence).join(" / "));
     return "";
   }
 
@@ -1041,7 +1031,7 @@ class Deck {
   // 全篇结构审计:这几条单页看不出来,摊开全篇才看得见
   _auditDeck() {
     const pages = this.ops.filter(o => o.k === "page");
-    const cardPages = [], unlabeled = [], noFig = [], noConcl = [], bannerPages = [];
+    const cardPages = [], noFig = [], noConcl = [], bannerPages = [];
     let bulletBlocks = 0, threeItems = 0;
     for (const op of pages) {
       let hasCards = false, hasFig = false;
@@ -1049,8 +1039,8 @@ class Deck {
         if (b.type === "cards") hasCards = true;
         if (b.type === "figure" || b.type === "chart") hasFig = true;
         if (b.type === "bullets") { bulletBlocks++; if ((b.items || []).length === 3) threeItems++; }
-        const ownFigure = b.type === "figure" && !registryHit(b.path);   // fetchimg/aiimg 的图由署名行交代来源
-        if ((ownFigure || b.type === "chart") && !b.evidence) unlabeled.push(op._no);
+        if ((b.type === "figure" || b.type === "chart") && b.evidence && !EVIDENCE.includes(b.evidence))
+          this.warns.push(`页 ${op._no} 图的 evidence "${b.evidence}" 无效——只接受 ${EVIDENCE.join(" / ")}`);
       });
       if (hasCards) cardPages.push(op._no);
       if (!hasFig && !op.a.noFigure) noFig.push(op._no);
@@ -1062,9 +1052,6 @@ class Deck {
       `页 ${uniq(cardPages)} 用了卡片——全文不用卡片、胶囊和圆角框:比较改三线表,并列要点改 bullets,过程改流程图`);
     if (bulletBlocks >= 4 && threeItems / bulletBlocks >= 0.75) this.warns.push(
       `${bulletBlocks} 组要点里有 ${threeItems} 组恰好 3 条——条数由内容定,为凑三条硬造的那一条删掉`);
-    if (unlabeled.length) this.warns.push(
-      `页 ${uniq(unlabeled)} 的图/图表没标 evidence——实测、模拟、示意要在图注里分清:` +
-      `evidence: "measured" | "screenshot" | "photo" | "literature" | "simulated" | "schematic"`);
     if (noFig.length) this.warns.push(
       `页 ${uniq(noFig)} 没有图——汇报要图文并茂:自绘的示意图、流程图走 paper-figures skill;` +
       `没有合适的就检索文献,把原图插进来,figure 块写 evidence:"literature" 并在 credit 里注明引用来源;` +
@@ -1209,9 +1196,8 @@ class Deck {
     if (t === "figure") {
       const dim = imgSize(b.path);
       const credit = figureCredit(b);
-      const tag = this._evidenceTag(b, ctx);
-      const capLine = !!(b.caption || credit || tag);
-      const capH = capLine ? textH(tag + (b.caption || "") + (credit || ""), T.caption, w) + 0.12 : 0;
+      const capLine = !!(b.caption || credit);
+      const capH = capLine ? textH((b.caption || "") + (credit || ""), T.caption, w) + 0.12 : 0;
       const maxH = (b.maxH || 4.6) * sc;
       const fit = fitRect(dim.w, dim.h, b.maxW || w, maxH - capH);
       return { h: fit.h + capH + 0.06, fit, capH, credit };
@@ -1251,7 +1237,7 @@ class Deck {
       return { h: maxH, ratio, sum, gaps };
     }
     if (t === "chart") {
-      const capH = b.caption ? textH(this._evidenceTag(b, ctx) + b.caption, T.caption, w) + 0.12 : 0;
+      const capH = b.caption ? textH(b.caption, T.caption, w) + 0.12 : 0;
       return { h: (b.height || 3.4) * sc + capH, capH };
     }
     if (t === "formula") {
@@ -1353,16 +1339,15 @@ class Deck {
         fill: { type: "none" }, line: { color: th.line, width: 0.75 } });
       s.addImage({ path: b.path, x, y: box.y, w: fit.w, h: fit.h });
       if (fromRegistry(b.path) || REAL_EVIDENCE.has(b.evidence)) this.realPhotos += 1;   // build 时的真实素材检查
-      const tag = this._evidenceTag(b, ctx);   // 【实测】【模拟】【示意】……:图注里分清证据类型
       if (b.evidence === "literature" && !credit) this.warns.push(
         `页 ${ctx.no} 的文献图没写 credit——图下方必须注明引用来源(作者, 期刊 年份, 卷, 页, 图号)`);
-      if (b.caption || credit || tag) {
+      if (b.caption || credit) {
         let cap;
         if (b.caption) {
           this.figN += 1;
-          cap = `${this.L.fig} ${this.figN}  ${tag}${b.caption}` + (credit ? `(${credit})` : "");
+          cap = `${this.L.fig} ${this.figN}  ${b.caption}` + (credit ? `(${credit})` : "");
         } else {
-          cap = [tag, credit].filter(Boolean).join(" "); // 无图注的网络实景图:仍必须落署名行
+          cap = credit; // 无图注的网络实景图:仍必须落署名行
         }
         s.addText(this.runs(cap, { fontSize: T.caption, color: th.muted }), {
           x: box.x, y: box.y + fit.h + 0.1, w: box.w, h: capH, margin: 0, align: "center" });
@@ -1512,7 +1497,7 @@ class Deck {
       this.hasChart = true;   // 触发 build 后处理:给图表补中文字体
       if (b.caption) {
         this.figN += 1;
-        s.addText(this.runs(`${this.L.fig} ${this.figN}  ${this._evidenceTag(b, ctx)}${b.caption}`,
+        s.addText(this.runs(`${this.L.fig} ${this.figN}  ${b.caption}`,
           { fontSize: T.caption, color: th.muted }), {
           x: box.x, y: box.y + chH + 0.08, w: box.w, h: capH, margin: 0, align: "center" });
       }
